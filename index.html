@@ -39,6 +39,9 @@
         <div class="loader-overlay"></div>
         <div class="loader-content">
             <img src="assets/logo.png" alt="SAARTHI Logo" class="loader-logo-img">
+            <button id="skipLoaderBtn" class="btn btn-outline btn-sm" style="margin-top: 1.5rem; border-color: rgba(212,175,55,0.6); color: #d4af37; background: rgba(13,17,23,0.7); backdrop-filter: blur(8px); cursor:pointer;">
+                <i class="ph ph-fast-forward" style="margin-right: 6px;"></i>Skip Intro
+            </button>
         </div>
     </div>
 
@@ -454,6 +457,24 @@
                             </select>
                         </div>
 
+                        <!-- Delegate Fee Estimator -->
+                        <div class="form-group fee-estimator-box" style="background: rgba(212,175,55,0.06); border: 1px solid rgba(212,175,55,0.25); border-radius: 8px; padding: 16px; margin: 15px 0;">
+                            <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:8px;">
+                                <strong class="text-gold" style="font-size: 0.95rem;"><i class="ph ph-receipt"></i> Delegate Fee Breakdown</strong>
+                                <span id="feeAmountDisplay" class="text-gold" style="font-size: 1.15rem; font-weight: 700;">₹1,500</span>
+                            </div>
+                            <div style="font-size:0.85rem; color:var(--text-muted); display:flex; flex-direction:column; gap:6px;">
+                                <label style="display:flex; align-items:center; gap:8px; cursor:pointer;">
+                                    <input type="checkbox" id="chkAccommodation" style="accent-color: #d4af37;">
+                                    <span>2-Night Campus Accommodation (+₹1,800)</span>
+                                </label>
+                                <label style="display:flex; align-items:center; gap:8px; cursor:pointer;">
+                                    <input type="checkbox" id="chkGalaDinner" style="accent-color: #d4af37;">
+                                    <span>Diplomatic Gala Dinner & Socials (+₹500)</span>
+                                </label>
+                            </div>
+                        </div>
+
                         <div class="form-group">
                             <label for="institution">School / College / Institution</label>
                             <input type="text" id="institution" placeholder="Enter your institution name" required>
@@ -518,6 +539,9 @@
                     <p style="color: var(--text-muted); font-size: 0.9rem; margin-bottom: 1rem;">
                         Allocations for all 7 committees are updated in real-time. Select your committee preference in the registration form.
                     </p>
+                    <div style="margin-bottom: 1rem;">
+                        <input type="text" id="matrixSearchInput" placeholder="🔍 Search committee, country or portfolio (e.g. USA, India, WHO, Crisis)..." style="width: 100%; padding: 10px 14px; background: rgba(13,17,23,0.8); border: 1px solid rgba(212,175,55,0.4); border-radius: 6px; color: #fff; font-size: 0.9rem; outline: none;">
+                    </div>
                     <div class="matrix-table-wrapper">
                         <table class="matrix-table">
                             <thead>

@@ -21,22 +21,28 @@ document.addEventListener("DOMContentLoaded", () => {
     }
     requestAnimationFrame(raf);
 
-    // Loading Screen Logic
-    setTimeout(() => {
+    // Loading Screen Logic with Instant Dismiss
+    function dismissLoader() {
         const loader = document.getElementById('loader');
-        if (loader) {
+        if (loader && !loader.classList.contains('hidden')) {
             loader.classList.add('hidden');
             document.body.classList.remove('loading-active');
-            
-            // Start scrolling again
             lenis.start();
-            
-            // Wait for slide up animation to finish before removing from DOM
             setTimeout(() => {
                 loader.style.display = 'none';
-            }, 1200);
+            }, 600);
         }
-    }, 5500);
+    }
+
+    const loaderTimer = setTimeout(dismissLoader, 4500);
+    const skipBtn = document.getElementById('skipLoaderBtn');
+    if (skipBtn) {
+        skipBtn.addEventListener('click', (e) => {
+            e.stopPropagation();
+            clearTimeout(loaderTimer);
+            dismissLoader();
+        });
+    }
 
     // Navbar Scroll Effect
     const navbar = document.querySelector('.navbar');
@@ -152,10 +158,72 @@ document.addEventListener("DOMContentLoaded", () => {
         });
     });
 
-    // Brochure Download Simulated Action
+    // Live Matrix Search & Filtering
+    const matrixSearchInput = document.getElementById('matrixSearchInput');
+    if (matrixSearchInput) {
+        matrixSearchInput.addEventListener('input', function () {
+            const query = this.value.toLowerCase().trim();
+            const rows = document.querySelectorAll('.matrix-table tbody tr');
+            rows.forEach(row => {
+                const text = row.textContent.toLowerCase();
+                row.style.display = text.includes(query) ? '' : 'none';
+            });
+        });
+    }
+
+    // Dynamic Delegate Fee Calculation
+    const feeAmountDisplay = document.getElementById('feeAmountDisplay');
+    const chkAccommodation = document.getElementById('chkAccommodation');
+    const chkGalaDinner = document.getElementById('chkGalaDinner');
+
+    function updateFeeEstimate() {
+        if (!feeAmountDisplay) return;
+        const track = delTypeSelect?.value || 'individual';
+        let baseFee = 1500;
+        if (track === 'school') baseFee = 2800;
+        else if (track === 'eb') baseFee = 1200;
+        else if (track === 'rapporteur') baseFee = 1000;
+
+        let total = baseFee;
+        if (chkAccommodation?.checked) total += 1800;
+        if (chkGalaDinner?.checked) total += 500;
+
+        feeAmountDisplay.textContent = `₹${total.toLocaleString('en-IN')}`;
+    }
+
+    // Brochure Download Handler with Generated Handbook File
     if (downloadBrochureBtn) {
         downloadBrochureBtn.addEventListener('click', () => {
-            showToast("Downloading SAARTHI 2026 Brochure (PDF)...");
+            const handbook = `# SAARTHI MODEL UNITED NATIONS 2026
+Theme: "Diplomacy, Dialogue, and Dharma"
+
+## Committees & Agendas
+1. UNGA: Addressing Global Sovereign Debt & Economic Stability
+2. WHO: Post-Pandemic Healthcare Infrastructure in the Global South
+3. AIPPM: Electoral Reform, Federal Autonomy & State Delimitation
+4. UNCSW: Women in STEM & Protection in Conflict Zones
+5. UNHRC: Right to Privacy in the Age of Mass Digital Surveillance
+6. Historic Crisis (Mahabharata): Moral Statecraft & Strategic Diplomacy
+7. NATO: Article 5 Deterrence & Baltic Regional Defense
+
+## Delegate Preparation
+- Position Papers: Due 7 days prior to conference opening
+- Formal Attire: Western Business Formal / Traditional Diplomatic
+- Rules of Procedure: Modified UNA-USA Format
+
+Contact: secretariat@saarthimun.org
+Official Website: SAARTHI 2026 Portal
+`;
+            const blob = new Blob([handbook], { type: 'text/markdown;charset=utf-8' });
+            const url = URL.createObjectURL(blob);
+            const a = document.createElement('a');
+            a.href = url;
+            a.download = 'SAARTHI_2026_Delegate_Handbook.md';
+            document.body.appendChild(a);
+            a.click();
+            document.body.removeChild(a);
+            URL.revokeObjectURL(url);
+            showToast("SAARTHI 2026 Delegate Handbook downloaded successfully!");
             closeModal(brochureModal);
         });
     }
@@ -164,11 +232,16 @@ document.addEventListener("DOMContentLoaded", () => {
     const delTypeSelect = document.getElementById('delType');
     const preferredCommitteeSelect = document.getElementById('preferredCommittee');
 
+    delTypeSelect?.addEventListener('change', updateFeeEstimate);
+    chkAccommodation?.addEventListener('change', updateFeeEstimate);
+    chkGalaDinner?.addEventListener('change', updateFeeEstimate);
+
     document.querySelectorAll('.select-form-track').forEach(btn => {
         btn.addEventListener('click', function () {
             const track = this.getAttribute('data-type');
             if (delTypeSelect && track) {
                 delTypeSelect.value = track;
+                updateFeeEstimate();
             }
         });
     });
@@ -177,7 +250,10 @@ document.addEventListener("DOMContentLoaded", () => {
     document.querySelectorAll('.apply-del-btn').forEach(btn => {
         btn.addEventListener('click', function () {
             const comm = this.getAttribute('data-comm');
-            if (delTypeSelect) delTypeSelect.value = 'individual';
+            if (delTypeSelect) {
+                delTypeSelect.value = 'individual';
+                updateFeeEstimate();
+            }
             if (preferredCommitteeSelect && comm) {
                 preferredCommitteeSelect.value = comm;
             }
