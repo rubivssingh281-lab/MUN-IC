@@ -1,20 +1,58 @@
-/* Global Variables & Reset */
+/**
+ * SAARTHI Model United Nations 2026
+ * Production Consolidated Stylesheet (Zero-Waterfall Mobile Optimized)
+ *
+ * Combines all design tokens, base rules, layout utilities, and component styles
+ * into a single unified stylesheet to eliminate the 15-file CSS sequential network waterfall.
+ */
+
+/* ==========================================================================
+   1. DESIGN TOKENS & CSS VARIABLES
+   ========================================================================== */
 :root {
+    /* Color Palette */
     --bg-dark: #040b16;
     --bg-surface: #0a1426;
     --bg-card: rgba(13, 26, 51, 0.7);
+    --bg-card-hover: rgba(16, 32, 60, 0.85);
+
+    /* Gold Accents */
     --gold-primary: #d4af37;
     --gold-secondary: #c5a059;
     --gold-gradient: linear-gradient(135deg, #f2d06b 0%, #d4af37 50%, #997100 100%);
+    --gold-glow: rgba(212, 175, 55, 0.25);
+    --gold-glow-strong: rgba(212, 175, 55, 0.5);
+
+    /* Text Colors */
     --text-main: #e2e8f0;
     --text-muted: #94a3b8;
-    
+    --text-light: #ffffff;
+
+    /* Status Colors */
+    --status-success: #4ade80;
+    --status-success-bg: rgba(34, 197, 94, 0.15);
+    --status-warning: #fbbf24;
+    --status-warning-bg: rgba(245, 158, 11, 0.15);
+
+    /* Typography */
     --font-heading: 'Cinzel', serif;
     --font-body: 'Inter', sans-serif;
-    
-    --transition-smooth: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+
+    /* Transitions & Elevation */
+    --transition-smooth: all 0.35s cubic-bezier(0.4, 0, 0.2, 1);
+    --transition-fast: all 0.2s ease;
+    --shadow-card: 0 10px 30px rgba(0, 0, 0, 0.5);
+    --shadow-gold: 0 4px 15px rgba(212, 175, 55, 0.3);
+
+    /* Borders */
+    --border-gold-subtle: 1px solid rgba(212, 175, 55, 0.2);
+    --border-gold-medium: 1px solid rgba(212, 175, 55, 0.35);
+    --border-gold-strong: 1px solid var(--gold-primary);
 }
 
+/* ==========================================================================
+   2. CSS RESET & BASE STYLES
+   ========================================================================== */
 * {
     margin: 0;
     padding: 0;
@@ -22,7 +60,8 @@
 }
 
 html {
-    scroll-behavior: initial; /* Handled by Lenis */
+    scroll-behavior: smooth;
+    -webkit-text-size-adjust: 100%;
 }
 
 body {
@@ -31,13 +70,39 @@ body {
     color: var(--text-main);
     line-height: 1.6;
     overflow-x: hidden;
+    min-height: 100vh;
+    -webkit-font-smoothing: antialiased;
+    text-rendering: optimizeSpeed;
 }
 
-/* Utilities */
-.container {
-    max-width: 1280px;
-    margin: 0 auto;
-    padding: 0 2rem;
+body.loading-active {
+    overflow: hidden;
+}
+
+img, video {
+    max-width: 100%;
+    height: auto;
+    display: block;
+}
+
+/* Eliminate 300ms mobile touch delay across interactive elements */
+a, button, input, select, textarea, .btn {
+    touch-action: manipulation;
+}
+
+button, input, select, textarea {
+    font-family: inherit;
+    font-size: inherit;
+    color: inherit;
+}
+
+/* ==========================================================================
+   3. TYPOGRAPHY SYSTEM
+   ========================================================================== */
+h1, h2, h3, h4, h5, h6 {
+    font-family: var(--font-heading);
+    font-weight: 700;
+    line-height: 1.2;
 }
 
 .text-gold {
@@ -48,24 +113,35 @@ body {
     display: inline-block;
 }
 
-h1, h2, h3, h4, h5, h6 {
-    font-family: var(--font-heading);
-    font-weight: 700;
-}
-
 .text-center { text-align: center; }
-.w-100 { width: 100%; }
-.mt-4 { margin-top: 1.5rem; }
-.mb-2 { margin-bottom: 0.75rem; }
+.text-left { text-align: left; }
+.text-right { text-align: right; }
 
-.pattern-bg {
-    background-image: linear-gradient(to bottom, rgba(4, 11, 22, 0.8), rgba(4, 11, 22, 0.95)), url('assets/pattern.jpg');
-    background-size: cover;
-    background-position: center;
-    background-attachment: fixed;
+.section-desc {
+    color: var(--text-muted);
+    font-size: 1rem;
+    line-height: 1.6;
 }
 
-/* Buttons */
+.w-100 { width: 100%; }
+.mt-1 { margin-top: 0.5rem; }
+.mt-2 { margin-top: 1rem; }
+.mt-3 { margin-top: 1.5rem; }
+.mt-4 { margin-top: 2rem; }
+.mb-1 { margin-bottom: 0.5rem; }
+.mb-2 { margin-bottom: 0.75rem; }
+.mb-3 { margin-bottom: 1.25rem; }
+.mb-4 { margin-bottom: 2rem; }
+
+/* ==========================================================================
+   4. GRID, CONTAINERS & BASE BUTTONS
+   ========================================================================== */
+.container {
+    max-width: 1280px;
+    margin: 0 auto;
+    padding: 0 2rem;
+}
+
 .btn {
     display: inline-flex;
     align-items: center;
@@ -83,6 +159,7 @@ h1, h2, h3, h4, h5, h6 {
     border: none;
     position: relative;
     overflow: hidden;
+    white-space: nowrap;
 }
 
 .btn-primary {
@@ -116,7 +193,140 @@ h1, h2, h3, h4, h5, h6 {
     font-size: 0.8rem;
 }
 
-/* Navbar */
+/* Base Card */
+.card {
+    background: var(--bg-card);
+    border: var(--border-gold-subtle);
+    border-radius: 15px;
+    padding: 2rem;
+    transition: var(--transition-smooth);
+    backdrop-filter: blur(5px);
+}
+
+.card:hover {
+    transform: translateY(-5px);
+    border-color: var(--gold-primary);
+    box-shadow: 0 10px 30px rgba(212, 175, 55, 0.1);
+}
+
+/* ==========================================================================
+   5. COMMON LAYOUTS & PATTERNS
+   ========================================================================== */
+section {
+    padding: 7rem 0;
+    position: relative;
+}
+
+.section-header {
+    text-align: center;
+    margin-bottom: 4rem;
+    max-width: 800px;
+    margin-inline: auto;
+}
+
+.section-header h2 {
+    font-size: 2.5rem;
+    margin-bottom: 0.5rem;
+}
+
+.section-header h3 {
+    font-size: 1.8rem;
+    color: white;
+    margin-bottom: 1rem;
+    font-weight: 400;
+    font-style: italic;
+}
+
+.pattern-bg {
+    background-image: linear-gradient(to bottom, rgba(4, 11, 22, 0.8), rgba(4, 11, 22, 0.95)), url('assets/pattern.jpg'), url('../../assets/pattern.jpg');
+    background-size: cover;
+    background-position: center;
+    background-attachment: fixed;
+}
+
+/* Page Banner / Hero for Subpages */
+.page-hero {
+    padding-top: 140px;
+    padding-bottom: 4rem;
+    text-align: center;
+    position: relative;
+    border-bottom: 1px solid rgba(212, 175, 55, 0.15);
+}
+
+.page-hero h1 {
+    font-size: 3rem;
+    margin-bottom: 1rem;
+}
+
+.page-hero .breadcrumb {
+    display: flex;
+    justify-content: center;
+    gap: 0.5rem;
+    align-items: center;
+    font-size: 0.85rem;
+    color: var(--text-muted);
+    font-family: var(--font-heading);
+    margin-bottom: 1.5rem;
+}
+
+.page-hero .breadcrumb a {
+    color: var(--gold-primary);
+    text-decoration: none;
+    transition: var(--transition-smooth);
+}
+
+.page-hero .breadcrumb a:hover {
+    text-decoration: underline;
+}
+
+/* ==========================================================================
+   6. SCROLLER & ANIMATION KEYFRAMES
+   ========================================================================== */
+html.lenis, html.lenis body {
+    height: auto;
+}
+
+.lenis.lenis-smooth {
+    scroll-behavior: auto !important;
+}
+
+.lenis.lenis-smooth [data-lenis-prevent] {
+    overscroll-behavior: contain;
+}
+
+.lenis.lenis-stopped {
+    overflow: hidden;
+}
+
+.fade-up {
+    opacity: 0;
+    transform: translateY(24px);
+    transition: opacity 0.5s ease-out, transform 0.5s ease-out;
+}
+
+.fade-up.visible {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+@keyframes float {
+    0% { transform: translateY(0px); }
+    50% { transform: translateY(-12px); }
+    100% { transform: translateY(0px); }
+}
+
+@keyframes spin {
+    100% { transform: rotate(360deg); }
+}
+
+@keyframes pulse {
+    0%, 100% { opacity: 1; }
+    50% { opacity: 0.85; }
+}
+
+/* ==========================================================================
+   7. NAVBAR COMPONENT
+   ========================================================================== */
 .navbar {
     position: fixed;
     top: 0;
@@ -129,7 +339,7 @@ h1, h2, h3, h4, h5, h6 {
 }
 
 .navbar.scrolled {
-    background: rgba(4, 11, 22, 0.9);
+    background: rgba(4, 11, 22, 0.92);
     backdrop-filter: blur(10px);
     padding: 1rem 0;
     border-bottom: 1px solid rgba(212, 175, 55, 0.2);
@@ -149,6 +359,7 @@ h1, h2, h3, h4, h5, h6 {
     font-size: 1.5rem;
     font-weight: 700;
     color: white;
+    text-decoration: none;
 }
 
 .logo i {
@@ -180,11 +391,13 @@ h1, h2, h3, h4, h5, h6 {
     transition: var(--transition-smooth);
 }
 
-.nav-links a:hover {
+.nav-links a:hover,
+.nav-links a.active {
     color: var(--gold-primary);
 }
 
-.nav-links a:hover::after {
+.nav-links a:hover::after,
+.nav-links a.active::after {
     width: 100%;
 }
 
@@ -195,9 +408,12 @@ h1, h2, h3, h4, h5, h6 {
     color: var(--gold-primary);
     font-size: 1.5rem;
     cursor: pointer;
+    touch-action: manipulation;
 }
 
-/* Hero Section */
+/* ==========================================================================
+   8. HERO COMPONENT & CONFERENCE BANNER
+   ========================================================================== */
 .hero-section {
     min-height: 100vh;
     padding-top: 120px;
@@ -315,12 +531,6 @@ h1, h2, h3, h4, h5, h6 {
     filter: blur(20px);
 }
 
-@keyframes float {
-    0% { transform: translateY(0px); }
-    50% { transform: translateY(-15px); }
-    100% { transform: translateY(0px); }
-}
-
 /* Conference Banner */
 .conference-banner {
     background: var(--bg-surface);
@@ -336,7 +546,7 @@ h1, h2, h3, h4, h5, h6 {
     justify-content: space-between;
     align-items: center;
     gap: 2rem;
-    box-shadow: 0 10px 30px rgba(0,0,0,0.5);
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.5);
     backdrop-filter: blur(10px);
 }
 
@@ -377,122 +587,116 @@ h1, h2, h3, h4, h5, h6 {
     line-height: 1.2;
 }
 
-/* Sections Common */
-section {
-    padding: 8rem 0;
-}
-
-.section-header {
-    text-align: center;
-    margin-bottom: 4rem;
-    max-width: 800px;
-    margin-inline: auto;
-}
-
-.section-header h2 {
-    font-size: 2.5rem;
-    margin-bottom: 0.5rem;
-}
-
-.section-header h3 {
-    font-size: 1.8rem;
-    color: white;
-    margin-bottom: 1rem;
-    font-weight: 400;
-    font-style: italic;
-}
-
-.section-desc {
-    color: var(--text-muted);
-}
-
-.about-quote-box {
-    background: rgba(13, 26, 51, 0.7);
-    border: 1px solid rgba(212, 175, 55, 0.35);
-    border-left: 4px solid var(--gold-primary);
-    border-radius: 14px;
-    padding: 2rem 2.5rem;
-    margin: 2.5rem auto 1.5rem;
-    max-width: 900px;
-    text-align: center;
-    position: relative;
-    box-shadow: 0 12px 35px rgba(0, 0, 0, 0.35);
-    backdrop-filter: blur(8px);
-}
-
-.about-quote-box .quote-icon {
-    font-size: 2.2rem;
-    color: var(--gold-primary);
-    margin-bottom: 0.75rem;
-    display: inline-block;
-    opacity: 0.9;
-}
-
-.about-statement {
-    font-family: var(--font-heading);
-    font-size: 1.15rem;
-    line-height: 1.85;
-    color: #f1f5f9;
-    font-style: italic;
-    letter-spacing: 0.3px;
-}
-
-/* Cards */
-.card {
-    background: var(--bg-card);
-    border: 1px solid rgba(212, 175, 55, 0.2);
-    border-radius: 15px;
-    padding: 2rem;
-    transition: var(--transition-smooth);
-    backdrop-filter: blur(5px);
-}
-
-.card:hover {
-    transform: translateY(-5px);
-    border-color: var(--gold-primary);
-    box-shadow: 0 10px 30px rgba(212, 175, 55, 0.1);
-}
-
-/* About Section */
-.about-cards {
-    display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
-    gap: 2rem;
-}
-
-.about-card {
-    text-align: center;
-    position: relative;
+/* ==========================================================================
+   9. LOADER COMPONENT
+   ========================================================================== */
+.loader {
+    position: fixed;
+    inset: 0;
+    background: #040b16;
+    z-index: 9999;
+    display: flex;
+    justify-content: center;
+    align-items: center;
     overflow: hidden;
+    transition: opacity 0.35s ease, transform 0.4s cubic-bezier(0.77, 0, 0.175, 1);
+    will-change: opacity, transform;
 }
 
-.about-card::before {
-    content: '';
+@media (min-width: 769px) {
+    .loader {
+        -webkit-mask-image: linear-gradient(to bottom, black 0%, black 33.33%, transparent 66.66%, transparent 100%);
+        mask-image: linear-gradient(to bottom, black 0%, black 33.33%, transparent 66.66%, transparent 100%);
+        -webkit-mask-size: 100% 300%;
+        mask-size: 100% 300%;
+        -webkit-mask-position: 50% 0%;
+        mask-position: 50% 0%;
+        transition: transform 0.8s cubic-bezier(0.77, 0, 0.175, 1), -webkit-mask-position 0.8s cubic-bezier(0.77, 0, 0.175, 1), mask-position 0.8s cubic-bezier(0.77, 0, 0.175, 1);
+    }
+
+    .loader.hidden {
+        transform: translateY(-100%);
+        -webkit-mask-position: 50% 100%;
+        mask-position: 50% 100%;
+    }
+}
+
+.loader-video {
     position: absolute;
     top: 0;
     left: 0;
     width: 100%;
     height: 100%;
-    background: radial-gradient(circle at top right, rgba(212, 175, 55, 0.1), transparent 70%);
+    object-fit: cover;
+    z-index: -2;
+    filter: brightness(1.1);
+}
+
+.loader-overlay {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(4, 11, 22, 0.45);
+    z-index: -1;
+}
+
+.loader.hidden {
+    opacity: 0;
+    transform: translateY(-100%);
     pointer-events: none;
 }
 
-.card-icon {
-    font-size: 3rem;
-    margin-bottom: 1rem;
+.loader-content {
+    text-align: center;
+    z-index: 1;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    padding: 1.5rem;
 }
 
-.about-card h4 {
-    font-size: 1.5rem;
-    margin-bottom: 1rem;
+.loader-logo-img {
+    max-width: 80vw;
+    width: 420px;
+    height: auto;
+    object-fit: contain;
+    animation: loaderLogoPulse 1.8s ease-in-out infinite;
 }
 
-.about-card p {
-    color: var(--text-muted);
-    font-size: 0.95rem;
+.loader-skip-btn {
+    position: absolute;
+    bottom: 2rem;
+    padding: 0.5rem 1.25rem;
+    font-size: 0.75rem;
+    font-family: var(--font-heading);
+    color: var(--gold-primary);
+    background: rgba(13, 26, 51, 0.85);
+    border: 1px solid rgba(212, 175, 55, 0.4);
+    border-radius: 20px;
+    cursor: pointer;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    z-index: 2;
+    transition: var(--transition-fast);
+    touch-action: manipulation;
 }
 
-/* Committees Section */
+.loader-skip-btn:active {
+    transform: scale(0.96);
+    background: rgba(212, 175, 55, 0.2);
+}
+
+@keyframes loaderLogoPulse {
+    0%, 100% { opacity: 0.9; transform: scale(1); }
+    50% { opacity: 1; transform: scale(1.03); }
+}
+
+/* ==========================================================================
+   10. COMMITTEE CARD COMPONENT
+   ========================================================================== */
 .committees-grid {
     display: grid;
     grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
@@ -506,6 +710,7 @@ section {
     position: relative;
     overflow: hidden;
     padding-top: 2.5rem;
+    height: 100%;
 }
 
 .committee-badge {
@@ -618,7 +823,9 @@ section {
     box-sizing: border-box;
 }
 
-/* Leadership Section (Founder, Secretary-General, Chief Advisor) */
+/* ==========================================================================
+   11. PROFILE CARD COMPONENT (LEADERSHIP)
+   ========================================================================== */
 .leadership-section {
     padding: 7rem 0;
     background: var(--bg-surface);
@@ -696,10 +903,6 @@ section {
     animation: spin 20s linear infinite;
 }
 
-@keyframes spin {
-    100% { transform: rotate(360deg); }
-}
-
 .profile-img img {
     width: 100%;
     height: 100%;
@@ -733,7 +936,9 @@ section {
     line-height: 1.6;
 }
 
-/* Resources & Registrations Section */
+/* ==========================================================================
+   12. RESOURCE CARD COMPONENT
+   ========================================================================== */
 .resources-section {
     padding: 7rem 0;
 }
@@ -857,7 +1062,9 @@ section {
     border-radius: 20px;
 }
 
-/* Modals & Dialogs */
+/* ==========================================================================
+   13. MODAL & DIALOG COMPONENT
+   ========================================================================== */
 .modal-overlay {
     position: fixed;
     inset: 0;
@@ -920,6 +1127,7 @@ section {
     display: flex;
     align-items: center;
     justify-content: center;
+    touch-action: manipulation;
 }
 
 .modal-close-btn:hover {
@@ -930,6 +1138,7 @@ section {
 .matrix-table-wrapper {
     overflow-x: auto;
     margin-top: 1rem;
+    -webkit-overflow-scrolling: touch;
 }
 
 .matrix-table {
@@ -966,18 +1175,20 @@ section {
 }
 
 .status-tag.open {
-    background: rgba(34, 197, 94, 0.15);
-    color: #4ade80;
+    background: var(--status-success-bg);
+    color: var(--status-success);
     border: 1px solid rgba(34, 197, 94, 0.3);
 }
 
 .status-tag.filling {
-    background: rgba(245, 158, 11, 0.15);
-    color: #fbbf24;
+    background: var(--status-warning-bg);
+    color: var(--status-warning);
     border: 1px solid rgba(245, 158, 11, 0.3);
 }
 
-/* Toast Notification */
+/* ==========================================================================
+   14. TOAST NOTIFICATION COMPONENT
+   ========================================================================== */
 .toast-notice {
     position: fixed;
     bottom: 2rem;
@@ -997,19 +1208,24 @@ section {
     opacity: 0;
     transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
     font-size: 0.95rem;
+    pointer-events: none;
 }
 
 .toast-notice.show {
     transform: translateY(0);
     opacity: 1;
+    pointer-events: auto;
 }
 
 .toast-notice i {
     font-size: 1.5rem;
     color: var(--gold-primary);
+    flex-shrink: 0;
 }
 
-/* Registration Section */
+/* ==========================================================================
+   15. REGISTRATION FORM & FOOTER
+   ========================================================================== */
 .registration-container {
     max-width: 600px;
     margin: 0 auto 4rem;
@@ -1017,7 +1233,7 @@ section {
     border: 1px solid rgba(212, 175, 55, 0.3);
     border-radius: 20px;
     padding: 3rem;
-    box-shadow: 0 15px 35px rgba(0,0,0,0.5);
+    box-shadow: 0 15px 35px rgba(0, 0, 0, 0.5);
     backdrop-filter: blur(10px);
 }
 
@@ -1034,9 +1250,11 @@ section {
     margin-bottom: 0.5rem;
     color: var(--text-main);
     font-size: 0.9rem;
+    font-weight: 500;
 }
 
-.form-group input, .form-group select {
+.form-group input, 
+.form-group select {
     width: 100%;
     padding: 1rem;
     background: rgba(4, 11, 22, 0.5);
@@ -1047,16 +1265,18 @@ section {
     transition: var(--transition-smooth);
 }
 
-.form-group input:focus, .form-group select:focus {
+.form-group input:focus, 
+.form-group select:focus {
     outline: none;
     border-color: var(--gold-primary);
     box-shadow: 0 0 10px rgba(212, 175, 55, 0.2);
 }
 
-/* Footer */
 .footer {
     border-top: 1px solid rgba(212, 175, 55, 0.2);
     padding-top: 4rem;
+    position: relative;
+    background: transparent;
 }
 
 .footer-content {
@@ -1077,6 +1297,7 @@ section {
     color: var(--text-muted);
     text-decoration: none;
     transition: var(--transition-smooth);
+    font-size: 0.95rem;
 }
 
 .footer-links a:hover {
@@ -1090,6 +1311,7 @@ section {
     display: flex;
     align-items: center;
     gap: 0.5rem;
+    font-size: 0.95rem;
 }
 
 .footer-socials {
@@ -1126,35 +1348,82 @@ section {
     font-size: 0.9rem;
 }
 
-/* Animations classes for intersection observer */
-.fade-up {
-    opacity: 0;
-    transform: translateY(30px);
-    transition: opacity 0.8s ease-out, transform 0.8s ease-out;
-}
-
-.fade-up.visible {
-    opacity: 1;
-    transform: translateY(0);
-}
-
-/* Responsive */
+/* ==========================================================================
+   16. MOBILE & LOW-END HARDWARE COMPREHENSIVE OVERRIDES
+   ========================================================================== */
 @media (max-width: 1024px) {
     .hero-title {
         font-size: 2.8rem;
     }
+
+    section {
+        padding: 5.5rem 0;
+    }
 }
 
 @media (max-width: 768px) {
+    /* 1. Eliminate Expensive GPU Blur Shaders */
+    .card,
+    .resource-card,
+    .profile-card,
+    .meta-badge,
+    .conference-banner,
+    .registration-container,
+    .toast-notice {
+        backdrop-filter: none !important;
+        -webkit-backdrop-filter: none !important;
+        background: #0d1a33 !important;
+    }
+
+    .navbar.scrolled {
+        backdrop-filter: none !important;
+        -webkit-backdrop-filter: none !important;
+        background: #040b16 !important;
+        padding: 0.85rem 0;
+    }
+
+    .nav-links.active {
+        backdrop-filter: none !important;
+        -webkit-backdrop-filter: none !important;
+        background: #060e1d !important;
+    }
+
+    .modal-overlay {
+        backdrop-filter: none !important;
+        -webkit-backdrop-filter: none !important;
+        background: rgba(4, 11, 22, 0.95) !important;
+    }
+
+    /* 2. Disable Scroll-Choking Fixed Backgrounds */
+    .pattern-bg {
+        background-attachment: scroll !important;
+    }
+
+    /* 3. Kill Continuous Animations on Mobile */
+    .profile-img::before {
+        animation: none !important;
+    }
+
+    .hero-image {
+        animation: none !important;
+    }
+
+    .hero-glow {
+        display: none !important;
+    }
+
+    /* 4. Snappier Fade Transitions */
+    .fade-up {
+        transform: translateY(12px);
+        transition: opacity 0.35s ease-out, transform 0.35s ease-out;
+    }
+
+    /* 5. Fluid Responsive Layouts */
     .container {
         padding: 0 1rem;
     }
 
     section {
-        padding: 4.5rem 0;
-    }
-
-    .leadership-section, .resources-section {
         padding: 4.5rem 0;
     }
 
@@ -1170,21 +1439,20 @@ section {
         font-size: 1.3rem;
     }
 
-    .about-quote-box {
-        padding: 1.5rem 1.25rem;
-        margin: 1.75rem auto 1rem;
+    .page-hero {
+        padding-top: 110px;
+        padding-bottom: 3rem;
     }
 
-    .about-statement {
-        font-size: 0.95rem;
-        line-height: 1.65;
+    .page-hero h1 {
+        font-size: 2.2rem;
     }
 
-    /* Navbar */
+    /* Navigation Drawer */
     .nav-links {
         display: none;
     }
-    
+
     .nav-links.active {
         display: flex;
         flex-direction: column;
@@ -1192,11 +1460,9 @@ section {
         top: 100%;
         left: 0;
         width: 100%;
-        background: rgba(4, 11, 22, 0.98);
-        backdrop-filter: blur(20px);
         padding: 1.5rem 2rem;
         border-bottom: 1px solid rgba(212, 175, 55, 0.3);
-        box-shadow: 0 15px 35px rgba(0, 0, 0, 0.8);
+        box-shadow: 0 15px 35px rgba(0, 0, 0, 0.9);
         gap: 1.25rem;
     }
 
@@ -1205,29 +1471,27 @@ section {
         padding: 0.5rem 0;
         border-bottom: 1px solid rgba(255, 255, 255, 0.05);
     }
-    
+
     .navbar .btn {
         display: none;
     }
-    
+
     .mobile-menu-btn {
         display: block;
     }
-    
-    /* Hero */
+
+    /* Hero section responsive */
     .hero-content {
         flex-direction: column;
         text-align: center;
         padding-top: 1.5rem;
     }
-    
+
     .hero-text {
         max-width: 100%;
     }
-    
+
     .hero-meta-badges {
-        display: flex;
-        flex-direction: row;
         justify-content: center;
         gap: 0.5rem;
         width: 100%;
@@ -1243,8 +1507,6 @@ section {
     }
 
     .hero-actions {
-        display: flex;
-        flex-direction: row;
         justify-content: center;
         gap: 0.6rem;
         width: 100%;
@@ -1256,131 +1518,18 @@ section {
         padding: 0.65rem 0.85rem;
         font-size: 0.75rem;
     }
-    
-@media (max-width: 768px) {
-    .container {
-        padding: 0 1rem;
-    }
 
-    section {
-        padding: 4.5rem 0;
-    }
-
-    .leadership-section, .resources-section {
-        padding: 4.5rem 0;
-    }
-
-    .section-header {
-        margin-bottom: 2.5rem;
-    }
-
-    .section-header h2 {
-        font-size: 2rem;
-    }
-
-    .section-header h3 {
-        font-size: 1.3rem;
-    }
-
-    .about-quote-box {
-        padding: 1.5rem 1.25rem;
-        margin: 1.75rem auto 1rem;
-    }
-
-    .about-statement {
-        font-size: 0.95rem;
-        line-height: 1.65;
-    }
-
-    /* Navbar */
-    .nav-links {
-        display: none;
-    }
-    
-    .nav-links.active {
-        display: flex;
-        flex-direction: column;
-        position: absolute;
-        top: 100%;
-        left: 0;
-        width: 100%;
-        background: rgba(4, 11, 22, 0.98);
-        backdrop-filter: blur(20px);
-        padding: 1.5rem 2rem;
-        border-bottom: 1px solid rgba(212, 175, 55, 0.3);
-        box-shadow: 0 15px 35px rgba(0, 0, 0, 0.8);
-        gap: 1.25rem;
-    }
-
-    .nav-links.active a {
-        font-size: 1.1rem;
-        padding: 0.5rem 0;
-        border-bottom: 1px solid rgba(255, 255, 255, 0.05);
-    }
-    
-    .navbar .btn {
-        display: none;
-    }
-    
-    .mobile-menu-btn {
-        display: block;
-    }
-    
-    /* Hero */
-    .hero-content {
-        flex-direction: column;
-        text-align: center;
-        padding-top: 1.5rem;
-    }
-    
-    .hero-text {
-        max-width: 100%;
-    }
-    
-    .hero-meta-badges {
-        display: flex;
-        flex-direction: row;
-        justify-content: center;
-        gap: 0.5rem;
-        width: 100%;
-    }
-
-    .meta-badge {
-        flex: 1;
-        max-width: 190px;
-        padding: 0.45rem 0.65rem;
-        font-size: 0.72rem;
-        justify-content: center;
-        gap: 0.35rem;
-    }
-
-    .hero-actions {
-        display: flex;
-        flex-direction: row;
-        justify-content: center;
-        gap: 0.6rem;
-        width: 100%;
-    }
-
-    .hero-actions .btn {
-        flex: 1;
-        max-width: 200px;
-        padding: 0.65rem 0.85rem;
-        font-size: 0.75rem;
-    }
-    
     .hero-image {
         width: 320px;
     }
-    
-    /* Conference Banner Stats - Symmetric & Aligned */
+
     .conference-banner {
         flex-direction: column;
         text-align: center;
         padding: 1.5rem 1.25rem;
         gap: 1.5rem;
     }
-    
+
     .banner-stats {
         display: grid;
         grid-template-columns: repeat(3, 1fr);
@@ -1390,17 +1539,12 @@ section {
     }
 
     .stat-item {
-        display: flex;
         flex-direction: column;
-        align-items: center;
-        justify-content: center;
-        text-align: center;
         padding: 0.75rem 0.35rem;
         background: rgba(13, 26, 51, 0.5);
         border: 1px solid rgba(212, 175, 55, 0.2);
         border-radius: 12px;
         min-height: 90px;
-        box-sizing: border-box;
     }
 
     .stat-item i {
@@ -1412,66 +1556,72 @@ section {
     .stat-item span {
         font-size: 0.7rem;
         line-height: 1.25;
-        font-weight: 600;
-        text-align: center;
-        min-height: 2.6em;
-        display: flex;
-        align-items: center;
-        justify-content: center;
     }
 
-    /* About Cards - Side by Side (2 columns) Symmetric */
-    .about-cards {
+    /* Committee Grids */
+    .committees-grid {
         grid-template-columns: repeat(2, 1fr);
         gap: 0.85rem;
     }
 
-    .about-cards .about-card:nth-child(3) {
+    .committee-card {
+        padding: 2.25rem 0.75rem 1.15rem;
+    }
+
+    .committee-badge {
+        top: 8px;
+        right: 8px;
+        font-size: 0.58rem;
+        padding: 0.15rem 0.45rem;
+    }
+
+    .committee-icon {
+        width: 50px;
+        height: 50px;
+        margin: 0 auto 0.65rem;
+    }
+
+    .committee-icon i {
+        font-size: 1.5rem;
+    }
+
+    .committee-card h4 {
+        font-size: 1.05rem;
+        min-height: 1.8rem;
+    }
+
+    .committee-fullname {
+        font-size: 0.7rem;
+        min-height: 2.6rem;
+    }
+
+    .committee-desc {
+        font-size: 0.74rem;
+        min-height: 5.8em;
+    }
+
+    .card-actions {
+        flex-direction: column;
+        gap: 0.4rem;
+    }
+
+    .card-actions .btn {
+        height: 35px;
+        font-size: 0.7rem;
+    }
+
+    .committees-grid .committee-card:nth-child(7) {
         grid-column: span 2;
-        max-width: 380px;
+        max-width: 360px;
         margin: 0 auto;
         width: 100%;
     }
 
-    .about-card {
-        padding: 1.35rem 0.85rem 1.15rem;
-        display: flex;
-        flex-direction: column;
-        height: 100%;
-        box-sizing: border-box;
-        text-align: center;
+    /* Leadership Grids */
+    .leadership-section {
+        padding: 4.5rem 0;
     }
 
-    .about-card .card-icon {
-        font-size: 2rem;
-        margin: 0 auto 0.5rem;
-        flex-shrink: 0;
-    }
-
-    .about-card h4 {
-        font-size: 1.05rem;
-        min-height: 1.8rem;
-        display: flex;
-        align-items: center;
-        justify-content: center;
-        margin-top: 0;
-        margin-bottom: 0.35rem;
-    }
-
-    .about-card p {
-        font-size: 0.74rem;
-        line-height: 1.45;
-        margin-top: 0;
-        flex: 1 1 auto;
-        min-height: 5.8em;
-        height: 5.8em;
-        display: -webkit-box;
-        -webkit-line-clamp: 4;
-        -webkit-box-orient: vertical;
-        overflow: hidden;
-    }
-
-    /* Leadership Profiles - Side by Side (2 columns) Symmetric */
     .leadership-grid {
         grid-template-columns: repeat(2, 1fr);
         gap: 0.85rem;
@@ -1486,18 +1636,12 @@ section {
 
     .profile-card {
         padding: 2.2rem 0.85rem 1.25rem;
-        display: flex;
-        flex-direction: column;
-        height: 100%;
-        box-sizing: border-box;
-        text-align: center;
     }
 
     .profile-img {
         width: 85px;
         height: 85px;
-        margin: 0 auto 0.75rem;
-        flex-shrink: 0;
+        margin-bottom: 0.75rem;
     }
 
     .profile-badge {
@@ -1508,141 +1652,25 @@ section {
 
     .profile-card h4 {
         font-size: 1.05rem;
-        line-height: 1.2;
         min-height: 2.4rem;
-        display: flex;
-        align-items: center;
-        justify-content: center;
-        margin-top: 0;
-        margin-bottom: 0.2rem;
     }
 
     .profile-role {
         font-size: 0.7rem;
         letter-spacing: 1px;
         min-height: 1.5rem;
-        display: flex;
-        align-items: center;
-        justify-content: center;
-        margin-top: 0;
-        margin-bottom: 0.5rem;
     }
 
     .profile-bio {
         font-size: 0.74rem;
-        line-height: 1.45;
-        margin-top: 0;
-        flex: 1 1 auto;
         min-height: 5.8em;
-        height: 5.8em;
-        display: -webkit-box;
-        -webkit-line-clamp: 4;
-        -webkit-box-orient: vertical;
-        overflow: hidden;
     }
 
-    /* 7 Committees - Side by Side (2 columns) Symmetric & Pinned Buttons */
-    .committees-grid {
-        grid-template-columns: repeat(2, 1fr);
-        gap: 0.85rem;
+    /* Resource Cards */
+    .resources-section {
+        padding: 4.5rem 0;
     }
 
-    .committee-card {
-        padding: 2.25rem 0.75rem 1.15rem;
-        display: flex;
-        flex-direction: column;
-        height: 100%;
-        box-sizing: border-box;
-        text-align: center;
-    }
-
-    .committee-badge {
-        top: 8px;
-        right: 8px;
-        font-size: 0.58rem;
-        padding: 0.15rem 0.45rem;
-    }
-
-    .committee-icon {
-        width: 50px;
-        height: 50px;
-        margin: 0 auto 0.65rem;
-        flex-shrink: 0;
-    }
-
-    .committee-icon i {
-        font-size: 1.5rem;
-    }
-
-    .committee-card h4 {
-        font-size: 1.05rem;
-        line-height: 1.2;
-        min-height: 1.8rem;
-        display: flex;
-        align-items: center;
-        justify-content: center;
-        margin-top: 0;
-        margin-bottom: 0.2rem;
-    }
-
-    .committee-fullname {
-        font-size: 0.7rem;
-        line-height: 1.25;
-        min-height: 2.6rem;
-        display: flex;
-        align-items: flex-start;
-        justify-content: center;
-        margin-top: 0;
-        margin-bottom: 0.5rem;
-        text-align: center;
-    }
-
-    .committee-desc {
-        font-size: 0.74rem;
-        line-height: 1.45;
-        margin-top: 0;
-        margin-bottom: 0.85rem;
-        flex: 1 1 auto;
-        min-height: 5.8em;
-        height: 5.8em;
-        display: -webkit-box;
-        -webkit-line-clamp: 4;
-        -webkit-box-orient: vertical;
-        overflow: hidden;
-        text-align: center;
-    }
-
-    .card-actions {
-        margin-top: auto;
-        width: 100%;
-        display: flex;
-        flex-direction: column;
-        gap: 0.4rem;
-    }
-
-    .card-actions .btn {
-        width: 100%;
-        height: 35px;
-        min-height: 35px;
-        max-height: 35px;
-        padding: 0 0.4rem;
-        font-size: 0.7rem;
-        letter-spacing: 0.5px;
-        display: inline-flex;
-        align-items: center;
-        justify-content: center;
-        box-sizing: border-box;
-        border-radius: 20px;
-    }
-
-    .committees-grid .committee-card:nth-child(7) {
-        grid-column: span 2;
-        max-width: 360px;
-        margin: 0 auto;
-        width: 100%;
-    }
-
-    /* 6 Resources - Side by Side (2 columns) Symmetric & Pinned Buttons */
     .resources-grid {
         grid-template-columns: repeat(2, 1fr);
         gap: 0.85rem;
@@ -1650,100 +1678,46 @@ section {
 
     .resource-card {
         padding: 1.35rem 0.85rem 1.15rem;
-        display: flex;
-        flex-direction: column;
-        height: 100%;
-        box-sizing: border-box;
-        text-align: left;
     }
 
     .resource-card-header {
-        display: flex;
-        justify-content: space-between;
-        align-items: center;
-        margin-top: 0;
-        margin-bottom: 0.75rem;
-        width: 100%;
         height: 44px;
-        flex-shrink: 0;
+        margin-bottom: 0.75rem;
     }
 
     .resource-icon {
         width: 44px;
         height: 44px;
         font-size: 1.35rem;
-        border-radius: 10px;
-        flex-shrink: 0;
     }
 
     .resource-badge {
         font-size: 0.6rem;
         padding: 0.2rem 0.5rem;
-        white-space: nowrap;
     }
 
     .resource-card h4 {
         font-size: 0.95rem;
-        line-height: 1.22;
         min-height: 3.4rem;
-        margin-top: 0;
-        margin-bottom: 0.35rem;
-        display: flex;
-        align-items: flex-start;
     }
 
     .resource-subtitle {
         font-size: 0.7rem;
-        line-height: 1.25;
-        color: var(--gold-secondary);
-        font-style: italic;
         min-height: 2.1rem;
-        margin-top: 0;
-        margin-bottom: 0.5rem;
-        display: flex;
-        align-items: flex-start;
     }
 
     .resource-desc,
     .resource-card p:not(.resource-subtitle) {
         font-size: 0.74rem;
-        line-height: 1.45;
-        color: var(--text-muted);
-        margin-top: 0;
-        margin-bottom: 0.85rem;
-        flex: 1 1 auto;
         min-height: 5.8em;
-        height: 5.8em;
-        display: -webkit-box;
-        -webkit-line-clamp: 4;
-        -webkit-box-orient: vertical;
-        overflow: hidden;
     }
 
     .resource-card .btn {
-        margin-top: auto;
-        width: 100%;
         height: 38px;
-        min-height: 38px;
-        max-height: 38px;
-        display: inline-flex;
-        align-items: center;
-        justify-content: center;
-        text-align: center;
-        padding: 0 0.35rem;
         font-size: 0.72rem;
-        line-height: 1.15;
-        letter-spacing: 0.3px;
-        box-sizing: border-box;
-        border-radius: 20px;
-        white-space: normal;
     }
 
-    /* Modals & Registration */
-    .registration-container {
-        padding: 2rem 1.25rem;
-    }
-
+    /* Modal dialog */
     .modal-container {
         padding: 1.5rem 1rem;
     }
@@ -1754,6 +1728,11 @@ section {
 
     .matrix-table th, .matrix-table td {
         padding: 0.55rem 0.5rem;
+    }
+
+    /* Registration */
+    .registration-container {
+        padding: 2rem 1.25rem;
     }
 }
 
@@ -1771,30 +1750,47 @@ section {
         letter-spacing: 1px;
     }
 
-    .section-header h2 {
-        font-size: 1.7rem;
-    }
-
     .hero-actions .btn {
         padding: 0.55rem 0.75rem;
         font-size: 0.72rem;
     }
 
-    .about-cards, .leadership-grid, .committees-grid, .resources-grid {
+    .section-header h2 {
+        font-size: 1.7rem;
+    }
+
+    .page-hero h1 {
+        font-size: 1.8rem;
+    }
+
+    .committees-grid,
+    .leadership-grid,
+    .resources-grid {
         gap: 0.55rem;
     }
 
-    .about-card, .profile-card, .committee-card, .resource-card {
-        padding: 1.15rem 0.65rem 0.9rem;
-        border-radius: 14px;
+    .committee-card,
+    .profile-card,
+    .resource-card {
+        padding: 1.8rem 0.65rem 0.9rem;
     }
 
-    .profile-card {
-        padding-top: 1.8rem;
+    .committee-icon {
+        width: 44px;
+        height: 44px;
     }
 
-    .committee-card {
-        padding-top: 1.8rem;
+    .committee-icon i {
+        font-size: 1.35rem;
+    }
+
+    .committee-card h4 {
+        font-size: 0.95rem;
+    }
+
+    .card-actions .btn {
+        height: 34px;
+        font-size: 0.66rem;
     }
 
     .profile-img {
@@ -1811,56 +1807,9 @@ section {
         min-height: 2.2rem;
     }
 
-    .profile-role {
-        font-size: 0.65rem;
-        min-height: 1.4rem;
-    }
-
     .profile-bio {
         font-size: 0.7rem;
-        line-height: 1.4;
         min-height: 5.6em;
-        height: 5.6em;
-    }
-
-    .committee-icon {
-        width: 44px;
-        height: 44px;
-        margin-bottom: 0.5rem;
-    }
-
-    .committee-icon i {
-        font-size: 1.35rem;
-    }
-
-    .committee-card h4 {
-        font-size: 0.95rem;
-        min-height: 1.6rem;
-    }
-
-    .committee-fullname {
-        font-size: 0.65rem;
-        min-height: 2.4rem;
-    }
-
-    .committee-desc {
-        font-size: 0.7rem;
-        line-height: 1.4;
-        min-height: 5.6em;
-        height: 5.6em;
-        margin-bottom: 0.65rem;
-    }
-
-    .card-actions .btn {
-        height: 34px;
-        min-height: 34px;
-        max-height: 34px;
-        font-size: 0.66rem;
-    }
-
-    .resource-card-header {
-        height: 38px;
-        margin-bottom: 0.6rem;
     }
 
     .resource-icon {
@@ -1869,40 +1818,22 @@ section {
         font-size: 1.2rem;
     }
 
-    .resource-badge {
-        font-size: 0.55rem;
-        padding: 0.15rem 0.4rem;
-    }
-
     .resource-card h4 {
         font-size: 0.9rem;
-        line-height: 1.2;
         min-height: 3.2rem;
-        margin-bottom: 0.25rem;
-    }
-
-    .resource-subtitle {
-        font-size: 0.65rem;
-        line-height: 1.25;
-        min-height: 2rem;
-        margin-bottom: 0.45rem;
-    }
-
-    .resource-desc,
-    .resource-card p:not(.resource-subtitle) {
-        font-size: 0.7rem;
-        line-height: 1.4;
-        min-height: 5.6em;
-        height: 5.6em;
-        margin-bottom: 0.75rem;
     }
 
     .resource-card .btn {
         height: 36px;
-        min-height: 36px;
-        max-height: 36px;
         font-size: 0.68rem;
-        padding: 0 0.35rem;
+    }
+
+    .toast-notice {
+        left: 1rem;
+        right: 1rem;
+        bottom: 1.5rem;
+        padding: 0.85rem 1.25rem;
+        font-size: 0.85rem;
     }
 
     .footer-content {
@@ -1910,87 +1841,27 @@ section {
     }
 }
 
-/* Loading Screen */
-.loader {
-    position: fixed;
-    inset: 0;
-    background: var(--bg-dark); /* fallback */
-    z-index: 9999;
-    display: flex;
-    justify-content: center;
-    align-items: center;
-    -webkit-mask-image: linear-gradient(to bottom, black 0%, black 33.33%, transparent 66.66%, transparent 100%);
-    mask-image: linear-gradient(to bottom, black 0%, black 33.33%, transparent 66.66%, transparent 100%);
-    -webkit-mask-size: 100% 300%;
-    mask-size: 100% 300%;
-    -webkit-mask-position: 50% 0%;
-    mask-position: 50% 0%;
-    transition: transform 1.2s cubic-bezier(0.77, 0, 0.175, 1), -webkit-mask-position 1.2s cubic-bezier(0.77, 0, 0.175, 1), mask-position 1.2s cubic-bezier(0.77, 0, 0.175, 1);
-    overflow: hidden;
-}
-
-.loader-video {
-    position: absolute;
-    top: 0;
-    left: 0;
-    width: 100%;
-    height: 100%;
-    object-fit: cover;
-    z-index: -2;
-    filter: brightness(1.15); /* Boost video brightness slightly */
-}
-
-.loader-overlay {
-    position: absolute;
-    top: 0;
-    left: 0;
-    width: 100%;
-    height: 100%;
-    background: rgba(4, 11, 22, 0.35); /* Reduced opacity to reveal more video brightness */
-    z-index: -1;
-}
-
-.loader.hidden {
-    transform: translateY(-100%);
-    -webkit-mask-position: 50% 100%;
-    mask-position: 50% 100%;
-}
-
-.loader-content {
-    text-align: center;
-    z-index: 1;
-    transform: translate(50px, -145px) scale(1.5); /* Offset right, shift up, scale 1.5x */
-    opacity: 0;
-    animation: fadeSlideLeft 2s 3.5s forwards ease-out; /* Fades and slides in at 3.5s */
-}
-
-@keyframes fadeSlideLeft {
-    0% { 
-        opacity: 0; 
-        transform: translate(50px, -145px) scale(1.5); 
+/* ==========================================================================
+   17. SYSTEM ACCESSIBILITY & LOW POWER HOOKS
+   ========================================================================== */
+@media (prefers-reduced-motion: reduce) {
+    *,
+    *::before,
+    *::after {
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.01ms !important;
+        scroll-behavior: auto !important;
     }
-    60% { 
-        opacity: 1; 
-        transform: translate(0, -145px) scale(1.5); 
-    }
-    100% { 
-        opacity: 1; 
-        transform: translate(0, -145px) scale(1.5); 
+
+    .fade-up {
+        opacity: 1 !important;
+        transform: none !important;
+        transition: none !important;
     }
 }
 
-.loader-logo-img {
-    max-width: 90vw;
-    width: 500px;
-    height: auto;
-    object-fit: contain;
-}
-
-@keyframes pulse {
-    0%, 100% { opacity: 1; }
-    50% { opacity: 0.8; }
-}
-
-body.loading-active {
-    overflow: hidden;
+html.is-low-power-device * {
+    text-shadow: none !important;
+    box-shadow: none !important;
 }

@@ -1,0 +1,8 @@
+/**
+ * Main Stylesheet Aggregator
+ * SAARTHI Model United Nations 2026
+ *
+ * Points directly to the consolidated production stylesheet (styles.css)
+ * to avoid cascading network waterfall requests.
+ */
+@import '../../styles.css';
