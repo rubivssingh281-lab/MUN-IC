@@ -5,22 +5,24 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>SAARTHI Model United Nations 2026 | Diplomacy, Dialogue, and Dharma</title>
-    <meta name="description" content="SAARTHI Model United Nations 2026: Through diplomacy, debate, negotiation, and critical thinking, SAARTHI invites delegates to step into the responsibility of leadership.">
-    <meta name="theme-color" content="#0d1117">
+    <meta name="description"
+        content="SAARTHI Model United Nations 2026: Through diplomacy, debate, negotiation, and critical thinking, SAARTHI invites delegates to step into the responsibility of leadership.">
+    <meta name="theme-color" content="#040914">
     <meta property="og:title" content="SAARTHI Model United Nations 2026 | Diplomacy, Dialogue, and Dharma">
-    <meta property="og:description" content="Through diplomacy, debate, negotiation, and critical thinking, SAARTHI invites delegates to step into the responsibility of leadership.">
+    <meta property="og:description"
+        content="Through diplomacy, debate, negotiation, and critical thinking, SAARTHI invites delegates to step into the responsibility of leadership.">
     <meta property="og:type" content="website">
     <meta property="og:image" content="assets/logo.png">
     <meta name="twitter:card" content="summary_large_image">
 
-    <!-- Google Fonts -->
+    <!-- Google Fonts: Editorial Serif (Cormorant Garamond) + Institutional Crest (Cinzel) + UI Sans (Inter) -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link
-        href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;600;700&family=Inter:wght@300;400;500;600&display=swap"
+        href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;600;700&family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,400;1,600&family=Inter:wght@300;400;500;600;700&display=swap"
         rel="stylesheet">
 
-    <!-- Phosphor Icons for UI elements -->
+    <!-- Phosphor Icons -->
     <script defer src="https://unpkg.com/@phosphor-icons/web"></script>
 
     <!-- Lenis Smooth Scroll -->
@@ -29,610 +31,1105 @@
     <link rel="stylesheet" href="styles.css">
 </head>
 
-<body class="loading-active">
-
-    <!-- Loading Screen -->
-    <div id="loader" class="loader">
-        <video autoplay muted loop playsinline preload="none" class="loader-video">
-            <source src="assets/loadingVID.mp4" type="video/mp4">
-        </video>
-        <div class="loader-overlay"></div>
-        <div class="loader-content">
-            <img src="assets/logo.png" alt="SAARTHI Logo" class="loader-logo-img" width="420" height="150" fetchpriority="high">
-        </div>
-        <button class="loader-skip-btn" id="loaderSkipBtn" aria-label="Skip intro animation">Skip Intro &rarr;</button>
-    </div>
+<body>
+    <a class="skip-link" href="#main-content">Skip to main content</a>
 
     <!-- Navigation -->
-    <header class="navbar">
-        <div class="container">
-            <div class="logo">
-                <i class="ph ph-globe-hemisphere-east text-gold"></i>
-                <span>SAARTHI <span class="text-gold">2026</span></span>
-            </div>
-            <nav class="nav-links">
-                <a href="#home">Home</a>
-                <a href="pages/about/index.html">About Us</a>
-                <a href="pages/leadership/index.html">Leadership</a>
-                <a href="pages/committees/index.html">Committees</a>
-                <a href="pages/resources/index.html">Resources</a>
-                <a href="pages/registration/index.html">Register</a>
-            </nav>
-            <a href="pages/registration/index.html" class="btn btn-primary">REGISTER NOW</a>
+    <header class="navbar" id="topNavbar">
+        <div class="container nav-container">
+            <a href="#home" class="brand-lockup" aria-label="SAARTHI Model United Nations 2026 Home">
+                <img src="assets/logo.png" alt="SAARTHI Crest" class="brand-crest">
+                <div class="brand-wordmark">
+                    <span class="brand-title">SAARTHI MUN</span>
+                    <span class="brand-year">EDITION 2026</span>
+                </div>
+            </a>
 
-            <button class="mobile-menu-btn">
-                <i class="ph ph-list"></i>
-            </button>
+            <nav class="nav-links" id="primaryNav" aria-label="Primary Navigation">
+                <a href="#about">The Chancellery</a>
+                <a href="#committees">Committees</a>
+                <a href="#timeline">Deadlines</a>
+                <a href="#resources">Resources</a>
+                <a href="#faq">FAQ</a>
+            </nav>
+
+            <div class="nav-actions">
+                <a href="#registration" class="btn btn-primary btn-nav">Apply Now</a>
+                <button type="button" class="mobile-menu-btn" id="mobileMenuBtn" aria-label="Toggle navigation menu"
+                    aria-expanded="false" aria-controls="primaryNav">
+                    <i class="ph ph-list" aria-hidden="true"></i>
+                </button>
+            </div>
         </div>
     </header>
 
-    <main>
-        <!-- Home Section -->
-        <section id="home" class="hero-section pattern-bg">
-            <div class="container hero-content">
-                <div class="hero-text">
-                    <h1 class="hero-title text-gold">SAARTHI MODEL<br>UNITED NATIONS 2026</h1>
-                    <h2 class="hero-subtitle">DIPLOMACY, DIALOGUE, AND DHARMA</h2>
-                    
-                    <div class="hero-meta-badges">
-                        <div class="meta-badge">
-                            <i class="ph ph-calendar"></i>
-                            <span><strong>DATE:</strong> TO BE ANNOUNCED</span>
-                        </div>
-                        <div class="meta-badge">
-                            <i class="ph ph-map-pin"></i>
-                            <span><strong>VENUE:</strong> TO BE ANNOUNCED</span>
-                        </div>
+    <main id="main-content">
+        <!-- Hero Section -->
+        <section id="home" class="hero-section">
+            <div class="ambient-pattern" aria-hidden="true"></div>
+            <div class="container hero-grid">
+                <div class="hero-editorial">
+                    <div class="eyebrow-rule">
+                        <span class="eyebrow-line"></span>
+                        <span class="eyebrow-text">Inaugural Diplomatic Assembly · 2026</span>
                     </div>
 
-                    <p class="hero-description">Join us for a dynamic diplomatic experience inspired by timeless values,
-                        seeking global harmony and resolution.</p>
+                    <h1 class="hero-title">
+                        SAARTHI Model<br>
+                        <span class="hero-title-accent">United Nations</span>
+                    </h1>
+
+                    <p class="hero-motto">“Diplomacy, Dialogue, and Dharma”</p>
+
+                    <p class="hero-description">
+                        A curated parliamentary forum uniting emerging scholars and statesmen to deliberate
+                        global security, sovereign governance, and moral statecraft with scholarly rigor.
+                    </p>
+
+                    <div class="hero-ledger" aria-label="Conference Key Details">
+                        <div class="ledger-cell">
+                            <span class="ledger-label">Conference Dates</span>
+                            <span class="ledger-value">To Be Announced</span>
+                        </div>
+                        <div class="ledger-divider" aria-hidden="true"></div>
+                        <div class="ledger-cell">
+                            <span class="ledger-label">Host Venue</span>
+                            <span class="ledger-value">To Be Announced</span>
+                        </div>
+                        <div class="ledger-divider" aria-hidden="true"></div>
+                        <div class="ledger-cell">
+                            <span class="ledger-label">Procedure</span>
+                            <span class="ledger-value">UNA-USA &amp; Crisis</span>
+                        </div>
+                    </div>
 
                     <div class="hero-actions">
                         <a href="#registration" class="btn btn-primary">Delegate Registration</a>
-                        <a href="#committees" class="btn btn-outline">Explore Committees</a>
+                        <a href="#committees" class="btn btn-outline">Explore 7 Councils</a>
+                        <button type="button" class="btn btn-ghost open-film-modal">
+                            <i class="ph ph-play-circle" aria-hidden="true"></i>
+                            <span>Curtain Raiser</span>
+                        </button>
                     </div>
                 </div>
-                <div class="hero-image-wrapper">
-                    <img src="assets/hero.jpg" alt="Flute and Peacock Feather" class="hero-image" width="500" height="500" fetchpriority="high" decoding="async">
-                    <div class="hero-glow"></div>
+
+                <div class="hero-artwork">
+                    <div class="artwork-frame">
+                        <img src="assets/hero.jpg"
+                            alt="SAARTHI emblem artwork featuring a golden flute and peacock feather on midnight mandala"
+                            class="artwork-img">
+                        <div class="artwork-caption">
+                            <img src="assets/logo.png" alt="" class="artwork-seal" aria-hidden="true">
+                            <span>Est. 2026 · Chancellery Seal</span>
+                        </div>
+                    </div>
                 </div>
             </div>
 
-            <!-- About Conference Banner -->
-            <div class="conference-banner container">
-                <div class="banner-header">
-                    <h3 class="text-gold">ABOUT THE CONFERENCE</h3>
-                    <p>SAARTHI 2026 brings together student leaders to engage in crucial global debates, fostering
-                        justice, leadership, and diplomacy.</p>
-                </div>
-                <div class="banner-stats">
-                    <div class="stat-item">
-                        <i class="ph ph-users-three text-gold"></i>
-                        <span>7 Dynamic<br>Committees</span>
+            <!-- Institutional Summary Ribbon -->
+            <div class="container">
+                <div class="metrics-ribbon reveal-on-scroll" aria-label="Conference Highlights">
+                    <div class="metric-item">
+                        <span class="metric-number">07</span>
+                        <span class="metric-label">Dynamic Councils &amp; Crisis Chambers</span>
                     </div>
-                    <div class="stat-item">
-                        <i class="ph ph-chalkboard-teacher text-gold"></i>
-                        <span>Expert<br>Executive Board</span>
+                    <div class="metric-item">
+                        <span class="metric-number">15+</span>
+                        <span class="metric-label">High-Stakes Diplomatic Agendas</span>
                     </div>
-                    <div class="stat-item">
-                        <i class="ph ph-scroll text-gold"></i>
-                        <span>15+ High Stake<br>Agendas</span>
+                    <div class="metric-item">
+                        <span class="metric-number">04</span>
+                        <span class="metric-label">Delegate, Delegation, EB &amp; Press Tracks</span>
+                    </div>
+                    <div class="metric-item">
+                        <span class="metric-number">Dais</span>
+                        <span class="metric-label">Seasoned Executive Board Adjudication</span>
                     </div>
                 </div>
             </div>
         </section>
 
-        <!-- About Us Section -->
-        <section id="about" class="about-section">
+        <!-- Letter from the Secretariat & Pillars -->
+        <section id="about" class="section-chancellery">
             <div class="container">
-                <div class="section-header">
-                    <h2 class="text-gold">ABOUT SAARTHI 2026</h2>
-                    <h3>"Diplomacy, Dialogue, and Dharma"</h3>
-                    
-                    <div class="about-quote-box">
-                        <i class="ph ph-quotes quote-icon"></i>
-                        <p class="about-statement">
-                            "Through diplomacy, debate, negotiation, and critical thinking, SAARTHI invites delegates to step beyond the comfort of silence and into the responsibility of leadership. Every argument becomes an opportunity to question, every disagreement a chance to understand, and every resolution a step towards meaningful change."
+                <div class="section-header reveal-on-scroll">
+                    <span class="section-kicker">I · The Chancellery Dispatch</span>
+                    <h2 class="section-title">A Forum Rooted in Purpose</h2>
+                    <p class="section-subtitle">
+                        Where classical parliamentary debate converges with ethical leadership and Indian civilizational thought.
+                    </p>
+                </div>
+
+                <div class="dispatch-layout reveal-on-scroll">
+                    <article class="secretariat-letter">
+                        <div class="letter-header">
+                            <img src="assets/logo.png" alt="SAARTHI Seal" class="letter-crest">
+                            <div>
+                                <span class="letter-tag">Official Welcoming Address</span>
+                                <h3 class="letter-heading">Letter from the Secretariat</h3>
+                            </div>
+                        </div>
+
+                        <blockquote class="letter-quote">
+                            “Through diplomacy, debate, negotiation, and critical thinking, SAARTHI invites
+                            delegates to step beyond the comfort of silence and into the responsibility of
+                            leadership. Every argument becomes an opportunity to question, every disagreement
+                            a chance to understand, and every resolution a step towards meaningful change.”
+                        </blockquote>
+
+                        <p class="letter-body">
+                            Modeled on the enduring rigor of premier international circuits, SAARTHI 2026 is designed
+                            without unnecessary friction—offering first-time delegates an accessible entry into multilateral
+                            consensus while testing seasoned statesmen in high-stakes historical and geopolitical crises.
                         </p>
-                    </div>
-                </div>
 
-                <div class="about-cards">
-                    <div class="card about-card">
-                        <i class="ph ph-compass text-gold card-icon"></i>
-                        <h4 class="text-gold">Our Vision</h4>
-                        <p>To cultivate a generation of leaders equipped with diplomatic acumen, critical thinking, and a profound sense of responsibility towards global dilemmas.</p>
-                    </div>
-                    <div class="card about-card">
-                        <i class="ph ph-globe text-gold card-icon"></i>
-                        <h4 class="text-gold">Who We Are</h4>
-                        <p>We are a dedicated team of passionate diplomats and thinkers committed to providing an exceptional MUN experience that challenges preconceptions and inspires action.</p>
-                    </div>
-                    <div class="card about-card">
-                        <i class="ph ph-feather text-gold card-icon"></i>
-                        <h4 class="text-gold">The Theme</h4>
-                        <p>Exploring the intersection of modern statecraft and eternal dharmic principles, guiding delegates to seek righteous, sustainable global resolutions.</p>
-                    </div>
-                </div>
-            </div>
-        </section>
+                        <div class="letter-signoff">
+                            <span class="signoff-line"></span>
+                            <div>
+                                <strong>The Secretariat</strong>
+                                <span>SAARTHI Model United Nations 2026</span>
+                            </div>
+                        </div>
+                    </article>
 
-        <!-- Leadership Section (Founder, Secretary-General, Chief Advisor) -->
-        <section id="leadership" class="leadership-section">
-            <div class="container">
-                <div class="section-header">
-                    <h2 class="text-gold">CONFERENCE LEADERSHIP</h2>
-                    <p class="section-desc">Guided by visionary leadership committed to intellectual rigor, diplomatic integrity, and delegates' growth.</p>
-                </div>
-
-                <div class="leadership-grid">
-                    <!-- Profile 1: Founder -->
-                    <div class="profile-card">
-                        <div class="profile-img">
-                            <img src="assets/profile.jpg" alt="Founder" loading="lazy" decoding="async" width="145" height="145">
+                    <div class="pillars-stack">
+                        <div class="pillar-row">
+                            <span class="pillar-numeral">I</span>
+                            <div class="pillar-copy">
+                                <h4>Our Vision</h4>
+                                <p>To cultivate a generation of leaders equipped with diplomatic acumen, critical inquiry, and a profound sense of stewardship toward global dilemmas.</p>
+                            </div>
                         </div>
-                        <h4 class="text-gold">Founder</h4>
-                        <p class="profile-role">IPSHITA CHAUDHARY</p>
-                        <p class="profile-bio">Envisioning SAARTHI as a beacon of principled leadership and transformative dialogue where youth step up to solve global dilemmas.</p>
-                    </div>
-
-                    <!-- Profile 2: Secretary-General -->
-                    <div class="profile-card highlighted-profile">
-                        <div class="profile-badge">Executive Head</div>
-                        <div class="profile-img">
-                            <img src="assets/profile.jpg" alt="Secretary-General" loading="lazy" decoding="async" width="145" height="145">
+                        <div class="pillar-row">
+                            <span class="pillar-numeral">II</span>
+                            <div class="pillar-copy">
+                                <h4>Who We Are</h4>
+                                <p>A dedicated secretariat of scholars, debaters, and organizers committed to delivering an intellectually rigorous and equitable MUN experience.</p>
+                            </div>
                         </div>
-                        <h4 class="text-gold">Secretary-General</h4>
-                        <p class="profile-role">Secretary-General</p>
-                        <p class="profile-bio">Leading the conference operations and substantive vision, ensuring an equitable, high-standard diplomatic platform for every delegate.</p>
-                    </div>
-
-                    <!-- Profile 3: Chief Advisor -->
-                    <div class="profile-card">
-                        <div class="profile-img">
-                            <img src="assets/profile.jpg" alt="Chief Advisor" loading="lazy" decoding="async" width="145" height="145">
-                        </div>
-                        <h4 class="text-gold">Chief Advisor</h4>
-                        <p class="profile-role">Chief Advisor</p>
-                        <p class="profile-bio">Providing strategic mentorship, institutional guidance, and diplomatic expertise to steer SAARTHI towards unprecedented heights.</p>
-                    </div>
-                </div>
-            </div>
-        </section>
-
-        <!-- Committees Section (7 Committees) -->
-        <section id="committees" class="committees-section pattern-bg">
-            <div class="container">
-                <div class="section-header">
-                    <h2 class="text-gold">7 DYNAMIC COMMITTEES</h2>
-                    <p class="section-desc">Designed to challenge delegates across classical multilateral diplomacy, crisis negotiation, and Indian political discourse.</p>
-                </div>
-
-                <div class="committees-grid">
-                    <!-- Committee 1: UNGA -->
-                    <div class="card committee-card">
-                        <div class="committee-icon">
-                            <i class="ph ph-shield-check text-gold"></i>
-                        </div>
-                        <h4 class="text-gold">UNGA</h4>
-                        <p class="committee-fullname">(United Nations General Assembly)</p>
-                        <p class="committee-desc">Addressing complex international security landscapes, multilateral disarmament pacts, and the preservation of global peace.</p>
-                        <div class="card-actions">
-                            <button class="btn btn-primary btn-sm view-matrix-btn" data-committee="UNGA">View Matrix</button>
-                            <a href="#registration" class="btn btn-outline btn-sm apply-del-btn" data-comm="UNGA">Apply Now</a>
-                        </div>
-                    </div>
-
-                    <!-- Committee 2: WHO (beginner) -->
-                    <div class="card committee-card">
-                        <span class="committee-badge beginner">Beginner Friendly</span>
-                        <div class="committee-icon">
-                            <i class="ph ph-heartbeat text-gold"></i>
-                        </div>
-                        <h4 class="text-gold">WHO</h4>
-                        <p class="committee-fullname">(World Health Organization - Beginner)</p>
-                        <p class="committee-desc">An accessible committee tailored for first-time delegates to build parliamentary acumen while tackling global health equity and pandemics.</p>
-                        <div class="card-actions">
-                            <button class="btn btn-primary btn-sm view-matrix-btn" data-committee="WHO">View Matrix</button>
-                            <a href="#registration" class="btn btn-outline btn-sm apply-del-btn" data-comm="WHO">Apply Now</a>
-                        </div>
-                    </div>
-
-                    <!-- Committee 3: AIPPM -->
-                    <div class="card committee-card">
-                        <div class="committee-icon">
-                            <i class="ph ph-bank text-gold"></i>
-                        </div>
-                        <h4 class="text-gold">AIPPM</h4>
-                        <p class="committee-fullname">(All India Political Parties Meet)</p>
-                        <p class="committee-desc">A fiery simulation of Indian parliamentary politics, deliberating upon constitutional governance, national policy, and socio-economic legislation.</p>
-                        <div class="card-actions">
-                            <button class="btn btn-primary btn-sm view-matrix-btn" data-committee="AIPPM">View Matrix</button>
-                            <a href="#registration" class="btn btn-outline btn-sm apply-del-btn" data-comm="AIPPM">Apply Now</a>
-                        </div>
-                    </div>
-
-                    <!-- Committee 4: UNCSW -->
-                    <div class="card committee-card">
-                        <div class="committee-icon">
-                            <i class="ph ph-scales text-gold"></i>
-                        </div>
-                        <h4 class="text-gold">UNCSW</h4>
-                        <p class="committee-fullname">(Commission on the Status of Women)</p>
-                        <p class="committee-desc">Advancing global gender equality, socio-economic empowerment, eliminating institutional vulnerabilities, and upholding women's fundamental rights.</p>
-                        <div class="card-actions">
-                            <button class="btn btn-primary btn-sm view-matrix-btn" data-committee="UNCSW">View Matrix</button>
-                            <a href="#registration" class="btn btn-outline btn-sm apply-del-btn" data-comm="UNCSW">Apply Now</a>
-                        </div>
-                    </div>
-
-                    <!-- Committee 5: UNHRC -->
-                    <div class="card committee-card">
-                        <div class="committee-icon">
-                            <i class="ph ph-hand-heart text-gold"></i>
-                        </div>
-                        <h4 class="text-gold">UNHRC</h4>
-                        <p class="committee-fullname">(United Nations Human Rights Council)</p>
-                        <p class="committee-desc">Investigating urgent human rights situations, protecting civil liberties, upholding humanitarian covenants, and championing justice worldwide.</p>
-                        <div class="card-actions">
-                            <button class="btn btn-primary btn-sm view-matrix-btn" data-committee="UNHRC">View Matrix</button>
-                            <a href="#registration" class="btn btn-outline btn-sm apply-del-btn" data-comm="UNHRC">Apply Now</a>
-                        </div>
-                    </div>
-
-                    <!-- Committee 6: MAHABHARATA -->
-                    <div class="card committee-card">
-                        <span class="committee-badge special">Special Crisis</span>
-                        <div class="committee-icon">
-                            <i class="ph ph-sword text-gold"></i>
-                        </div>
-                        <h4 class="text-gold">MAHABHARATA</h4>
-                        <p class="committee-fullname">(Historic & Dharmic Crisis Committee)</p>
-                        <p class="committee-desc">Enter the epic political and ethical battlefield of Hastinapur. Test strategic diplomacy, moral rajneeti, and timeless dharma amidst monumental stakes.</p>
-                        <div class="card-actions">
-                            <button class="btn btn-primary btn-sm view-matrix-btn" data-committee="MAHABHARATA">View Matrix</button>
-                            <a href="#registration" class="btn btn-outline btn-sm apply-del-btn" data-comm="MAHABHARATA">Apply Now</a>
-                        </div>
-                    </div>
-
-                    <!-- Committee 7: NATO -->
-                    <div class="card committee-card">
-                        <div class="committee-icon">
-                            <i class="ph ph-shield-star text-gold"></i>
-                        </div>
-                        <h4 class="text-gold">NATO</h4>
-                        <p class="committee-fullname">(North Atlantic Treaty Organization)</p>
-                        <p class="committee-desc">Executing collective security doctrines, deterrence strategies, modern alliance dynamics, and response protocols to emerging regional conflicts.</p>
-                        <div class="card-actions">
-                            <button class="btn btn-primary btn-sm view-matrix-btn" data-committee="NATO">View Matrix</button>
-                            <a href="#registration" class="btn btn-outline btn-sm apply-del-btn" data-comm="NATO">Apply Now</a>
+                        <div class="pillar-row">
+                            <span class="pillar-numeral">III</span>
+                            <div class="pillar-copy">
+                                <h4>Diplomacy &amp; Dharma</h4>
+                                <p>Exploring the intersection of modern statecraft and timeless dharmic ethics—challenging delegates to forge righteous, durable resolutions.</p>
+                            </div>
                         </div>
                     </div>
                 </div>
             </div>
         </section>
 
-        <!-- Resources & Applications Section (6 Items) -->
-        <section id="resources" class="resources-section">
+        <!-- Conference Leadership / Secretariat -->
+        <section id="leadership" class="section-leadership">
             <div class="container">
-                <div class="section-header">
-                    <h2 class="text-gold">RESOURCES & APPLICATIONS</h2>
-                    <p class="section-desc">Access official conference documentation, country allocations, and specialized application forms for SAARTHI 2026.</p>
+                <div class="section-header reveal-on-scroll">
+                    <span class="section-kicker">II · Governance &amp; Patronage</span>
+                    <h2 class="section-title">Conference Leadership</h2>
+                    <p class="section-subtitle">
+                        Guided by visionary patrons and secretariat officers dedicated to academic integrity and delegate mentorship.
+                    </p>
                 </div>
 
-                <div class="resources-grid">
-                    <!-- Resource a: Brochure -->
-                    <div class="card resource-card">
-                        <div class="resource-card-header">
-                            <div class="resource-icon">
-                                <i class="ph ph-file-pdf"></i>
-                            </div>
-                            <span class="resource-badge">Official PDF</span>
+                <div class="leadership-grid reveal-on-scroll">
+                    <article class="leader-card">
+                        <div class="leader-medallion">
+                            <img src="assets/profile.jpg" alt="Ipshita Chaudhary, Founder and Patron" loading="lazy" decoding="async">
                         </div>
-                        <h4 class="text-gold">Brochure</h4>
-                        <p class="resource-subtitle">Conference Prospectus & Guide</p>
-                        <p class="resource-desc">Comprehensive conference overview containing the vision, committee briefs, rules of procedure, schedule, and delegate code of conduct.</p>
-                        <button class="btn btn-primary btn-sm open-brochure-modal">Download Brochure</button>
-                    </div>
+                        <span class="leader-rank">Patronage</span>
+                        <h3 class="leader-name">Ipshita Chaudhary</h3>
+                        <p class="leader-role">Founder &amp; Patron</p>
+                        <p class="leader-bio">Envisioning SAARTHI as a beacon of principled leadership and transformative dialogue where youth step forward to confront global dilemmas.</p>
+                    </article>
 
-                    <!-- Resource b: Individual Delegate Form -->
-                    <div class="card resource-card">
-                        <div class="resource-card-header">
-                            <div class="resource-icon">
-                                <i class="ph ph-user"></i>
-                            </div>
-                            <span class="resource-badge">Open Now</span>
+                    <article class="leader-card leader-card-featured">
+                        <span class="leader-seal">Executive Head</span>
+                        <div class="leader-medallion">
+                            <img src="assets/profile.jpg" alt="Secretary-General Portrait" loading="lazy" decoding="async">
                         </div>
-                        <h4 class="text-gold">Individual Delegate Form</h4>
-                        <p class="resource-subtitle">Solo Delegate Application</p>
-                        <p class="resource-desc">Register as an individual delegate. Select your committee preferences and preferred country/character portfolios across all 7 committees.</p>
-                        <a href="#registration" class="btn btn-primary btn-sm select-form-track" data-type="individual">Register as Delegate</a>
-                    </div>
+                        <span class="leader-rank">Secretariat</span>
+                        <h3 class="leader-name">Secretary-General</h3>
+                        <p class="leader-role">Secretary-General</p>
+                        <p class="leader-bio">Directing conference operations and substantive vision to uphold an impartial, world-class diplomatic forum for every participating delegate.</p>
+                    </article>
 
-                    <!-- Resource c: Matrix -->
-                    <div class="card resource-card">
-                        <div class="resource-card-header">
-                            <div class="resource-icon">
-                                <i class="ph ph-table"></i>
-                            </div>
-                            <span class="resource-badge">Live Allocations</span>
+                    <article class="leader-card">
+                        <div class="leader-medallion">
+                            <img src="assets/profile.jpg" alt="Chief Advisor Portrait" loading="lazy" decoding="async">
                         </div>
-                        <h4 class="text-gold">Country & Portfolio Matrix</h4>
-                        <p class="resource-subtitle">Real-Time Committee Allocations</p>
-                        <p class="resource-desc">Browse the exhaustive matrix of available countries, ministries, and crisis portfolios across UNGA, WHO, AIPPM, UNCSW, UNHRC, Mahabharata, and NATO.</p>
-                        <button class="btn btn-primary btn-sm view-matrix-btn" data-committee="all">View Country Matrix</button>
-                    </div>
+                        <span class="leader-rank">Advisory</span>
+                        <h3 class="leader-name">Chief Advisor</h3>
+                        <p class="leader-role">Chief Advisor</p>
+                        <p class="leader-bio">Providing strategic mentorship, institutional governance, and procedural guidance to elevate SAARTHI’s academic standing.</p>
+                    </article>
+                </div>
+            </div>
+        </section>
 
-                    <!-- Resource d: School Delegation Form -->
-                    <div class="card resource-card">
-                        <div class="resource-card-header">
-                            <div class="resource-icon">
-                                <i class="ph ph-buildings"></i>
-                            </div>
-                            <span class="resource-badge">Institutions</span>
-                        </div>
-                        <h4 class="text-gold">School Delegation Form</h4>
-                        <p class="resource-subtitle">Institutional Delegation Portal</p>
-                        <p class="resource-desc">Register institutional contingents from schools and colleges with faculty advisor coordination and group portfolio allocation perks.</p>
-                        <a href="#registration" class="btn btn-primary btn-sm select-form-track" data-type="school">Register Delegation</a>
-                    </div>
+        <!-- Committees Section -->
+        <section id="committees" class="section-committees">
+            <div class="container">
+                <div class="section-header reveal-on-scroll">
+                    <span class="section-kicker">III · Academic Matrix</span>
+                    <h2 class="section-title">Seven Dynamic Committees</h2>
+                    <p class="section-subtitle">
+                        Curated across classical United Nations organs, Indian parliamentary discourse, and specialized crisis chambers.
+                    </p>
+                </div>
 
-                    <!-- Resource e: EB Application -->
-                    <div class="card resource-card">
-                        <div class="resource-card-header">
-                            <div class="resource-icon">
-                                <i class="ph ph-gavel"></i>
-                            </div>
-                            <span class="resource-badge">Leadership</span>
-                        </div>
-                        <h4 class="text-gold">EB Application</h4>
-                        <p class="resource-subtitle">Executive Board Portal</p>
-                        <p class="resource-desc">Apply to adjudicate and preside over one of the 7 committees as Chairperson, Vice-Chairperson, or Director. Shape debate from the dais.</p>
-                        <a href="#registration" class="btn btn-primary btn-sm select-form-track" data-type="eb">Apply for EB</a>
-                    </div>
+                <!-- Category Filter Bar -->
+                <div class="committee-filters" role="tablist" aria-label="Filter committees by category">
+                    <button type="button" class="filter-pill active" role="tab" aria-selected="true" data-filter="all">
+                        All Councils <span class="pill-count">7</span>
+                    </button>
+                    <button type="button" class="filter-pill" role="tab" aria-selected="false" data-filter="un">
+                        United Nations &amp; Security <span class="pill-count">5</span>
+                    </button>
+                    <button type="button" class="filter-pill" role="tab" aria-selected="false" data-filter="indian-crisis">
+                        Indian Polity &amp; Crisis <span class="pill-count">2</span>
+                    </button>
+                    <button type="button" class="filter-pill" role="tab" aria-selected="false" data-filter="beginner">
+                        Beginner Friendly <span class="pill-count">1</span>
+                    </button>
+                </div>
 
-                    <!-- Resource f: Rapporteur Application -->
-                    <div class="card resource-card">
-                        <div class="resource-card-header">
-                            <div class="resource-icon">
-                                <i class="ph ph-newspaper"></i>
-                            </div>
-                            <span class="resource-badge">Press Corps</span>
+                <div class="committees-grid" id="committeesGrid">
+                    <!-- 1. UNGA -->
+                    <article class="committee-card" data-category="un">
+                        <div class="committee-top">
+                            <div class="committee-icon"><i class="ph ph-shield-check" aria-hidden="true"></i></div>
+                            <span class="committee-tag">All Levels · UN Organ</span>
                         </div>
-                        <h4 class="text-gold">Rapporteur Application</h4>
-                        <p class="resource-subtitle">International Press & Reporting</p>
-                        <p class="resource-desc">Join the conference reporting and journalism corps. Draft official press releases, committee summaries, and investigative conference chronicles.</p>
-                        <a href="#registration" class="btn btn-primary btn-sm select-form-track" data-type="rapporteur">Apply as Rapporteur</a>
+                        <h3 class="committee-code">UNGA</h3>
+                        <p class="committee-fullname">United Nations General Assembly</p>
+                        <div class="committee-agenda">
+                            <span class="agenda-label">Agenda</span>
+                            <p>Addressing Global Sovereign Debt &amp; Economic Stability</p>
+                        </div>
+                        <p class="committee-desc">Deliberating complex international security architecture, multilateral disarmament pacts, and global economic resilience.</p>
+                        <div class="committee-actions">
+                            <button type="button" class="btn btn-primary btn-sm view-matrix-btn" data-committee="UNGA">View Matrix</button>
+                            <a href="#registration" class="btn btn-outline btn-sm apply-del-btn" data-comm="UNGA">Apply</a>
+                        </div>
+                    </article>
+
+                    <!-- 2. WHO -->
+                    <article class="committee-card" data-category="un beginner">
+                        <div class="committee-top">
+                            <div class="committee-icon"><i class="ph ph-heartbeat" aria-hidden="true"></i></div>
+                            <span class="committee-tag tag-beginner">Beginner Friendly</span>
+                        </div>
+                        <h3 class="committee-code">WHO</h3>
+                        <p class="committee-fullname">World Health Organization</p>
+                        <div class="committee-agenda">
+                            <span class="agenda-label">Agenda</span>
+                            <p>Post-Pandemic Healthcare Infrastructure in the Global South</p>
+                        </div>
+                        <p class="committee-desc">An accessible forum tailored for first-time delegates to master parliamentary procedure while tackling global health equity.</p>
+                        <div class="committee-actions">
+                            <button type="button" class="btn btn-primary btn-sm view-matrix-btn" data-committee="WHO">View Matrix</button>
+                            <a href="#registration" class="btn btn-outline btn-sm apply-del-btn" data-comm="WHO">Apply</a>
+                        </div>
+                    </article>
+
+                    <!-- 3. AIPPM -->
+                    <article class="committee-card" data-category="indian-crisis">
+                        <div class="committee-top">
+                            <div class="committee-icon"><i class="ph ph-bank" aria-hidden="true"></i></div>
+                            <span class="committee-tag">Intermediate · Indian Polity</span>
+                        </div>
+                        <h3 class="committee-code">AIPPM</h3>
+                        <p class="committee-fullname">All India Political Parties Meet</p>
+                        <div class="committee-agenda">
+                            <span class="agenda-label">Agenda</span>
+                            <p>Electoral Reform, Federal Autonomy &amp; State Delimitation</p>
+                        </div>
+                        <p class="committee-desc">A high-intensity simulation of Indian parliamentary statecraft, debating constitutional governance, national policy, and socio-economic law.</p>
+                        <div class="committee-actions">
+                            <button type="button" class="btn btn-primary btn-sm view-matrix-btn" data-committee="AIPPM">View Matrix</button>
+                            <a href="#registration" class="btn btn-outline btn-sm apply-del-btn" data-comm="AIPPM">Apply</a>
+                        </div>
+                    </article>
+
+                    <!-- 4. UNCSW -->
+                    <article class="committee-card" data-category="un">
+                        <div class="committee-top">
+                            <div class="committee-icon"><i class="ph ph-scales" aria-hidden="true"></i></div>
+                            <span class="committee-tag">All Levels · ECOSOC Body</span>
+                        </div>
+                        <h3 class="committee-code">UNCSW</h3>
+                        <p class="committee-fullname">Commission on the Status of Women</p>
+                        <div class="committee-agenda">
+                            <span class="agenda-label">Agenda</span>
+                            <p>Women in STEM &amp; Protection in Conflict Zones</p>
+                        </div>
+                        <p class="committee-desc">Advancing global gender parity, institutional empowerment, and robust humanitarian protections across vulnerable regions.</p>
+                        <div class="committee-actions">
+                            <button type="button" class="btn btn-primary btn-sm view-matrix-btn" data-committee="UNCSW">View Matrix</button>
+                            <a href="#registration" class="btn btn-outline btn-sm apply-del-btn" data-comm="UNCSW">Apply</a>
+                        </div>
+                    </article>
+
+                    <!-- 5. UNHRC -->
+                    <article class="committee-card" data-category="un">
+                        <div class="committee-top">
+                            <div class="committee-icon"><i class="ph ph-hand-heart" aria-hidden="true"></i></div>
+                            <span class="committee-tag">All Levels · UN Council</span>
+                        </div>
+                        <h3 class="committee-code">UNHRC</h3>
+                        <p class="committee-fullname">United Nations Human Rights Council</p>
+                        <div class="committee-agenda">
+                            <span class="agenda-label">Agenda</span>
+                            <p>Right to Privacy in the Age of Mass Digital Surveillance</p>
+                        </div>
+                        <p class="committee-desc">Investigating civil liberties in the digital era, upholding international humanitarian covenants, and safeguarding fundamental rights.</p>
+                        <div class="committee-actions">
+                            <button type="button" class="btn btn-primary btn-sm view-matrix-btn" data-committee="UNHRC">View Matrix</button>
+                            <a href="#registration" class="btn btn-outline btn-sm apply-del-btn" data-comm="UNHRC">Apply</a>
+                        </div>
+                    </article>
+
+                    <!-- 6. NATO -->
+                    <article class="committee-card" data-category="un">
+                        <div class="committee-top">
+                            <div class="committee-icon"><i class="ph ph-shield-star" aria-hidden="true"></i></div>
+                            <span class="committee-tag">Intermediate · Security</span>
+                        </div>
+                        <h3 class="committee-code">NATO</h3>
+                        <p class="committee-fullname">North Atlantic Treaty Organization</p>
+                        <div class="committee-agenda">
+                            <span class="agenda-label">Agenda</span>
+                            <p>Article 5 Deterrence &amp; Baltic Regional Defense</p>
+                        </div>
+                        <p class="committee-desc">Executing collective security doctrines, allied deterrence posture, and coordinated tactical responses to emerging regional flashpoints.</p>
+                        <div class="committee-actions">
+                            <button type="button" class="btn btn-primary btn-sm view-matrix-btn" data-committee="NATO">View Matrix</button>
+                            <a href="#registration" class="btn btn-outline btn-sm apply-del-btn" data-comm="NATO">Apply</a>
+                        </div>
+                    </article>
+
+                    <!-- 7. MAHABHARATA (Flagship Full-Row Spotlight when unfiltered) -->
+                    <article class="committee-card committee-card-highlight" data-category="indian-crisis">
+                        <div class="committee-top">
+                            <div class="committee-icon"><i class="ph ph-sword" aria-hidden="true"></i></div>
+                            <span class="committee-tag tag-crisis">Flagship Special Crisis · Historic</span>
+                        </div>
+                        <div class="committee-flagship-body">
+                            <div>
+                                <h3 class="committee-code">MAHABHARATA</h3>
+                                <p class="committee-fullname">Historic &amp; Dharmic Crisis Council</p>
+                                <p class="committee-desc">Step into the epic political and ethical crucible of Hastinapur—testing strategic Rajneeti, real-time cabinet directives, and timeless Dharma amidst monumental stakes.</p>
+                            </div>
+                            <div class="committee-flagship-side">
+                                <div class="committee-agenda">
+                                    <span class="agenda-label">Flagship Crisis Mandate</span>
+                                    <p>Moral Statecraft &amp; Strategic Diplomacy in Hastinapur</p>
+                                </div>
+                                <div class="committee-actions">
+                                    <button type="button" class="btn btn-primary btn-sm view-matrix-btn" data-committee="MAHABHARATA">View Matrix</button>
+                                    <a href="#registration" class="btn btn-outline btn-sm apply-del-btn" data-comm="MAHABHARATA">Apply</a>
+                                </div>
+                            </div>
+                        </div>
+                    </article>
+                </div>
+            </div>
+        </section>
+
+        <!-- Conference Milestones & Deadlines -->
+        <section id="timeline" class="section-timeline">
+            <div class="container">
+                <div class="section-header reveal-on-scroll">
+                    <span class="section-kicker">IV · Conference Calendar</span>
+                    <h2 class="section-title">Key Milestones &amp; Deadlines</h2>
+                    <p class="section-subtitle">
+                        A clear chronological sequence from initial delegation applications to gavel-down.
+                    </p>
+                </div>
+
+                <div class="timeline-track reveal-on-scroll">
+                    <div class="timeline-step">
+                        <span class="step-phase">Phase I · Open Now</span>
+                        <h4>Applications Open</h4>
+                        <p>Individual delegates, school contingents, Executive Board applicants, and Rapporteurs submit preferences.</p>
+                    </div>
+                    <div class="timeline-step">
+                        <span class="step-phase">Phase II · Rolling</span>
+                        <h4>Matrix Allocations</h4>
+                        <p>Country, ministry, and crisis portfolios are allotted progressively based on preference and experience.</p>
+                    </div>
+                    <div class="timeline-step">
+                        <span class="step-phase">Phase III · T-7 Days</span>
+                        <h4>Guides &amp; Position Papers</h4>
+                        <p>Study guides finalize preparation; position papers are submitted 7 days prior to Opening Ceremony.</p>
+                    </div>
+                    <div class="timeline-step">
+                        <span class="step-phase">Phase IV · Dates TBA</span>
+                        <h4>Assembly &amp; Gala</h4>
+                        <p>Opening Ceremony, multi-session committee deliberations, Diplomatic Gala Dinner, and Closing Awards.</p>
                     </div>
                 </div>
             </div>
         </section>
 
-        <!-- Registration & Footer Section -->
-        <section id="registration" class="registration-footer-section pattern-bg">
+        <!-- Delegate Resource Center & Application Tracks -->
+        <section id="resources" class="section-resources">
             <div class="container">
-                <div class="registration-container">
-                    <h2 class="text-gold text-center">JOIN THE DEBATE -<br>REGISTER NOW</h2>
+                <div class="section-header reveal-on-scroll">
+                    <span class="section-kicker">V · Delegate Chancellery</span>
+                    <h2 class="section-title">Resources &amp; Pathways</h2>
+                    <p class="section-subtitle">
+                        Official documentation, live country allocations, rules of procedure, and direct entry points for every role.
+                    </p>
+                </div>
+
+                <!-- Tier 1: Official Documents & Interactive Tools -->
+                <div class="docs-grid reveal-on-scroll">
+                    <article class="doc-card">
+                        <div class="doc-header">
+                            <i class="ph ph-file-text" aria-hidden="true"></i>
+                            <span class="doc-badge">Official Dossier</span>
+                        </div>
+                        <h3>Conference Prospectus</h3>
+                        <p>Review the complete conference overview, 7 committee agendas, preparation checklist, and code of conduct—or download the official handbook.</p>
+                        <button type="button" class="btn btn-outline btn-sm open-brochure-modal">Preview &amp; Download</button>
+                    </article>
+
+                    <article class="doc-card">
+                        <div class="doc-header">
+                            <i class="ph ph-table" aria-hidden="true"></i>
+                            <span class="doc-badge badge-live">Live Search</span>
+                        </div>
+                        <h3>Country &amp; Portfolio Matrix</h3>
+                        <p>Search available countries, Union ministries, and Hastinapur crisis portfolios across all seven councils and pre-fill your application.</p>
+                        <button type="button" class="btn btn-primary btn-sm view-matrix-btn" data-committee="all">Browse Full Matrix</button>
+                    </article>
+
+                    <article class="doc-card">
+                        <div class="doc-header">
+                            <i class="ph ph-book-bookmark" aria-hidden="true"></i>
+                            <span class="doc-badge">Preparation</span>
+                        </div>
+                        <h3>Rules &amp; Position Guide</h3>
+                        <p>Understand Modified UNA-USA parliamentary flow, Crisis &amp; AIPPM directives, position paper structure, and diplomatic attire standards.</p>
+                        <button type="button" class="btn btn-outline btn-sm open-rop-modal">Read Guidelines</button>
+                    </article>
+                </div>
+
+                <!-- Tier 2: 4 Segmented Application Pathways -->
+                <div class="pathways-panel reveal-on-scroll">
+                    <div class="pathways-header">
+                        <h3>Select Your Application Pathway</h3>
+                        <p>Choose a track below to tailor the registration form automatically.</p>
+                    </div>
+                    <div class="pathways-grid">
+                        <a href="#registration" class="pathway-card select-form-track" data-type="individual">
+                            <div class="pathway-icon"><i class="ph ph-user" aria-hidden="true"></i></div>
+                            <div class="pathway-info">
+                                <span class="pathway-tag">Solo Entry</span>
+                                <h4>Individual Delegate</h4>
+                                <p>Independent registration across any of the 7 councils.</p>
+                            </div>
+                            <i class="ph ph-arrow-right pathway-arrow" aria-hidden="true"></i>
+                        </a>
+
+                        <a href="#registration" class="pathway-card select-form-track" data-type="school">
+                            <div class="pathway-icon"><i class="ph ph-buildings" aria-hidden="true"></i></div>
+                            <div class="pathway-info">
+                                <span class="pathway-tag">Institutions</span>
+                                <h4>School Delegation</h4>
+                                <p>Faculty-led contingents with priority group allocations.</p>
+                            </div>
+                            <i class="ph ph-arrow-right pathway-arrow" aria-hidden="true"></i>
+                        </a>
+
+                        <a href="#registration" class="pathway-card select-form-track" data-type="eb">
+                            <div class="pathway-icon"><i class="ph ph-gavel" aria-hidden="true"></i></div>
+                            <div class="pathway-info">
+                                <span class="pathway-tag">The Dais</span>
+                                <h4>Executive Board (EB)</h4>
+                                <p>Preside as Chairperson, Vice-Chair, or Committee Director.</p>
+                            </div>
+                            <i class="ph ph-arrow-right pathway-arrow" aria-hidden="true"></i>
+                        </a>
+
+                        <a href="#registration" class="pathway-card select-form-track" data-type="rapporteur">
+                            <div class="pathway-icon"><i class="ph ph-newspaper" aria-hidden="true"></i></div>
+                            <div class="pathway-info">
+                                <span class="pathway-tag">Press Corps</span>
+                                <h4>Rapporteur Application</h4>
+                                <p>Document sessions through official dispatches and journalism.</p>
+                            </div>
+                            <i class="ph ph-arrow-right pathway-arrow" aria-hidden="true"></i>
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Frequently Asked Questions -->
+        <section id="faq" class="section-faq">
+            <div class="container">
+                <div class="section-header reveal-on-scroll">
+                    <span class="section-kicker">VI · Delegate Desk</span>
+                    <h2 class="section-title">Frequently Asked Questions</h2>
+                    <p class="section-subtitle">
+                        Essential answers for first-time delegates, seasoned debaters, and faculty advisors.
+                    </p>
+                </div>
+
+                <div class="faq-list reveal-on-scroll" id="faqAccordion">
+                    <div class="faq-item">
+                        <button type="button" class="faq-question" aria-expanded="false">
+                            <span>Who is eligible to register, and which committee suits first-time delegates?</span>
+                            <i class="ph ph-plus" aria-hidden="true"></i>
+                        </button>
+                        <div class="faq-answer" hidden>
+                            <p>Both school and collegiate students may apply individually or as part of an institutional delegation. First-time delegates are encouraged to select <strong>WHO (World Health Organization)</strong>, which is tailored as a beginner-friendly council with supportive dais guidance.</p>
+                        </div>
+                    </div>
+
+                    <div class="faq-item">
+                        <button type="button" class="faq-question" aria-expanded="false">
+                            <span>What is the official dress code during committee sessions?</span>
+                            <i class="ph ph-plus" aria-hidden="true"></i>
+                        </button>
+                        <div class="faq-answer" hidden>
+                            <p>Delegates must observe <strong>Western Business Formal</strong> or <strong>Traditional Formal Indian Attire</strong> (strongly encouraged in AIPPM and traditional plenary moments). Casual wear, denim, and sneakers are not permitted inside committee rooms.</p>
+                        </div>
+                    </div>
+
+                    <div class="faq-item">
+                        <button type="button" class="faq-question" aria-expanded="false">
+                            <span>When are Position Papers due and how are portfolios allocated?</span>
+                            <i class="ph ph-plus" aria-hidden="true"></i>
+                        </button>
+                        <div class="faq-answer" hidden>
+                            <p>Country and portfolio allocations are released on a rolling basis after registration review. Position Papers are due <strong>7 days prior to the opening ceremony</strong> and contribute toward Best Delegate and High Commendation evaluations.</p>
+                        </div>
+                    </div>
+
+                    <div class="faq-item">
+                        <button type="button" class="faq-question" aria-expanded="false">
+                            <span>What parliamentary rules of procedure does SAARTHI 2026 follow?</span>
+                            <i class="ph ph-plus" aria-hidden="true"></i>
+                        </button>
+                        <div class="faq-answer" hidden>
+                            <p>UN councils (UNGA, WHO, UNCSW, UNHRC, NATO) operate under <strong>Modified UNA-USA Rules of Procedure</strong>, while AIPPM and the Mahabharata Historic Crisis Council utilize specialized Indian parliamentary and real-time crisis directive formats.</p>
+                        </div>
+                    </div>
+
+                    <div class="faq-item">
+                        <button type="button" class="faq-question" aria-expanded="false">
+                            <span>Are campus accommodation and the Diplomatic Gala Dinner optional?</span>
+                            <i class="ph ph-plus" aria-hidden="true"></i>
+                        </button>
+                        <div class="faq-answer" hidden>
+                            <p>Yes. Outstation delegates and institutional contingents may add 2-night campus accommodation (+₹1,800) or the Diplomatic Gala Dinner &amp; Socials (+₹500) directly inside the registration fee estimator below.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Registration & Official Footer -->
+        <section id="registration" class="section-registration">
+            <div class="ambient-pattern ambient-pattern-footer" aria-hidden="true"></div>
+            <div class="container">
+                <div class="section-header reveal-on-scroll">
+                    <span class="section-kicker">VII · Registration Chancellery</span>
+                    <h2 class="section-title">Join the Assembly</h2>
+                    <p class="section-subtitle">
+                        Complete your provisional application below to receive an official dossier reference and fee summary.
+                    </p>
+                </div>
+
+                <div class="registration-card reveal-on-scroll" id="registrationCard">
+                    <!-- Segmented Track Tabs -->
+                    <div class="track-selector" role="tablist" aria-label="Application Track">
+                        <button type="button" class="track-tab active" role="tab" aria-selected="true" data-track="individual">Individual</button>
+                        <button type="button" class="track-tab" role="tab" aria-selected="false" data-track="school">Delegation</button>
+                        <button type="button" class="track-tab" role="tab" aria-selected="false" data-track="eb">Executive Board</button>
+                        <button type="button" class="track-tab" role="tab" aria-selected="false" data-track="rapporteur">Rapporteur</button>
+                    </div>
 
                     <form class="registration-form" id="mainRegistrationForm">
-                        <div class="form-group">
-                            <label for="fullName">Full Name</label>
-                            <input type="text" id="fullName" placeholder="Enter your full name" required>
-                        </div>
-
-                        <div class="form-group">
-                            <label for="email">Email Address</label>
-                            <input type="email" id="email" placeholder="Enter your email address" required>
-                        </div>
-
-                        <div class="form-group">
-                            <label for="phone">Phone / WhatsApp Number</label>
-                            <input type="tel" id="phone" placeholder="Enter your contact number" required>
-                        </div>
-
-                        <div class="form-group">
-                            <label for="delType">Application Track</label>
-                            <select id="delType" required>
-                                <option value="" disabled selected>Choose Application Track</option>
-                                <option value="individual">Individual Delegate Form</option>
-                                <option value="school">School Delegation Form</option>
-                                <option value="eb">Executive Board (EB) Application</option>
-                                <option value="rapporteur">Rapporteur Application</option>
-                            </select>
-                        </div>
-
-                        <div class="form-group">
-                            <label for="preferredCommittee">Preferred Committee</label>
-                            <select id="preferredCommittee" required>
-                                <option value="" disabled selected>Choose Preferred Committee</option>
-                                <option value="UNGA">UNGA (General Assembly)</option>
-                                <option value="WHO">WHO (Beginner Friendly)</option>
-                                <option value="AIPPM">AIPPM (All India Political Parties Meet)</option>
-                                <option value="UNCSW">UNCSW (Status of Women)</option>
-                                <option value="UNHRC">UNHRC (Human Rights Council)</option>
-                                <option value="MAHABHARATA">MAHABHARATA (Historic Crisis)</option>
-                                <option value="NATO">NATO (North Atlantic Treaty Organization)</option>
-                            </select>
-                        </div>
-
-                        <!-- Delegate Fee Estimator -->
-                        <div class="form-group fee-estimator-box" style="background: rgba(212,175,55,0.06); border: 1px solid rgba(212,175,55,0.25); border-radius: 8px; padding: 16px; margin: 15px 0;">
-                            <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:8px;">
-                                <strong class="text-gold" style="font-size: 0.95rem;"><i class="ph ph-receipt"></i> Delegate Fee Breakdown</strong>
-                                <span id="feeAmountDisplay" class="text-gold" style="font-size: 1.15rem; font-weight: 700;">₹1,500</span>
+                        <div class="form-row-2">
+                            <div class="form-group">
+                                <label for="fullName">Full Name</label>
+                                <input type="text" id="fullName" placeholder="e.g. Aarav Sharma" required>
                             </div>
-                            <div style="font-size:0.85rem; color:var(--text-muted); display:flex; flex-direction:column; gap:6px;">
-                                <label style="display:flex; align-items:center; gap:8px; cursor:pointer;">
-                                    <input type="checkbox" id="chkAccommodation" style="accent-color: #d4af37;">
-                                    <span>2-Night Campus Accommodation (+₹1,800)</span>
-                                </label>
-                                <label style="display:flex; align-items:center; gap:8px; cursor:pointer;">
-                                    <input type="checkbox" id="chkGalaDinner" style="accent-color: #d4af37;">
-                                    <span>Diplomatic Gala Dinner & Socials (+₹500)</span>
-                                </label>
+
+                            <div class="form-group">
+                                <label for="email">Email Address</label>
+                                <input type="email" id="email" placeholder="delegate@institution.edu" required>
                             </div>
                         </div>
 
-                        <div class="form-group">
-                            <label for="institution">School / College / Institution</label>
-                            <input type="text" id="institution" placeholder="Enter your institution name" required>
+                        <div class="form-row-2">
+                            <div class="form-group">
+                                <label for="phone">Phone / WhatsApp Number</label>
+                                <input type="tel" id="phone" placeholder="+91 XXXXX XXXXX" required>
+                            </div>
+
+                            <div class="form-group">
+                                <label for="institution">School / College / Institution</label>
+                                <input type="text" id="institution" placeholder="Enter your institution name" required>
+                            </div>
                         </div>
 
-                        <button type="submit" class="btn btn-primary w-100 mt-4">Submit Application</button>
+                        <div class="form-row-2">
+                            <div class="form-group">
+                                <label for="delType">Application Track</label>
+                                <select id="delType" required>
+                                    <option value="individual" selected>Individual Delegate</option>
+                                    <option value="school">School / Institutional Delegation</option>
+                                    <option value="eb">Executive Board (EB)</option>
+                                    <option value="rapporteur">International Press (Rapporteur)</option>
+                                </select>
+                            </div>
+
+                            <div class="form-group">
+                                <label for="preferredCommittee">Preferred Committee</label>
+                                <select id="preferredCommittee" required>
+                                    <option value="" disabled selected>Choose Preferred Committee</option>
+                                    <option value="UNGA">UNGA (General Assembly)</option>
+                                    <option value="WHO">WHO (Beginner Friendly)</option>
+                                    <option value="AIPPM">AIPPM (All India Political Parties Meet)</option>
+                                    <option value="UNCSW">UNCSW (Status of Women)</option>
+                                    <option value="UNHRC">UNHRC (Human Rights Council)</option>
+                                    <option value="MAHABHARATA">MAHABHARATA (Historic Crisis)</option>
+                                    <option value="NATO">NATO (North Atlantic Treaty Organization)</option>
+                                </select>
+                            </div>
+                        </div>
+
+                        <!-- Dynamic Conditional Fields per Track -->
+                        <div class="form-group" id="portfolioFieldGroup">
+                            <label for="preferredPortfolio">Preferred Country / Portfolio <span class="label-optional">(Optional)</span></label>
+                            <input type="text" id="preferredPortfolio" placeholder="e.g. India, Switzerland, Bhishma, Leader of Opposition">
+                        </div>
+
+                        <div class="form-row-2 track-conditional" id="schoolFields" hidden>
+                            <div class="form-group">
+                                <label for="advisorName">Faculty Advisor / Head Delegate Name</label>
+                                <input type="text" id="advisorName" placeholder="Full name of faculty or head delegate">
+                            </div>
+                            <div class="form-group">
+                                <label for="contingentSize">Estimated Contingent Size</label>
+                                <input type="number" id="contingentSize" min="3" max="100" placeholder="e.g. 12 delegates">
+                            </div>
+                        </div>
+
+                        <div class="form-row-2 track-conditional" id="ebFields" hidden>
+                            <div class="form-group">
+                                <label for="ebRole">Preferred Dais Position</label>
+                                <select id="ebRole">
+                                    <option value="Chairperson">Chairperson / Moderator</option>
+                                    <option value="Vice-Chairperson">Vice-Chairperson</option>
+                                    <option value="Director">Committee Director / Crisis Director</option>
+                                </select>
+                            </div>
+                            <div class="form-group">
+                                <label for="ebExperience">Prior MUN &amp; EB Conferences</label>
+                                <input type="text" id="ebExperience" placeholder="e.g. 12 MUNs, 4x Chair">
+                            </div>
+                        </div>
+
+                        <div class="form-row-2 track-conditional" id="rapporteurFields" hidden>
+                            <div class="form-group">
+                                <label for="pressRole">International Press Specialization</label>
+                                <select id="pressRole">
+                                    <option value="Journalist">Committee Journalist / Rapporteur</option>
+                                    <option value="Photojournalist">Conference Photojournalist</option>
+                                    <option value="Caricaturist">Editorial Caricaturist</option>
+                                </select>
+                            </div>
+                            <div class="form-group">
+                                <label for="pressPortfolio">Writing / Portfolio Link <span class="label-optional">(Optional)</span></label>
+                                <input type="url" id="pressPortfolio" placeholder="https://...">
+                            </div>
+                        </div>
+
+                        <!-- Fee Breakdown Box -->
+                        <div class="fee-estimator-box">
+                            <div class="fee-header">
+                                <div>
+                                    <span class="fee-title"><i class="ph ph-receipt" aria-hidden="true"></i> Estimated Contribution</span>
+                                    <span class="fee-subtitle" id="feeTrackLabel">Base Track: Individual Delegate (₹1,500)</span>
+                                </div>
+                                <span id="feeAmountDisplay" class="fee-total">₹1,500</span>
+                            </div>
+                            <div class="fee-options">
+                                <label class="fee-checkbox">
+                                    <input type="checkbox" id="chkAccommodation">
+                                    <span>2-Night Campus Accommodation <em>(+₹1,800)</em></span>
+                                </label>
+                                <label class="fee-checkbox">
+                                    <input type="checkbox" id="chkGalaDinner">
+                                    <span>Diplomatic Gala Dinner &amp; Socials <em>(+₹500)</em></span>
+                                </label>
+                            </div>
+                        </div>
+
+                        <button type="submit" class="btn btn-primary btn-submit">Submit Provisional Application</button>
+                        <p class="form-disclaimer">No online payment is charged immediately. Secretariat review and allocation confirmation follow by email.</p>
                     </form>
+
+                    <!-- Official Provisional Confirmation Receipt -->
+                    <div class="receipt-panel" id="registrationReceipt" hidden>
+                        <div class="receipt-badge"><i class="ph ph-seal-check" aria-hidden="true"></i> Provisional Record Logged</div>
+                        <h3>Application Recorded Successfully</h3>
+                        <p class="receipt-intro">Please retain your provisional reference ID for correspondence with the Secretariat.</p>
+                        <div class="receipt-grid" id="receiptDetails"></div>
+                        <div class="receipt-actions">
+                            <button type="button" class="btn btn-primary btn-sm" id="copyReceiptBtn">
+                                <i class="ph ph-copy" aria-hidden="true"></i> Copy Reference Summary
+                            </button>
+                            <button type="button" class="btn btn-outline btn-sm" id="newApplicationBtn">Submit Another Application</button>
+                        </div>
+                    </div>
                 </div>
 
+                <!-- Institutional Footer -->
                 <footer class="footer">
-                    <div class="footer-content">
-                        <div class="footer-logo">
-                            <div class="logo">
-                                <i class="ph ph-globe-hemisphere-east text-gold"></i>
-                                <span>SAARTHI <span class="text-gold">2026</span></span>
+                    <div class="footer-grid">
+                        <div class="footer-brand">
+                            <div class="brand-lockup">
+                                <img src="assets/logo.png" alt="SAARTHI Logo" class="brand-crest">
+                                <div class="brand-wordmark">
+                                    <span class="brand-title">SAARTHI MUN</span>
+                                    <span class="brand-year">EDITION 2026</span>
+                                </div>
                             </div>
-                            <p style="color: var(--text-muted); font-size: 0.85rem; margin-top: 0.75rem; max-width: 280px;">
-                                Through diplomacy, debate, negotiation, and critical thinking, stepping into the responsibility of leadership.
+                            <p class="footer-tagline">
+                                “Diplomacy, Dialogue, and Dharma” — cultivating principled global leadership through disciplined parliamentary discourse.
                             </p>
                         </div>
 
-                        <div class="footer-links">
-                            <a href="#home">Home</a>
-                            <a href="pages/about/index.html">About</a>
-                            <a href="pages/leadership/index.html">Leadership</a>
-                            <a href="pages/committees/index.html">Committees</a>
-                            <a href="pages/resources/index.html">Resources</a>
-                            <a href="pages/registration/index.html">Registration</a>
+                        <div class="footer-col">
+                            <h4>Navigation</h4>
+                            <ul class="footer-list">
+                                <li><a href="#home">Home</a></li>
+                                <li><a href="#about">The Chancellery</a></li>
+                                <li><a href="#leadership">Leadership</a></li>
+                                <li><a href="#committees">Committees</a></li>
+                                <li><a href="#timeline">Deadlines</a></li>
+                                <li><a href="#resources">Resources</a></li>
+                            </ul>
                         </div>
 
-                        <div class="footer-contact">
-                            <h4 class="text-gold mb-2">Conference Details</h4>
-                            <p><i class="ph ph-calendar text-gold"></i> Date: To Be Announced</p>
-                            <p><i class="ph ph-map-pin text-gold"></i> Venue: To Be Announced</p>
-                            <p><i class="ph ph-envelope text-gold"></i> info@saarthi2026.com</p>
-                            <p><i class="ph ph-phone text-gold"></i> +91 98765 43210</p>
+                        <div class="footer-col">
+                            <h4>Secretariat Desk</h4>
+                            <ul class="footer-contact-list">
+                                <li><i class="ph ph-calendar" aria-hidden="true"></i> <span>Dates: To Be Announced</span></li>
+                                <li><i class="ph ph-map-pin" aria-hidden="true"></i> <span>Venue: To Be Announced</span></li>
+                                <li><i class="ph ph-envelope-simple" aria-hidden="true"></i> <a href="mailto:secretariat@saarthimun.org">secretariat@saarthimun.org</a></li>
+                                <li><i class="ph ph-scroll" aria-hidden="true"></i> <button type="button" class="inline-link-btn open-rop-modal">Rules of Procedure</button></li>
+                            </ul>
                         </div>
 
-                        <div class="footer-socials">
-                            <a href="#" aria-label="Facebook"><i class="ph ph-facebook-logo"></i></a>
-                            <a href="#" aria-label="Twitter"><i class="ph ph-twitter-logo"></i></a>
-                            <a href="#" aria-label="Instagram"><i class="ph ph-instagram-logo"></i></a>
-                            <a href="#" aria-label="LinkedIn"><i class="ph ph-linkedin-logo"></i></a>
+                        <div class="footer-col">
+                            <h4>Connect</h4>
+                            <div class="footer-socials">
+                                <a href="#registration" aria-label="Instagram" title="Official Channels"><i class="ph ph-instagram-logo" aria-hidden="true"></i></a>
+                                <a href="#registration" aria-label="LinkedIn" title="Official Channels"><i class="ph ph-linkedin-logo" aria-hidden="true"></i></a>
+                                <a href="mailto:secretariat@saarthimun.org" aria-label="Email Secretariat" title="Email Secretariat"><i class="ph ph-envelope" aria-hidden="true"></i></a>
+                            </div>
                         </div>
                     </div>
 
                     <div class="footer-bottom">
                         <p>&copy; 2026 SAARTHI Model United Nations. All Rights Reserved.</p>
+                        <p class="footer-edition">Diplomacy · Dialogue · Dharma</p>
                     </div>
                 </footer>
             </div>
         </section>
-
-        <!-- Country Matrix Modal -->
-        <div id="matrixModal" class="modal-overlay">
-            <div class="modal-container">
-                <div class="modal-header">
-                    <h3 class="text-gold"><i class="ph ph-table"></i> Country & Portfolio Matrix</h3>
-                    <button class="modal-close-btn" id="closeMatrixModal">&times;</button>
-                </div>
-                <div class="modal-body">
-                    <p style="color: var(--text-muted); font-size: 0.9rem; margin-bottom: 1rem;">
-                        Allocations for all 7 committees are updated in real-time. Select your committee preference in the registration form.
-                    </p>
-                    <div style="margin-bottom: 1rem;">
-                        <input type="text" id="matrixSearchInput" placeholder="🔍 Search committee, country or portfolio (e.g. USA, India, WHO, Crisis)..." style="width: 100%; padding: 10px 14px; background: rgba(13,17,23,0.8); border: 1px solid rgba(212,175,55,0.4); border-radius: 6px; color: #fff; font-size: 0.9rem; outline: none;">
-                    </div>
-                    <div class="matrix-table-wrapper">
-                        <table class="matrix-table">
-                            <thead>
-                                <tr>
-                                    <th>Committee</th>
-                                    <th>Key Portfolios / Countries</th>
-                                    <th>Experience Level</th>
-                                    <th>Status</th>
-                                </tr>
-                            </thead>
-                            <tbody>
-                                <tr>
-                                    <td><strong>UNGA</strong></td>
-                                    <td>USA, Russia, China, UK, France, India, Japan, Germany</td>
-                                    <td>All Levels</td>
-                                    <td><span class="status-tag filling">Filling Fast</span></td>
-                                </tr>
-                                <tr>
-                                    <td><strong>WHO</strong></td>
-                                    <td>Brazil, South Africa, Canada, Australia, Switzerland, Italy</td>
-                                    <td>Beginner Friendly</td>
-                                    <td><span class="status-tag open">Available</span></td>
-                                </tr>
-                                <tr>
-                                    <td><strong>AIPPM</strong></td>
-                                    <td>Prime Minister, Leader of Opposition, Key Union Ministers</td>
-                                    <td>Intermediate / Advanced</td>
-                                    <td><span class="status-tag filling">Filling Fast</span></td>
-                                </tr>
-                                <tr>
-                                    <td><strong>UNCSW</strong></td>
-                                    <td>Sweden, New Zealand, Rwanda, Mexico, Spain, UAE</td>
-                                    <td>All Levels</td>
-                                    <td><span class="status-tag open">Available</span></td>
-                                </tr>
-                                <tr>
-                                    <td><strong>UNHRC</strong></td>
-                                    <td>Norway, Argentina, Netherlands, Ghana, South Korea</td>
-                                    <td>All Levels</td>
-                                    <td><span class="status-tag open">Available</span></td>
-                                </tr>
-                                <tr>
-                                    <td><strong>MAHABHARATA</strong></td>
-                                    <td>Yudhishthira, Duryodhana, Bhishma, Karna, Vidura, Drona</td>
-                                    <td>Special Crisis / All</td>
-                                    <td><span class="status-tag filling">Limited Slots</span></td>
-                                </tr>
-                                <tr>
-                                    <td><strong>NATO</strong></td>
-                                    <td>USA, Turkey, Poland, UK, Germany, Estonia, Finland</td>
-                                    <td>Intermediate / Advanced</td>
-                                    <td><span class="status-tag open">Available</span></td>
-                                </tr>
-                            </tbody>
-                        </table>
-                    </div>
-                    <div style="text-align: center; margin-top: 1.5rem;">
-                        <a href="#registration" class="btn btn-primary btn-sm modal-action-btn">Register for Matrix Portfolio</a>
-                    </div>
-                </div>
-            </div>
-        </div>
-
-        <!-- Brochure Modal -->
-        <div id="brochureModal" class="modal-overlay">
-            <div class="modal-container" style="max-width: 600px; text-align: center;">
-                <div class="modal-header">
-                    <h3 class="text-gold"><i class="ph ph-file-pdf"></i> SAARTHI 2026 Brochure</h3>
-                    <button class="modal-close-btn" id="closeBrochureModal">&times;</button>
-                </div>
-                <div class="modal-body" style="padding: 1rem 0;">
-                    <i class="ph ph-book-open-text text-gold" style="font-size: 3.5rem; margin-bottom: 1rem; display: block;"></i>
-                    <h4 style="font-size: 1.3rem; margin-bottom: 0.5rem; color: #fff;">Official Conference Brochure</h4>
-                    <p style="color: var(--text-muted); font-size: 0.95rem; margin-bottom: 1.5rem;">
-                        Discover our 7 committees, conference itinerary, delegate preparation guides, code of conduct, and awards structure.
-                    </p>
-                    <div style="display: flex; gap: 1rem; justify-content: center; flex-wrap: wrap;">
-                        <button class="btn btn-primary" id="downloadBrochureBtn"><i class="ph ph-download-simple" style="margin-right: 0.5rem;"></i> Download Brochure (PDF)</button>
-                        <button class="btn btn-outline" id="previewBrochureBtn">Close</button>
-                    </div>
-                </div>
-            </div>
-        </div>
-
-        <!-- Toast Notification -->
-        <div id="toastNotification" class="toast-notice">
-            <i class="ph ph-check-circle"></i>
-            <span id="toastMessage">Application submitted successfully!</span>
-        </div>
     </main>
 
-    <script type="module" src="script.js"></script>
+    <!-- Country & Portfolio Matrix Modal -->
+    <div id="matrixModal" class="modal-overlay" role="dialog" aria-modal="true" aria-labelledby="matrixModalTitle" hidden>
+        <div class="modal-container modal-wide">
+            <div class="modal-header">
+                <div>
+                    <span class="modal-kicker">Real-Time Portfolio Tracker</span>
+                    <h3 id="matrixModalTitle"><i class="ph ph-table" aria-hidden="true"></i> Country &amp; Portfolio Matrix</h3>
+                </div>
+                <button type="button" class="modal-close-btn" id="closeMatrixModal" aria-label="Close matrix modal">&times;</button>
+            </div>
+            <div class="modal-body">
+                <div class="matrix-controls">
+                    <div class="matrix-tabs" id="matrixFilterTabs" role="tablist" aria-label="Filter matrix by committee">
+                        <button type="button" class="matrix-tab active" data-comm="all">All</button>
+                        <button type="button" class="matrix-tab" data-comm="UNGA">UNGA</button>
+                        <button type="button" class="matrix-tab" data-comm="WHO">WHO</button>
+                        <button type="button" class="matrix-tab" data-comm="AIPPM">AIPPM</button>
+                        <button type="button" class="matrix-tab" data-comm="UNCSW">UNCSW</button>
+                        <button type="button" class="matrix-tab" data-comm="UNHRC">UNHRC</button>
+                        <button type="button" class="matrix-tab" data-comm="MAHABHARATA">Mahabharata</button>
+                        <button type="button" class="matrix-tab" data-comm="NATO">NATO</button>
+                    </div>
+                    <div class="matrix-search-wrap">
+                        <i class="ph ph-magnifying-glass" aria-hidden="true"></i>
+                        <input type="text" id="matrixSearchInput"
+                            placeholder="Filter by committee, country, or portfolio (e.g. India, Bhishma, NATO)...">
+                    </div>
+                </div>
+
+                <div class="matrix-brief-banner" id="matrixBriefBanner" hidden></div>
+
+                <div class="matrix-table-wrapper">
+                    <table class="matrix-table">
+                        <thead>
+                            <tr>
+                                <th>Committee</th>
+                                <th>Key Portfolios / Countries</th>
+                                <th>Level</th>
+                                <th>Status</th>
+                                <th>Action</th>
+                            </tr>
+                        </thead>
+                        <tbody id="matrixTableBody">
+                            <tr data-comm="UNGA" data-agenda="Addressing Global Sovereign Debt &amp; Economic Stability" data-format="Modified UNA-USA">
+                                <td><strong>UNGA</strong><span class="table-sub">General Assembly</span></td>
+                                <td class="portfolio-cell">
+                                    <button type="button" class="portfolio-chip" data-comm="UNGA" data-portfolio="USA">USA</button>
+                                    <button type="button" class="portfolio-chip" data-comm="UNGA" data-portfolio="India">India</button>
+                                    <button type="button" class="portfolio-chip" data-comm="UNGA" data-portfolio="UK">UK</button>
+                                    <button type="button" class="portfolio-chip" data-comm="UNGA" data-portfolio="France">France</button>
+                                    <button type="button" class="portfolio-chip" data-comm="UNGA" data-portfolio="Japan">Japan</button>
+                                    <button type="button" class="portfolio-chip" data-comm="UNGA" data-portfolio="Germany">Germany</button>
+                                    <button type="button" class="portfolio-chip" data-comm="UNGA" data-portfolio="China">China</button>
+                                    <button type="button" class="portfolio-chip" data-comm="UNGA" data-portfolio="Russia">Russia</button>
+                                </td>
+                                <td>All Levels</td>
+                                <td><span class="status-tag filling">Filling Fast</span></td>
+                                <td><a href="#registration" class="btn btn-outline btn-xs modal-apply-btn" data-comm="UNGA">Select</a></td>
+                            </tr>
+                            <tr data-comm="WHO" data-agenda="Post-Pandemic Healthcare Infrastructure in the Global South" data-format="Modified UNA-USA (Beginner Supported)">
+                                <td><strong>WHO</strong><span class="table-sub">World Health Org.</span></td>
+                                <td class="portfolio-cell">
+                                    <button type="button" class="portfolio-chip" data-comm="WHO" data-portfolio="Brazil">Brazil</button>
+                                    <button type="button" class="portfolio-chip" data-comm="WHO" data-portfolio="South Africa">South Africa</button>
+                                    <button type="button" class="portfolio-chip" data-comm="WHO" data-portfolio="Canada">Canada</button>
+                                    <button type="button" class="portfolio-chip" data-comm="WHO" data-portfolio="Australia">Australia</button>
+                                    <button type="button" class="portfolio-chip" data-comm="WHO" data-portfolio="Switzerland">Switzerland</button>
+                                    <button type="button" class="portfolio-chip" data-comm="WHO" data-portfolio="Italy">Italy</button>
+                                </td>
+                                <td>Beginner Friendly</td>
+                                <td><span class="status-tag open">Available</span></td>
+                                <td><a href="#registration" class="btn btn-outline btn-xs modal-apply-btn" data-comm="WHO">Select</a></td>
+                            </tr>
+                            <tr data-comm="AIPPM" data-agenda="Electoral Reform, Federal Autonomy &amp; State Delimitation" data-format="Indian Parliamentary Debate">
+                                <td><strong>AIPPM</strong><span class="table-sub">Political Parties Meet</span></td>
+                                <td class="portfolio-cell">
+                                    <button type="button" class="portfolio-chip" data-comm="AIPPM" data-portfolio="Prime Minister">Prime Minister</button>
+                                    <button type="button" class="portfolio-chip" data-comm="AIPPM" data-portfolio="Leader of Opposition">Leader of Opposition</button>
+                                    <button type="button" class="portfolio-chip" data-comm="AIPPM" data-portfolio="Union Home Minister">Union Home Minister</button>
+                                    <button type="button" class="portfolio-chip" data-comm="AIPPM" data-portfolio="Chief Minister Representatives">Chief Ministers</button>
+                                </td>
+                                <td>Intermediate / Adv.</td>
+                                <td><span class="status-tag filling">Filling Fast</span></td>
+                                <td><a href="#registration" class="btn btn-outline btn-xs modal-apply-btn" data-comm="AIPPM">Select</a></td>
+                            </tr>
+                            <tr data-comm="UNCSW" data-agenda="Women in STEM &amp; Protection in Conflict Zones" data-format="Modified UNA-USA">
+                                <td><strong>UNCSW</strong><span class="table-sub">Status of Women</span></td>
+                                <td class="portfolio-cell">
+                                    <button type="button" class="portfolio-chip" data-comm="UNCSW" data-portfolio="Sweden">Sweden</button>
+                                    <button type="button" class="portfolio-chip" data-comm="UNCSW" data-portfolio="New Zealand">New Zealand</button>
+                                    <button type="button" class="portfolio-chip" data-comm="UNCSW" data-portfolio="Rwanda">Rwanda</button>
+                                    <button type="button" class="portfolio-chip" data-comm="UNCSW" data-portfolio="Mexico">Mexico</button>
+                                    <button type="button" class="portfolio-chip" data-comm="UNCSW" data-portfolio="Spain">Spain</button>
+                                    <button type="button" class="portfolio-chip" data-comm="UNCSW" data-portfolio="UAE">UAE</button>
+                                </td>
+                                <td>All Levels</td>
+                                <td><span class="status-tag open">Available</span></td>
+                                <td><a href="#registration" class="btn btn-outline btn-xs modal-apply-btn" data-comm="UNCSW">Select</a></td>
+                            </tr>
+                            <tr data-comm="UNHRC" data-agenda="Right to Privacy in the Age of Mass Digital Surveillance" data-format="Modified UNA-USA">
+                                <td><strong>UNHRC</strong><span class="table-sub">Human Rights Council</span></td>
+                                <td class="portfolio-cell">
+                                    <button type="button" class="portfolio-chip" data-comm="UNHRC" data-portfolio="Norway">Norway</button>
+                                    <button type="button" class="portfolio-chip" data-comm="UNHRC" data-portfolio="Argentina">Argentina</button>
+                                    <button type="button" class="portfolio-chip" data-comm="UNHRC" data-portfolio="Netherlands">Netherlands</button>
+                                    <button type="button" class="portfolio-chip" data-comm="UNHRC" data-portfolio="Ghana">Ghana</button>
+                                    <button type="button" class="portfolio-chip" data-comm="UNHRC" data-portfolio="South Korea">South Korea</button>
+                                </td>
+                                <td>All Levels</td>
+                                <td><span class="status-tag open">Available</span></td>
+                                <td><a href="#registration" class="btn btn-outline btn-xs modal-apply-btn" data-comm="UNHRC">Select</a></td>
+                            </tr>
+                            <tr data-comm="MAHABHARATA" data-agenda="Moral Statecraft &amp; Strategic Diplomacy in Hastinapur" data-format="Continuous Crisis Directives">
+                                <td><strong>MAHABHARATA</strong><span class="table-sub">Historic Crisis</span></td>
+                                <td class="portfolio-cell">
+                                    <button type="button" class="portfolio-chip" data-comm="MAHABHARATA" data-portfolio="Yudhishthira">Yudhishthira</button>
+                                    <button type="button" class="portfolio-chip" data-comm="MAHABHARATA" data-portfolio="Duryodhana">Duryodhana</button>
+                                    <button type="button" class="portfolio-chip" data-comm="MAHABHARATA" data-portfolio="Bhishma">Bhishma</button>
+                                    <button type="button" class="portfolio-chip" data-comm="MAHABHARATA" data-portfolio="Karna">Karna</button>
+                                    <button type="button" class="portfolio-chip" data-comm="MAHABHARATA" data-portfolio="Vidura">Vidura</button>
+                                    <button type="button" class="portfolio-chip" data-comm="MAHABHARATA" data-portfolio="Drona">Drona</button>
+                                </td>
+                                <td>Special Crisis</td>
+                                <td><span class="status-tag filling">Limited Slots</span></td>
+                                <td><a href="#registration" class="btn btn-outline btn-xs modal-apply-btn" data-comm="MAHABHARATA">Select</a></td>
+                            </tr>
+                            <tr data-comm="NATO" data-agenda="Article 5 Deterrence &amp; Baltic Regional Defense" data-format="Security Council &amp; Directives">
+                                <td><strong>NATO</strong><span class="table-sub">North Atlantic Treaty</span></td>
+                                <td class="portfolio-cell">
+                                    <button type="button" class="portfolio-chip" data-comm="NATO" data-portfolio="USA">USA</button>
+                                    <button type="button" class="portfolio-chip" data-comm="NATO" data-portfolio="Turkey">Turkey</button>
+                                    <button type="button" class="portfolio-chip" data-comm="NATO" data-portfolio="Poland">Poland</button>
+                                    <button type="button" class="portfolio-chip" data-comm="NATO" data-portfolio="UK">UK</button>
+                                    <button type="button" class="portfolio-chip" data-comm="NATO" data-portfolio="Germany">Germany</button>
+                                    <button type="button" class="portfolio-chip" data-comm="NATO" data-portfolio="Estonia">Estonia</button>
+                                    <button type="button" class="portfolio-chip" data-comm="NATO" data-portfolio="Finland">Finland</button>
+                                </td>
+                                <td>Intermediate / Adv.</td>
+                                <td><span class="status-tag open">Available</span></td>
+                                <td><a href="#registration" class="btn btn-outline btn-xs modal-apply-btn" data-comm="NATO">Select</a></td>
+                            </tr>
+                        </tbody>
+                    </table>
+                    <p class="matrix-empty-state" id="matrixEmptyState" hidden>No matching committees or portfolios found. Try searching another keyword.</p>
+                </div>
+
+                <p class="matrix-tip">Tip: Click any highlighted country or character chip to pre-fill that exact portfolio in your registration form.</p>
+            </div>
+        </div>
+    </div>
+
+    <!-- Brochure & Prospectus Modal -->
+    <div id="brochureModal" class="modal-overlay" role="dialog" aria-modal="true" aria-labelledby="brochureModalTitle" hidden>
+        <div class="modal-container modal-prospectus">
+            <div class="modal-header">
+                <div>
+                    <span class="modal-kicker">Official Documentation</span>
+                    <h3 id="brochureModalTitle"><i class="ph ph-file-text" aria-hidden="true"></i> SAARTHI 2026 Prospectus</h3>
+                </div>
+                <button type="button" class="modal-close-btn" id="closeBrochureModal" aria-label="Close prospectus modal">&times;</button>
+            </div>
+            <div class="modal-body">
+                <div class="prospectus-preview">
+                    <div class="prospectus-banner">
+                        <img src="assets/logo.png" alt="SAARTHI Logo" class="prospectus-logo">
+                        <p class="prospectus-quote">“Diplomacy, Dialogue, and Dharma”</p>
+                    </div>
+                    <div class="prospectus-columns">
+                        <div>
+                            <h4>Council Agendas</h4>
+                            <ul>
+                                <li><strong>UNGA:</strong> Global Sovereign Debt &amp; Economic Stability</li>
+                                <li><strong>WHO:</strong> Global South Healthcare Infrastructure</li>
+                                <li><strong>AIPPM:</strong> Electoral Reform &amp; State Delimitation</li>
+                                <li><strong>UNCSW:</strong> Women in STEM &amp; Conflict Protection</li>
+                                <li><strong>UNHRC:</strong> Privacy vs. Mass Digital Surveillance</li>
+                                <li><strong>Mahabharata:</strong> Moral Statecraft in Hastinapur</li>
+                                <li><strong>NATO:</strong> Article 5 Deterrence &amp; Baltic Defense</li>
+                            </ul>
+                        </div>
+                        <div>
+                            <h4>Fee &amp; Preparation Summary</h4>
+                            <ul>
+                                <li><strong>Individual Delegate:</strong> ₹1,500</li>
+                                <li><strong>School Delegation Base:</strong> ₹2,800</li>
+                                <li><strong>Executive Board / Press:</strong> ₹1,200 / ₹1,000</li>
+                                <li><strong>Optional Add-ons:</strong> Accommodation (+₹1,800), Gala (+₹500)</li>
+                                <li><strong>Position Papers:</strong> Due 7 days prior to opening</li>
+                                <li><strong>Attire:</strong> Western Business Formal / Traditional</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+                <div class="modal-actions-row">
+                    <button type="button" class="btn btn-primary" id="downloadBrochureBtn">
+                        <i class="ph ph-download-simple" aria-hidden="true"></i> Download Handbook (.md)
+                    </button>
+                    <button type="button" class="btn btn-outline" id="printProspectusBtn">
+                        <i class="ph ph-printer" aria-hidden="true"></i> Print Prospectus
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Rules of Procedure & Delegate Preparation Modal -->
+    <div id="ropModal" class="modal-overlay" role="dialog" aria-modal="true" aria-labelledby="ropModalTitle" hidden>
+        <div class="modal-container">
+            <div class="modal-header">
+                <div>
+                    <span class="modal-kicker">Academic &amp; Procedural Manual</span>
+                    <h3 id="ropModalTitle"><i class="ph ph-book-bookmark" aria-hidden="true"></i> Rules &amp; Delegate Preparation</h3>
+                </div>
+                <button type="button" class="modal-close-btn" id="closeRopModal" aria-label="Close rules modal">&times;</button>
+            </div>
+            <div class="modal-body">
+                <div class="rop-tabs" role="tablist">
+                    <button type="button" class="rop-tab active" role="tab" aria-selected="true" data-rop="procedure">Rules of Procedure</button>
+                    <button type="button" class="rop-tab" role="tab" aria-selected="false" data-rop="papers">Position Papers</button>
+                    <button type="button" class="rop-tab" role="tab" aria-selected="false" data-rop="conduct">Attire &amp; Conduct</button>
+                </div>
+
+                <div class="rop-panel active" id="rop-procedure">
+                    <h4>Modified UNA-USA &amp; Specialized Flows</h4>
+                    <p>All traditional UN committees follow Modified UNA-USA procedure: Roll Call, Setting the Agenda, General Speakers' List (GSL), Moderated &amp; Unmoderated Caucuses, Working Papers, Draft Resolutions, and Substantive Voting.</p>
+                    <ul class="rop-list">
+                        <li><strong>Points:</strong> Point of Personal Privilege, Point of Parliamentary Inquiry, Point of Order (only when rules are breached).</li>
+                        <li><strong>AIPPM:</strong> Conducted in bilingual Indian parliamentary format with Chits, Statements, and Consensus Communiqués.</li>
+                        <li><strong>Mahabharata &amp; Crisis:</strong> Driven by real-time Cabinet Directives, Portfolio Powers, and Backroom Crisis Updates.</li>
+                    </ul>
+                </div>
+
+                <div class="rop-panel" id="rop-papers" hidden>
+                    <h4>Position Paper Standards</h4>
+                    <p>Required for awards eligibility across all delegate councils, submitted 7 days prior to the Opening Ceremony.</p>
+                    <ul class="rop-list">
+                        <li><strong>Length:</strong> 1–2 pages (A4, 11–12pt Times New Roman or Inter, single-spaced).</li>
+                        <li><strong>Structure:</strong> (1) Committee Background &amp; Past UN Action, (2) Your Country/Portfolio Policy &amp; Stance, (3) Actionable Proposed Solutions.</li>
+                        <li><strong>Citations:</strong> Reliable primary sources (UN Resolutions, ICJ treaties, official ministry records).</li>
+                    </ul>
+                </div>
+
+                <div class="rop-panel" id="rop-conduct" hidden>
+                    <h4>Diplomatic Decorum &amp; Attire</h4>
+                    <p>SAARTHI maintains a zero-tolerance standard for plagiarism, unparliamentary conduct, or disrespect inside or outside chambers.</p>
+                    <ul class="rop-list">
+                        <li><strong>Attire:</strong> Western Business Formal (suit, blazer, formal trousers/skirt, tie) or Traditional Formal Indian Attire.</li>
+                        <li><strong>Academic Integrity:</strong> Working papers and position papers must reflect original delegate authorship.</li>
+                        <li><strong>Beginner Mentorship:</strong> WHO features dedicated Executive Board orientation prior to GSL opening.</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Curtain Raiser Video Modal -->
+    <div id="filmModal" class="modal-overlay" role="dialog" aria-modal="true" aria-labelledby="filmModalTitle" hidden>
+        <div class="modal-container modal-film">
+            <div class="modal-header">
+                <div>
+                    <span class="modal-kicker">Official Curtain Raiser</span>
+                    <h3 id="filmModalTitle"><i class="ph ph-film-strip" aria-hidden="true"></i> SAARTHI 2026 Intro Film</h3>
+                </div>
+                <button type="button" class="modal-close-btn" id="closeFilmModal" aria-label="Close video modal">&times;</button>
+            </div>
+            <div class="modal-body">
+                <div class="film-frame">
+                    <video id="curtainRaiserVideo" controls playsinline preload="metadata" poster="assets/hero.jpg">
+                        <source src="assets/loadingVID.mp4" type="video/mp4">
+                        Your browser does not support embedded video playback.
+                    </video>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Toast Notification -->
+    <div id="toastNotification" class="toast-notice" role="status" aria-live="polite">
+        <i class="ph ph-check-circle" aria-hidden="true"></i>
+        <span id="toastMessage">Application recorded successfully!</span>
+    </div>
+
+    <script src="script.js"></script>
 </body>
 
 </html>
