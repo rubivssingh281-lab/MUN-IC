@@ -505,6 +505,11 @@ section {
     color: var(--text-primary);
 }
 
+.ledger-countdown {
+    color: var(--gold);
+    font-weight: 600;
+}
+
 .ledger-divider {
     width: 1px;
     height: 28px;
@@ -2499,6 +2504,62 @@ section {
     .card-actions {
         grid-template-columns: 1fr;
     }
+}
+
+.matrix-brief-format {
+    opacity: 0.78;
+}
+
+.modal-intro-note {
+    color: var(--text-muted);
+    font-size: 0.9rem;
+    margin-bottom: 1rem;
+}
+
+.modal-footer-cta {
+    text-align: center;
+    margin-top: 1.5rem;
+}
+
+.brochure-modal-container {
+    max-width: 600px;
+    text-align: center;
+}
+
+.brochure-modal-body {
+    padding: 1rem 0;
+}
+
+.brochure-hero-icon {
+    font-size: 3.5rem;
+    margin-bottom: 1rem;
+    display: block;
+}
+
+.brochure-modal-title {
+    font-size: 1.3rem;
+    margin-bottom: 0.5rem;
+    color: var(--text-primary);
+}
+
+.brochure-modal-desc {
+    color: var(--text-muted);
+    font-size: 0.95rem;
+    margin-bottom: 1.5rem;
+}
+
+.brochure-modal-actions {
+    display: flex;
+    gap: 1rem;
+    justify-content: center;
+    flex-wrap: wrap;
+}
+
+.footer-brand-desc {
+    color: var(--text-muted);
+    font-size: 0.85rem;
+    margin-top: 0.75rem;
+    max-width: 280px;
 }
 
 /* Reduced Motion Respect */

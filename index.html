@@ -8,6 +8,9 @@
     <meta name="description"
         content="SAARTHI Model United Nations 2026: Through diplomacy, debate, negotiation, and critical thinking, SAARTHI invites delegates to step into the responsibility of leadership.">
     <meta name="theme-color" content="#040914">
+    <meta name="referrer" content="strict-origin-when-cross-origin">
+    <meta http-equiv="Content-Security-Policy"
+        content="default-src 'self'; script-src 'self' https://unpkg.com; style-src 'self' https://fonts.googleapis.com https://unpkg.com; font-src 'self' https://fonts.gstatic.com https://unpkg.com; img-src 'self' data: blob:; media-src 'self'; connect-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'; upgrade-insecure-requests;">
     <meta property="og:title" content="SAARTHI Model United Nations 2026 | Diplomacy, Dialogue, and Dharma">
     <meta property="og:description"
         content="Through diplomacy, debate, negotiation, and critical thinking, SAARTHI invites delegates to step into the responsibility of leadership.">
@@ -22,11 +25,17 @@
         href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;600;700&family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,400;1,600&family=Inter:wght@300;400;500;600;700&display=swap"
         rel="stylesheet">
 
-    <!-- Phosphor Icons -->
-    <script defer src="https://unpkg.com/@phosphor-icons/web"></script>
+    <!-- Phosphor Icons (Pinned CSS + Subresource Integrity; avoids third-party JS execution) -->
+    <link rel="stylesheet"
+        href="https://unpkg.com/@phosphor-icons/web@2.1.1/src/regular/style.css"
+        integrity="sha384-6p9AefaqUhEVheRlj1mpAkbngHXy9mbYMrIdcIt4Jlc9lOLIablJq3bBsLOjGwZ7"
+        crossorigin="anonymous" referrerpolicy="no-referrer">
 
-    <!-- Lenis Smooth Scroll -->
-    <script defer src="https://unpkg.com/@studio-freight/lenis@1.0.42/dist/lenis.min.js"></script>
+    <!-- Lenis Smooth Scroll (Version-Pinned + Subresource Integrity) -->
+    <script defer
+        src="https://unpkg.com/@studio-freight/lenis@1.0.42/dist/lenis.min.js"
+        integrity="sha384-li4UtcFCH6QeUqR4JyV58/VgTprMuz9aauj+oWtew7V4Y7ZVjnvz5px9Y3UCG0Ea"
+        crossorigin="anonymous" referrerpolicy="no-referrer"></script>
 
     <link rel="stylesheet" href="styles.css">
 </head>
@@ -94,7 +103,7 @@
                         <div class="ledger-divider" aria-hidden="true"></div>
                         <div class="ledger-cell">
                             <span class="ledger-label">Session Countdown</span>
-                            <span class="ledger-value" id="sessionCountdown" style="color:#d4af37; font-weight:600;">Calculating...</span>
+                            <span class="ledger-value ledger-countdown" id="sessionCountdown">Calculating...</span>
                         </div>
                         <div class="ledger-divider" aria-hidden="true"></div>
                         <div class="ledger-cell">
@@ -656,24 +665,24 @@
                         <div class="form-row-2">
                             <div class="form-group">
                                 <label for="fullName">Full Name</label>
-                                <input type="text" id="fullName" placeholder="e.g. Aarav Sharma" required>
+                                <input type="text" id="fullName" name="fullName" autocomplete="name" minlength="2" maxlength="100" placeholder="e.g. Aarav Sharma" required>
                             </div>
 
                             <div class="form-group">
                                 <label for="email">Email Address</label>
-                                <input type="email" id="email" placeholder="delegate@institution.edu" required>
+                                <input type="email" id="email" name="email" autocomplete="email" maxlength="150" placeholder="delegate@institution.edu" required>
                             </div>
                         </div>
 
                         <div class="form-row-2">
                             <div class="form-group">
                                 <label for="phone">Phone / WhatsApp Number</label>
-                                <input type="tel" id="phone" placeholder="+91 XXXXX XXXXX" required>
+                                <input type="tel" id="phone" name="phone" autocomplete="tel" minlength="7" maxlength="20" pattern="^\+?[0-9\s()-]{7,20}$" placeholder="+91 XXXXX XXXXX" required>
                             </div>
 
                             <div class="form-group">
                                 <label for="institution">School / College / Institution</label>
-                                <input type="text" id="institution" placeholder="Enter your institution name" required>
+                                <input type="text" id="institution" name="institution" autocomplete="organization" minlength="2" maxlength="150" placeholder="Enter your institution name" required>
                             </div>
                         </div>
 
@@ -706,24 +715,24 @@
                         <!-- Dynamic Conditional Fields per Track -->
                         <div class="form-group" id="portfolioFieldGroup">
                             <label for="preferredPortfolio">Preferred Country / Portfolio <span class="label-optional">(Optional)</span></label>
-                            <input type="text" id="preferredPortfolio" placeholder="e.g. India, Switzerland, Bhishma, Leader of Opposition">
+                            <input type="text" id="preferredPortfolio" name="preferredPortfolio" maxlength="120" placeholder="e.g. India, Switzerland, Bhishma, Leader of Opposition">
                         </div>
 
                         <div class="form-row-2 track-conditional" id="schoolFields" hidden>
                             <div class="form-group">
                                 <label for="advisorName">Faculty Advisor / Head Delegate Name</label>
-                                <input type="text" id="advisorName" placeholder="Full name of faculty or head delegate">
+                                <input type="text" id="advisorName" name="advisorName" maxlength="100" placeholder="Full name of faculty or head delegate">
                             </div>
                             <div class="form-group">
                                 <label for="contingentSize">Estimated Contingent Size</label>
-                                <input type="number" id="contingentSize" min="3" max="100" placeholder="e.g. 12 delegates">
+                                <input type="number" id="contingentSize" name="contingentSize" min="3" max="100" placeholder="e.g. 12 delegates">
                             </div>
                         </div>
 
                         <div class="form-row-2 track-conditional" id="ebFields" hidden>
                             <div class="form-group">
                                 <label for="ebRole">Preferred Dais Position</label>
-                                <select id="ebRole">
+                                <select id="ebRole" name="ebRole">
                                     <option value="Chairperson">Chairperson / Moderator</option>
                                     <option value="Vice-Chairperson">Vice-Chairperson</option>
                                     <option value="Director">Committee Director / Crisis Director</option>
@@ -731,22 +740,22 @@
                             </div>
                             <div class="form-group">
                                 <label for="ebExperience">Prior MUN &amp; EB Conferences</label>
-                                <input type="text" id="ebExperience" placeholder="e.g. 12 MUNs, 4x Chair">
+                                <input type="text" id="ebExperience" name="ebExperience" maxlength="180" placeholder="e.g. 12 MUNs, 4x Chair">
                             </div>
                         </div>
 
                         <div class="form-row-2 track-conditional" id="rapporteurFields" hidden>
                             <div class="form-group">
                                 <label for="pressRole">International Press Specialization</label>
-                                <select id="pressRole">
+                                <select id="pressRole" name="pressRole">
                                     <option value="Journalist">Committee Journalist / Rapporteur</option>
                                     <option value="Photojournalist">Conference Photojournalist</option>
                                     <option value="Caricaturist">Editorial Caricaturist</option>
                                 </select>
                             </div>
                             <div class="form-group">
-                                <label for="pressPortfolio">Writing / Portfolio Link <span class="label-optional">(Optional)</span></label>
-                                <input type="url" id="pressPortfolio" placeholder="https://...">
+                                <label for="pressPortfolio">Writing / Portfolio Link <span class="label-optional">(Optional, HTTPS only)</span></label>
+                                <input type="url" id="pressPortfolio" name="pressPortfolio" maxlength="250" pattern="^https://.+" placeholder="https://example.com/portfolio">
                             </div>
                         </div>
 
@@ -871,7 +880,7 @@
                     </div>
                     <div class="matrix-search-wrap">
                         <i class="ph ph-magnifying-glass" aria-hidden="true"></i>
-                        <input type="text" id="matrixSearchInput"
+                        <input type="text" id="matrixSearchInput" maxlength="80"
                             placeholder="Filter by committee, country, or portfolio (e.g. India, Bhishma, NATO)...">
                     </div>
                 </div>

@@ -6,16 +6,25 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Dynamic Committees | SAARTHI Model United Nations 2026</title>
     <meta name="description" content="Explore the 7 dynamic committees of SAARTHI 2026, including UNGA, WHO, AIPPM, UNCSW, UNHRC, MAHABHARATA, and NATO.">
-    <meta name="theme-color" content="#0d1117">
+    <meta name="theme-color" content="#040914">
+    <meta name="referrer" content="strict-origin-when-cross-origin">
+    <meta http-equiv="Content-Security-Policy"
+        content="default-src 'self'; script-src 'self' https://unpkg.com; style-src 'self' https://fonts.googleapis.com https://unpkg.com; font-src 'self' https://fonts.gstatic.com https://unpkg.com; img-src 'self' data: blob:; media-src 'self'; connect-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'; upgrade-insecure-requests;">
 
     <!-- Google Fonts -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;600;700&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
 
-    <!-- Phosphor Icons & Lenis -->
-    <script defer src="https://unpkg.com/@phosphor-icons/web"></script>
-    <script defer src="https://unpkg.com/@studio-freight/lenis@1.0.42/dist/lenis.min.js"></script>
+    <!-- Phosphor Icons (Pinned CSS + SRI) & Lenis (Pinned JS + SRI) -->
+    <link rel="stylesheet"
+        href="https://unpkg.com/@phosphor-icons/web@2.1.1/src/regular/style.css"
+        integrity="sha384-6p9AefaqUhEVheRlj1mpAkbngHXy9mbYMrIdcIt4Jlc9lOLIablJq3bBsLOjGwZ7"
+        crossorigin="anonymous" referrerpolicy="no-referrer">
+    <script defer
+        src="https://unpkg.com/@studio-freight/lenis@1.0.42/dist/lenis.min.js"
+        integrity="sha384-li4UtcFCH6QeUqR4JyV58/VgTprMuz9aauj+oWtew7V4Y7ZVjnvz5px9Y3UCG0Ea"
+        crossorigin="anonymous" referrerpolicy="no-referrer"></script>
 
     <!-- Page Specific Stylesheet -->
     <link rel="stylesheet" href="committees.css">
@@ -85,7 +94,7 @@
                     <button class="modal-close-btn" id="closeMatrixModal">&times;</button>
                 </div>
                 <div class="modal-body">
-                    <p style="color: var(--text-muted); font-size: 0.9rem; margin-bottom: 1rem;">
+                    <p class="modal-intro-note">
                         Allocations for all 7 committees are updated in real-time. Select your committee preference in the registration portal.
                     </p>
                     <div class="matrix-table-wrapper">
@@ -144,7 +153,7 @@
                             </tbody>
                         </table>
                     </div>
-                    <div style="text-align: center; margin-top: 1.5rem;">
+                    <div class="modal-footer-cta">
                         <a href="../registration/index.html" class="btn btn-primary btn-sm modal-action-btn">Register for Matrix Portfolio</a>
                     </div>
                 </div>
@@ -167,7 +176,7 @@
                         <i class="ph ph-globe-hemisphere-east text-gold"></i>
                         <span>SAARTHI <span class="text-gold">2026</span></span>
                     </a>
-                    <p style="color: var(--text-muted); font-size: 0.85rem; margin-top: 0.75rem; max-width: 280px;">
+                    <p class="footer-brand-desc">
                         Through diplomacy, debate, negotiation, and critical thinking, stepping into the responsibility of leadership.
                     </p>
                 </div>
@@ -183,17 +192,15 @@
 
                 <div class="footer-contact">
                     <h4 class="text-gold mb-2">Conference Details</h4>
-                    <p><i class="ph ph-calendar text-gold"></i> Date: To Be Announced</p>
-                    <p><i class="ph ph-map-pin text-gold"></i> Venue: To Be Announced</p>
-                    <p><i class="ph ph-envelope text-gold"></i> info@saarthi2026.com</p>
-                    <p><i class="ph ph-phone text-gold"></i> +91 98765 43210</p>
+                    <p><i class="ph ph-calendar text-gold" aria-hidden="true"></i> Date: To Be Announced</p>
+                    <p><i class="ph ph-map-pin text-gold" aria-hidden="true"></i> Venue: To Be Announced</p>
+                    <p><i class="ph ph-envelope text-gold" aria-hidden="true"></i> <a href="mailto:secretariat@saarthimun.org">secretariat@saarthimun.org</a></p>
                 </div>
 
                 <div class="footer-socials">
-                    <a href="#" aria-label="Facebook"><i class="ph ph-facebook-logo"></i></a>
-                    <a href="#" aria-label="Twitter"><i class="ph ph-twitter-logo"></i></a>
-                    <a href="#" aria-label="Instagram"><i class="ph ph-instagram-logo"></i></a>
-                    <a href="#" aria-label="LinkedIn"><i class="ph ph-linkedin-logo"></i></a>
+                    <a href="../registration/index.html" aria-label="Instagram" title="Official Channels"><i class="ph ph-instagram-logo" aria-hidden="true"></i></a>
+                    <a href="../registration/index.html" aria-label="LinkedIn" title="Official Channels"><i class="ph ph-linkedin-logo" aria-hidden="true"></i></a>
+                    <a href="mailto:secretariat@saarthimun.org" aria-label="Email Secretariat" title="Email Secretariat"><i class="ph ph-envelope" aria-hidden="true"></i></a>
                 </div>
             </div>
 
