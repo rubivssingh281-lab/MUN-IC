@@ -10,7 +10,9 @@ import { CommitteeCard } from '../../src/components/committee-card/CommitteeCard
 import { MatrixModal } from '../../src/components/modal/MatrixModal.js';
 import { Toast } from '../../src/components/toast/Toast.js';
 import { COMMITTEES_DATA } from '../../src/core/config/ConferenceData.js';
-import { events } from '../../src/core/state/EventBus.js';
+import { ALLOWED_COMMITTEES, pickAllowed } from '../../src/core/security/SecurityGuard.js';
+
+const ALLOWED_PAGE_FILTERS = Object.freeze(['all', 'un', 'indian', 'crisis']);
 
 export class CommitteesPage {
     constructor() {
@@ -42,27 +44,26 @@ export class CommitteesPage {
         const grid = document.getElementById('committeesGrid');
         if (!grid) return;
 
+        const safeFilter = pickAllowed(filter, ALLOWED_PAGE_FILTERS, 'all');
         let filtered = COMMITTEES_DATA;
-        if (filter === 'un') {
+        if (safeFilter === 'un') {
             filtered = COMMITTEES_DATA.filter(c => ['UNGA', 'WHO', 'UNCSW', 'UNHRC', 'NATO'].includes(c.id));
-        } else if (filter === 'indian') {
+        } else if (safeFilter === 'indian') {
             filtered = COMMITTEES_DATA.filter(c => ['AIPPM', 'MAHABHARATA'].includes(c.id));
-        } else if (filter === 'crisis') {
+        } else if (safeFilter === 'crisis') {
             filtered = COMMITTEES_DATA.filter(c => c.badge?.type === 'special' || c.id === 'NATO');
         }
 
-        grid.innerHTML = filtered.map(data => {
-            const card = new CommitteeCard(data);
-            return card.render();
-        }).join('');
+        const elements = filtered.map(data => new CommitteeCard(data).renderElement());
+        grid.replaceChildren(...elements);
 
-        // Rebind card button events
         CommitteeCard.bindEvents(grid);
 
-        // Update link for apply button to point to registration page
         grid.querySelectorAll('.apply-del-btn').forEach(btn => {
-            const comm = btn.getAttribute('data-comm');
-            btn.href = `../registration/index.html?committee=${comm}`;
+            const comm = pickAllowed(btn.getAttribute('data-comm'), ALLOWED_COMMITTEES);
+            if (comm) {
+                btn.href = `../registration/index.html?committee=${encodeURIComponent(comm)}`;
+            }
         });
     }
 
@@ -72,14 +73,13 @@ export class CommitteesPage {
             btn.addEventListener('click', () => {
                 filterBtns.forEach(b => b.classList.remove('active'));
                 btn.classList.add('active');
-                const filter = btn.getAttribute('data-filter');
+                const filter = pickAllowed(btn.getAttribute('data-filter'), ALLOWED_PAGE_FILTERS, 'all');
                 this.renderCommittees(filter);
             });
         });
     }
 
     bindEvents() {
-        // Modal action button navigate to registration
         const modalRegisterBtn = document.querySelector('.modal-action-btn');
         if (modalRegisterBtn) {
             modalRegisterBtn.href = '../registration/index.html';

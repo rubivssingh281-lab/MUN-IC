@@ -1,8 +1,16 @@
 /**
  * RegistrationForm Component Class
- * Manages form tracks, committee auto-selection, validation and submission lifecycle
+ * Manages form tracks, committee auto-selection, strict validation, rate-limiting, and CSPRNG reference codes
  */
 import { events } from '../../core/state/EventBus.js';
+import {
+    ALLOWED_COMMITTEES,
+    ALLOWED_TRACKS,
+    createSubmissionLimiter,
+    generateSecureReferenceId,
+    pickAllowed,
+    validateRegistrationPayload
+} from '../../core/security/SecurityGuard.js';
 
 export class RegistrationForm {
     /**
@@ -12,6 +20,7 @@ export class RegistrationForm {
         this.form = typeof element === 'string' ? document.querySelector(element) : element;
         this.delTypeSelect = this.form ? this.form.querySelector('#delType') : null;
         this.preferredCommitteeSelect = this.form ? this.form.querySelector('#preferredCommittee') : null;
+        this.checkCooldown = createSubmissionLimiter(4000);
 
         this.init();
     }
@@ -21,28 +30,50 @@ export class RegistrationForm {
 
         this.form.addEventListener('submit', (e) => this.handleSubmit(e));
 
-        // Listen for track shortcut selections from Resource Cards
         events.on('track:selected', ({ track }) => {
-            if (this.delTypeSelect && track) {
-                this.delTypeSelect.value = track;
+            const safeTrack = pickAllowed(track, ALLOWED_TRACKS);
+            if (this.delTypeSelect && safeTrack) {
+                this.delTypeSelect.value = safeTrack;
             }
         });
 
-        // Listen for committee selection from Committee Cards
         events.on('committee:apply', ({ committee }) => {
+            const safeCommittee = pickAllowed(committee, ALLOWED_COMMITTEES);
             if (this.delTypeSelect) this.delTypeSelect.value = 'individual';
-            if (this.preferredCommitteeSelect && committee) {
-                this.preferredCommitteeSelect.value = committee;
+            if (this.preferredCommitteeSelect && safeCommittee) {
+                this.preferredCommitteeSelect.value = safeCommittee;
             }
         });
     }
 
     handleSubmit(e) {
         e.preventDefault();
-        const fullNameInput = this.form.querySelector('#fullName');
-        const fullName = fullNameInput ? fullNameInput.value.trim() : 'Delegate';
 
-        events.emit('toast:show', `Thank you, ${fullName}! Your application has been recorded. Check your email for next steps.`);
+        const cooldown = this.checkCooldown();
+        if (!cooldown.allowed) {
+            events.emit('toast:show', `Please wait ${cooldown.retryAfterSec}s before resubmitting.`);
+            return;
+        }
+
+        const validation = validateRegistrationPayload({
+            fullName: this.form.querySelector('#fullName')?.value,
+            email: this.form.querySelector('#email')?.value,
+            phone: this.form.querySelector('#phone')?.value,
+            institution: this.form.querySelector('#institution')?.value,
+            track: this.delTypeSelect?.value,
+            committee: this.preferredCommitteeSelect?.value
+        });
+
+        if (!validation.ok) {
+            events.emit('toast:show', validation.error);
+            return;
+        }
+
+        const refCode = generateSecureReferenceId();
+        events.emit(
+            'toast:show',
+            `Thank you, ${validation.data.fullName}! Provisional reference ${refCode} recorded.`
+        );
         this.form.reset();
     }
 }

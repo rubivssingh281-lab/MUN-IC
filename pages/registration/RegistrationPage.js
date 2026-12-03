@@ -9,6 +9,11 @@ import { ScrollAnimator } from '../../src/core/animations/ScrollAnimator.js';
 import { RegistrationForm } from '../../src/components/registration-form/RegistrationForm.js';
 import { Toast } from '../../src/components/toast/Toast.js';
 import { events } from '../../src/core/state/EventBus.js';
+import {
+    ALLOWED_COMMITTEES,
+    ALLOWED_TRACKS,
+    pickAllowed
+} from '../../src/core/security/SecurityGuard.js';
 
 export class RegistrationPage {
     constructor() {
@@ -36,8 +41,8 @@ export class RegistrationPage {
 
     parseQueryParams() {
         const params = new URLSearchParams(window.location.search);
-        const track = params.get('track');
-        const committee = params.get('committee');
+        const track = pickAllowed(params.get('track'), ALLOWED_TRACKS);
+        const committee = pickAllowed(params.get('committee'), ALLOWED_COMMITTEES);
 
         if (track) {
             events.emit('track:selected', { track });
@@ -53,7 +58,8 @@ export class RegistrationPage {
         const chips = document.querySelectorAll('.track-chip');
         chips.forEach(chip => {
             chip.addEventListener('click', () => {
-                const track = chip.getAttribute('data-track');
+                const track = pickAllowed(chip.getAttribute('data-track'), ALLOWED_TRACKS);
+                if (!track) return;
                 this.setActiveChip(track);
                 events.emit('track:selected', { track });
             });

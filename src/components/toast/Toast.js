@@ -1,6 +1,6 @@
 /**
  * Toast Component Class (Singleton)
- * Shows non-blocking temporary notifications
+ * Shows non-blocking temporary notifications using safe DOM construction
  */
 import { events } from '../../core/state/EventBus.js';
 
@@ -21,7 +21,6 @@ export class Toast {
             this.createDOM();
         }
 
-        // Listen for global toast events
         events.on('toast:show', (message) => {
             this.show(message);
         });
@@ -31,19 +30,26 @@ export class Toast {
         this.toast = document.createElement('div');
         this.toast.id = 'toastNotification';
         this.toast.className = 'toast-notice';
-        this.toast.innerHTML = `
-            <i class="ph ph-check-circle"></i>
-            <span id="toastMessage"></span>
-        `;
+        this.toast.setAttribute('role', 'status');
+        this.toast.setAttribute('aria-live', 'polite');
+
+        const icon = document.createElement('i');
+        icon.className = 'ph ph-check-circle';
+        icon.setAttribute('aria-hidden', 'true');
+
+        const span = document.createElement('span');
+        span.id = 'toastMessage';
+
+        this.toast.append(icon, span);
         document.body.appendChild(this.toast);
-        this.messageEl = this.toast.querySelector('#toastMessage');
+        this.messageEl = span;
     }
 
     show(message, duration = 3500) {
         if (!this.toast) return;
 
         if (this.messageEl) {
-            this.messageEl.textContent = message;
+            this.messageEl.textContent = String(message ?? '');
         }
 
         if (this.timeoutId) {

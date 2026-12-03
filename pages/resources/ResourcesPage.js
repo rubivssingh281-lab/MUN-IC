@@ -11,7 +11,7 @@ import { MatrixModal } from '../../src/components/modal/MatrixModal.js';
 import { BrochureModal } from '../../src/components/modal/BrochureModal.js';
 import { Toast } from '../../src/components/toast/Toast.js';
 import { RESOURCES_DATA } from '../../src/core/config/ConferenceData.js';
-import { events } from '../../src/core/state/EventBus.js';
+import { ALLOWED_TRACKS, pickAllowed } from '../../src/core/security/SecurityGuard.js';
 
 export class ResourcesPage {
     constructor() {
@@ -43,23 +43,20 @@ export class ResourcesPage {
         const grid = document.getElementById('resourcesGrid');
         if (!grid) return;
 
-        grid.innerHTML = RESOURCES_DATA.map(data => {
-            const card = new ResourceCard(data);
-            return card.render();
-        }).join('');
+        const elements = RESOURCES_DATA.map(data => new ResourceCard(data).renderElement());
+        grid.replaceChildren(...elements);
 
-        // Rebind click events
         ResourceCard.bindEvents(grid);
 
-        // Adjust application links to point to the dedicated registration page
         grid.querySelectorAll('.select-form-track').forEach(btn => {
-            const track = btn.getAttribute('data-type');
-            btn.href = `../registration/index.html?track=${track}`;
+            const track = pickAllowed(btn.getAttribute('data-type'), ALLOWED_TRACKS);
+            if (track) {
+                btn.href = `../registration/index.html?track=${encodeURIComponent(track)}`;
+            }
         });
     }
 
     bindEvents() {
-        // Modal action button navigate to registration
         const modalRegisterBtn = document.querySelector('.modal-action-btn');
         if (modalRegisterBtn) {
             modalRegisterBtn.href = '../registration/index.html';

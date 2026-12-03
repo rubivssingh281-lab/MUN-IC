@@ -1,6 +1,55 @@
 document.addEventListener("DOMContentLoaded", () => {
     const prefersReducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 
+    const ALLOWED_TRACKS = new Set(["individual", "school", "eb", "rapporteur"]);
+    const ALLOWED_COMMITTEES = new Set([
+        "UNGA",
+        "WHO",
+        "AIPPM",
+        "UNCSW",
+        "UNHRC",
+        "MAHABHARATA",
+        "NATO",
+    ]);
+    const ALLOWED_DAIS_ROLES = new Set(["Chairperson", "Vice-Chairperson", "Director"]);
+    const ALLOWED_PRESS_ROLES = new Set(["Journalist", "Photojournalist", "Caricaturist"]);
+
+    const EMAIL_RE = /^[a-zA-Z0-9.!#$%&'*+/=?^_`{|}~-]+@[a-zA-Z0-9-]+(?:\.[a-zA-Z0-9-]+)+$/;
+    const PHONE_RE = /^\+?[0-9\s()-]{7,20}$/;
+    const PRIVATE_HOST_RE =
+        /^(localhost|127\.\d+\.\d+\.\d+|10\.\d+\.\d+\.\d+|192\.168\.\d+\.\d+|169\.254\.\d+\.\d+|172\.(1[6-9]|2\d|3[01])\.\d+\.\d+|\[::1\]|::1|0\.0\.0\.0)$/i;
+    const REF_ALPHABET = "23456789ABCDEFGHJKLMNPQRSTUVWXYZ";
+
+    function generateSecureReferenceId() {
+        const cryptoObj = globalThis.crypto;
+        if (!cryptoObj || typeof cryptoObj.getRandomValues !== "function") {
+            throw new Error("Secure random number generator unavailable.");
+        }
+        const bytes = new Uint8Array(8);
+        cryptoObj.getRandomValues(bytes);
+        let token = "";
+        for (let i = 0; i < bytes.length; i++) {
+            token += REF_ALPHABET[bytes[i] & 31];
+        }
+        return `SMUN-2026-${token}`;
+    }
+
+    function validateHttpsUrl(rawUrl) {
+        const value = String(rawUrl || "").trim();
+        if (!value) return { valid: true, normalized: "" };
+        try {
+            const parsed = new URL(value);
+            if (parsed.protocol !== "https:") return { valid: false, normalized: "" };
+            if (PRIVATE_HOST_RE.test(parsed.hostname) || parsed.hostname.endsWith(".local")) {
+                return { valid: false, normalized: "" };
+            }
+            if (parsed.username || parsed.password) return { valid: false, normalized: "" };
+            return { valid: true, normalized: parsed.toString() };
+        } catch {
+            return { valid: false, normalized: "" };
+        }
+    }
+
     // -------------------------------------------------------------------------
     // Smooth Scrolling (Lenis with native fallback if CDN unavailable)
     // -------------------------------------------------------------------------
@@ -20,6 +69,7 @@ document.addEventListener("DOMContentLoaded", () => {
     }
 
     function scrollToTarget(selector) {
+        if (!/^#[a-zA-Z0-9_-]+$/.test(String(selector || ""))) return;
         const target = document.querySelector(selector);
         if (!target) return;
         if (lenis) {
@@ -34,7 +84,7 @@ document.addEventListener("DOMContentLoaded", () => {
     document.querySelectorAll('a[href^="#"]').forEach((anchor) => {
         anchor.addEventListener("click", (e) => {
             const href = anchor.getAttribute("href");
-            if (!href || href === "#") return;
+            if (!href || href === "#" || !/^#[a-zA-Z0-9_-]+$/.test(href)) return;
             const target = document.querySelector(href);
             if (target) {
                 e.preventDefault();
@@ -85,7 +135,7 @@ document.addEventListener("DOMContentLoaded", () => {
 
     function showToast(message) {
         if (!toast) return;
-        if (toastMessage) toastMessage.textContent = message;
+        if (toastMessage) toastMessage.textContent = String(message || "");
         toast.classList.add("show");
         clearTimeout(toastTimer);
         toastTimer = setTimeout(() => {
@@ -206,8 +256,19 @@ document.addEventListener("DOMContentLoaded", () => {
 
     let activeMatrixCommittee = "all";
 
+    function renderMatrixBriefBanner(comm, agenda, format) {
+        if (!matrixBriefBanner) return;
+        const strong = document.createElement("strong");
+        strong.textContent = comm;
+        const midText = document.createTextNode(` · ${agenda} `);
+        const formatSpan = document.createElement("span");
+        formatSpan.className = "matrix-brief-format";
+        formatSpan.textContent = `(${format})`;
+        matrixBriefBanner.replaceChildren(strong, midText, formatSpan);
+    }
+
     function applyMatrixFilters() {
-        const query = (matrixSearchInput?.value || "").toLowerCase().trim();
+        const query = (matrixSearchInput?.value || "").toLowerCase().trim().slice(0, 80);
         let visibleCount = 0;
 
         matrixRows.forEach((row) => {
@@ -215,7 +276,7 @@ document.addEventListener("DOMContentLoaded", () => {
             const matchesComm = activeMatrixCommittee === "all" || rowComm === activeMatrixCommittee;
             const matchesQuery = !query || row.textContent.toLowerCase().includes(query);
             const show = matchesComm && matchesQuery;
-            row.style.display = show ? "" : "none";
+            row.hidden = !show;
             if (show) visibleCount++;
         });
 
@@ -224,15 +285,14 @@ document.addEventListener("DOMContentLoaded", () => {
         }
 
         if (matrixBriefBanner) {
-            if (activeMatrixCommittee !== "all") {
+            if (activeMatrixCommittee !== "all" && ALLOWED_COMMITTEES.has(activeMatrixCommittee)) {
                 const targetRow = Array.from(matrixRows).find(
                     (r) => r.getAttribute("data-comm") === activeMatrixCommittee
                 );
                 if (targetRow) {
                     const agenda = targetRow.getAttribute("data-agenda") || "";
                     const format = targetRow.getAttribute("data-format") || "";
-                    matrixBriefBanner.innerHTML =
-                        `<strong>${escapeHtml(activeMatrixCommittee)}</strong> · ${escapeHtml(agenda)} <span style="opacity:0.75">(${escapeHtml(format)})</span>`;
+                    renderMatrixBriefBanner(activeMatrixCommittee, agenda, format);
                     matrixBriefBanner.hidden = false;
                 }
             } else {
@@ -242,7 +302,7 @@ document.addEventListener("DOMContentLoaded", () => {
     }
 
     function setMatrixCommittee(comm) {
-        activeMatrixCommittee = comm || "all";
+        activeMatrixCommittee = comm === "all" || ALLOWED_COMMITTEES.has(comm) ? comm : "all";
         matrixTabs.forEach((tab) => {
             tab.classList.toggle("active", tab.getAttribute("data-comm") === activeMatrixCommittee);
         });
@@ -342,11 +402,12 @@ Official Portal: SAARTHI Model United Nations 2026
             const url = URL.createObjectURL(blob);
             const link = document.createElement("a");
             link.href = url;
+            link.rel = "noopener noreferrer";
             link.download = "SAARTHI_2026_Delegate_Handbook.md";
             document.body.appendChild(link);
             link.click();
             document.body.removeChild(link);
-            URL.revokeObjectURL(url);
+            setTimeout(() => URL.revokeObjectURL(url), 1000);
             showToast("SAARTHI 2026 Delegate Handbook downloaded.");
             closeModal(brochureModal);
         });
@@ -358,7 +419,7 @@ Official Portal: SAARTHI Model United Nations 2026
     });
 
     // -------------------------------------------------------------------------
-    // Registration Track Sync, Dynamic Fields, Fee Estimator & Receipt
+    // Registration Track Sync, Strict Validation, Fee Estimator & CSPRNG Receipt
     // -------------------------------------------------------------------------
     const delTypeSelect = document.getElementById("delType");
     const preferredCommitteeSelect = document.getElementById("preferredCommittee");
@@ -375,12 +436,12 @@ Official Portal: SAARTHI Model United Nations 2026
     const chkAccommodation = document.getElementById("chkAccommodation");
     const chkGalaDinner = document.getElementById("chkGalaDinner");
 
-    const TRACK_CONFIG = {
+    const TRACK_CONFIG = Object.freeze({
         individual: { label: "Individual Delegate", baseFee: 1500 },
         school: { label: "School / Institutional Delegation", baseFee: 2800 },
         eb: { label: "Executive Board (EB)", baseFee: 1200 },
         rapporteur: { label: "International Press (Rapporteur)", baseFee: 1000 },
-    };
+    });
 
     function updateFeeEstimate() {
         const track = delTypeSelect?.value || "individual";
@@ -398,7 +459,7 @@ Official Portal: SAARTHI Model United Nations 2026
     }
 
     function syncTrackUI(track) {
-        const validTrack = TRACK_CONFIG[track] ? track : "individual";
+        const validTrack = ALLOWED_TRACKS.has(track) ? track : "individual";
         if (delTypeSelect) delTypeSelect.value = validTrack;
 
         trackTabs.forEach((tab) => {
@@ -428,22 +489,20 @@ Official Portal: SAARTHI Model United Nations 2026
     chkAccommodation?.addEventListener("change", updateFeeEstimate);
     chkGalaDinner?.addEventListener("change", updateFeeEstimate);
 
-    // Pathway shortcuts in Resources
     document.querySelectorAll(".select-form-track").forEach((link) => {
         link.addEventListener("click", () => {
             const track = link.getAttribute("data-type");
-            if (track) syncTrackUI(track);
+            if (track && ALLOWED_TRACKS.has(track)) syncTrackUI(track);
         });
     });
 
-    // Committee "Apply" shortcuts & Matrix modal selections
     function prefillRegistration(comm, portfolio = "") {
         syncTrackUI("individual");
-        if (preferredCommitteeSelect && comm) {
+        if (preferredCommitteeSelect && comm && ALLOWED_COMMITTEES.has(comm)) {
             preferredCommitteeSelect.value = comm;
         }
         if (preferredPortfolioInput) {
-            preferredPortfolioInput.value = portfolio;
+            preferredPortfolioInput.value = String(portfolio || "").slice(0, 120);
         }
     }
 
@@ -464,6 +523,7 @@ Official Portal: SAARTHI Model United Nations 2026
         chip.addEventListener("click", () => {
             const comm = chip.getAttribute("data-comm");
             const portfolio = chip.getAttribute("data-portfolio") || "";
+            if (!ALLOWED_COMMITTEES.has(comm)) return;
             prefillRegistration(comm, portfolio);
             closeModal(matrixModal);
             scrollToTarget("#registration");
@@ -471,25 +531,123 @@ Official Portal: SAARTHI Model United Nations 2026
         });
     });
 
-    // Form Submit -> Official Provisional Receipt
     const registrationForm = document.getElementById("mainRegistrationForm");
     const registrationReceipt = document.getElementById("registrationReceipt");
     const receiptDetails = document.getElementById("receiptDetails");
     const trackSelector = document.querySelector(".track-selector");
     let latestSummaryText = "";
+    let lastSubmittedAt = 0;
+
+    function validateFormInputs() {
+        const fullName = (document.getElementById("fullName")?.value || "").trim();
+        const email = (document.getElementById("email")?.value || "").trim();
+        const phone = (document.getElementById("phone")?.value || "").trim();
+        const institution = (document.getElementById("institution")?.value || "").trim();
+        const track = delTypeSelect?.value || "";
+        const committee = preferredCommitteeSelect?.value || "";
+        const portfolio = (preferredPortfolioInput?.value || "").trim();
+
+        if (fullName.length < 2 || fullName.length > 100) {
+            return { ok: false, error: "Please enter a valid full name (2-100 characters)." };
+        }
+        if (email.length > 150 || !EMAIL_RE.test(email)) {
+            return { ok: false, error: "Please provide a valid email address." };
+        }
+        const digits = phone.replace(/\D/g, "").length;
+        if (!PHONE_RE.test(phone) || digits < 7 || digits > 15) {
+            return { ok: false, error: "Please enter a valid phone number (7-15 digits)." };
+        }
+        if (institution.length < 2 || institution.length > 150) {
+            return { ok: false, error: "Please enter a valid institution name (2-150 characters)." };
+        }
+        if (!ALLOWED_TRACKS.has(track)) {
+            return { ok: false, error: "Invalid application track selected." };
+        }
+        if (!ALLOWED_COMMITTEES.has(committee)) {
+            return { ok: false, error: "Please choose a valid committee." };
+        }
+        if (portfolio.length > 120) {
+            return { ok: false, error: "Portfolio preference must be under 120 characters." };
+        }
+
+        if (track === "school") {
+            const advisor = (document.getElementById("advisorName")?.value || "").trim();
+            const sizeRaw = (document.getElementById("contingentSize")?.value || "").trim();
+            if (advisor.length > 100) {
+                return { ok: false, error: "Advisor name must be under 100 characters." };
+            }
+            if (sizeRaw) {
+                const size = Number.parseInt(sizeRaw, 10);
+                if (!Number.isInteger(size) || size < 3 || size > 100) {
+                    return { ok: false, error: "Contingent size must be between 3 and 100." };
+                }
+            }
+        }
+
+        if (track === "eb") {
+            const ebRole = document.getElementById("ebRole")?.value || "Chairperson";
+            const ebExp = (document.getElementById("ebExperience")?.value || "").trim();
+            if (!ALLOWED_DAIS_ROLES.has(ebRole) || ebExp.length > 180) {
+                return { ok: false, error: "Please verify your Dais role and experience length." };
+            }
+        }
+
+        if (track === "rapporteur") {
+            const pressRole = document.getElementById("pressRole")?.value || "Journalist";
+            const urlResult = validateHttpsUrl(document.getElementById("pressPortfolio")?.value || "");
+            if (!ALLOWED_PRESS_ROLES.has(pressRole) || !urlResult.valid) {
+                return { ok: false, error: "Portfolio link must be a valid public HTTPS URL." };
+            }
+        }
+
+        return {
+            ok: true,
+            data: {
+                fullName,
+                email,
+                institution,
+                track,
+                committee,
+                portfolio: portfolio || "Open Allocation",
+            },
+        };
+    }
+
+    function renderReceiptFields(fields) {
+        if (!receiptDetails) return;
+        const nodes = fields.map(([label, value]) => {
+            const wrapper = document.createElement("div");
+            wrapper.className = "receipt-field";
+            const span = document.createElement("span");
+            span.textContent = label;
+            const strong = document.createElement("strong");
+            strong.textContent = value;
+            wrapper.append(span, strong);
+            return wrapper;
+        });
+        receiptDetails.replaceChildren(...nodes);
+    }
 
     if (registrationForm) {
         registrationForm.addEventListener("submit", (e) => {
             e.preventDefault();
 
-            const fullName = document.getElementById("fullName")?.value.trim() || "Delegate";
-            const email = document.getElementById("email")?.value.trim() || "";
-            const institution = document.getElementById("institution")?.value.trim() || "";
-            const track = delTypeSelect?.value || "individual";
-            const committee = preferredCommitteeSelect?.value || "TBD";
-            const portfolio = preferredPortfolioInput?.value.trim() || "Open Allocation";
+            const now = Date.now();
+            if (lastSubmittedAt > 0 && now - lastSubmittedAt < 4000) {
+                showToast("Please wait a moment before submitting another application.");
+                return;
+            }
+
+            const validation = validateFormInputs();
+            if (!validation.ok) {
+                showToast(validation.error);
+                return;
+            }
+
+            lastSubmittedAt = now;
+            const { fullName, email, institution, track, committee, portfolio } = validation.data;
             const totalFee = feeAmountDisplay?.textContent || "₹1,500";
-            const refCode = `SMUN-2026-${Math.floor(1000 + Math.random() * 9000)}`;
+            const refCode = generateSecureReferenceId();
             const trackLabel = TRACK_CONFIG[track]?.label || "Individual Delegate";
 
             if (receiptDetails && registrationReceipt) {
@@ -505,12 +663,7 @@ Official Portal: SAARTHI Model United Nations 2026
                     fields.push(["Portfolio Preference", portfolio]);
                 }
 
-                receiptDetails.innerHTML = fields
-                    .map(
-                        ([label, val]) =>
-                            `<div class="receipt-field"><span>${label}</span><strong>${escapeHtml(val)}</strong></div>`
-                    )
-                    .join("");
+                renderReceiptFields(fields);
 
                 latestSummaryText =
                     `SAARTHI MUN 2026 — Provisional Reference\n` +
@@ -545,15 +698,6 @@ Official Portal: SAARTHI Model United Nations 2026
         if (trackSelector) trackSelector.hidden = false;
     });
 
-    function escapeHtml(str) {
-        return String(str)
-            .replace(/&/g, "&amp;")
-            .replace(/</g, "&lt;")
-            .replace(/>/g, "&gt;")
-            .replace(/"/g, "&quot;")
-            .replace(/'/g, "&#39;");
-    }
-
     // -------------------------------------------------------------------------
     // Scroll Reveal Observer
     // -------------------------------------------------------------------------
@@ -573,29 +717,6 @@ Official Portal: SAARTHI Model United Nations 2026
         revealEls.forEach((el) => observer.observe(el));
     } else {
         revealEls.forEach((el) => el.classList.add("visible"));
-    }
-
-    // -------------------------------------------------------------------------
-    // Inaugural Session Live Countdown Clock
-    // -------------------------------------------------------------------------
-    const countdownEl = document.getElementById("sessionCountdown");
-    if (countdownEl) {
-        const targetDate = new Date("2027-03-20T09:00:00+05:30").getTime();
-        function updateCountdown() {
-            const now = Date.now();
-            const diff = targetDate - now;
-            if (diff <= 0) {
-                countdownEl.textContent = "Assembly in Session";
-                return;
-            }
-            const days = Math.floor(diff / (1000 * 60 * 60 * 24));
-            const hours = Math.floor((diff / (1000 * 60 * 60)) % 24);
-            const minutes = Math.floor((diff / 1000 / 60) % 60);
-            const seconds = Math.floor((diff / 1000) % 60);
-            countdownEl.textContent = `${days}d ${hours}h ${minutes}m ${seconds}s`;
-        }
-        updateCountdown();
-        setInterval(updateCountdown, 1000);
     }
 
     // Initial UI sync

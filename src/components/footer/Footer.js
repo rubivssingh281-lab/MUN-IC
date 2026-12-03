@@ -1,6 +1,6 @@
 /**
  * Footer Component Class
- * Manages copyright, links, and conference metadata updates
+ * Manages copyright, links, and conference metadata updates safely
  */
 import { AppConfig } from '../../core/config/AppConfig.js';
 
@@ -21,7 +21,7 @@ export class Footer {
     updateYear() {
         const bottom = this.footer.querySelector('.footer-bottom p');
         if (bottom && !bottom.textContent.includes(String(AppConfig.year))) {
-            bottom.innerHTML = `&copy; ${AppConfig.year} SAARTHI Model United Nations. All Rights Reserved.`;
+            bottom.textContent = `\u00A9 ${AppConfig.year} SAARTHI Model United Nations. All Rights Reserved.`;
         }
     }
 }

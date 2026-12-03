@@ -1,6 +1,6 @@
 /**
  * Navbar Component Class
- * Controls navbar behavior, scroll reactivity, and mobile menu
+ * Controls navbar behavior, scroll reactivity, and accessible mobile menu
  */
 export class Navbar {
     /**
@@ -26,6 +26,7 @@ export class Navbar {
         window.addEventListener('scroll', () => this.handleScroll(), { passive: true });
 
         if (this.mobileMenuBtn && this.navLinks) {
+            this.mobileMenuBtn.setAttribute('aria-expanded', 'false');
             this.mobileMenuBtn.addEventListener('click', () => this.toggleMobileMenu());
 
             this.navLinks.querySelectorAll('a').forEach(link => {
@@ -45,21 +46,19 @@ export class Navbar {
 
     toggleMobileMenu() {
         if (!this.navLinks || !this.mobileMenuBtn) return;
-        this.navLinks.classList.toggle('active');
+        const isOpen = this.navLinks.classList.toggle('active');
+        this.mobileMenuBtn.setAttribute('aria-expanded', String(isOpen));
 
         const icon = this.mobileMenuBtn.querySelector('i');
         if (icon) {
-            if (this.navLinks.classList.contains('active')) {
-                icon.className = 'ph ph-x';
-            } else {
-                icon.className = 'ph ph-list';
-            }
+            icon.className = isOpen ? 'ph ph-x' : 'ph ph-list';
         }
     }
 
     closeMobileMenu() {
         if (!this.navLinks || !this.mobileMenuBtn) return;
         this.navLinks.classList.remove('active');
+        this.mobileMenuBtn.setAttribute('aria-expanded', 'false');
         const icon = this.mobileMenuBtn.querySelector('i');
         if (icon) icon.className = 'ph ph-list';
     }

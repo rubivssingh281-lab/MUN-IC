@@ -30,14 +30,14 @@ export class LeadershipPage {
         const container = document.getElementById('leadershipGrid');
         if (!container) return;
 
-        container.innerHTML = LEADERSHIP_DATA.map(member => {
+        const elements = LEADERSHIP_DATA.map(member => {
             const memberWithRelativeImage = {
                 ...member,
                 image: `../../${member.image}`
             };
-            const card = new ProfileCard(memberWithRelativeImage);
-            return card.render();
-        }).join('');
+            return new ProfileCard(memberWithRelativeImage).renderElement();
+        });
+        container.replaceChildren(...elements);
     }
 }
 
