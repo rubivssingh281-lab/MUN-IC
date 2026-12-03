@@ -19,7 +19,20 @@ An editorial, legacy-inspired conference portal for **SAARTHI Model United Natio
   - **MAHABHARATA** *(Flagship Special Crisis)*: Moral Statecraft & Strategic Diplomacy in Hastinapur
 - **Committee-Scoped Country Matrix**: Opening a committee's matrix pre-filters directly to that council, displays its agenda and procedural format, and lets delegates click any country or character chip to pre-fill registration.
 - **Rules & Prospectus Center**: Includes an interactive Rules of Procedure / Position Paper / Attire guide modal, printable Conference Prospectus preview, and client-side Markdown handbook download (`SAARTHI_2026_Delegate_Handbook.md`).
-- **Adaptive Track Registration & Reference Receipt**: Dynamically switches track-specific fields (Individual, School Delegation, Executive Board, Rapporteur), computes itemized INR contributions, and issues a copyable Provisional Reference ID.
+- **Adaptive Track Registration & Reference Receipt**: Dynamically switches track-specific fields (Individual, School Delegation, Executive Board, Rapporteur), computes itemized INR contributions, and issues a cryptographically random (`crypto.getRandomValues`) Provisional Reference ID.
+- **Application Security Hardening**:
+  - Strict Content Security Policy (`<meta http-equiv="Content-Security-Policy">` + `_headers`) with zero `'unsafe-inline'` scripts or styles.
+  - Version-pinned CDN dependencies with `sha384` Subresource Integrity (SRI) and CSS-only icon loading.
+  - Zero-`innerHTML` DOM construction, input & HTTPS URL validation (`src/core/security/SecurityGuard.js`), and submission rate-limiting.
+  - Disclosure metadata in `SECURITY.md` and `.well-known/security.txt`.
+
+## Security Verification
+
+Run the built-in static security audit gate locally:
+
+```bash
+npm run security:audit
+```
 
 ## Tech Stack
 

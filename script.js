@@ -719,6 +719,28 @@ Official Portal: SAARTHI Model United Nations 2026
         revealEls.forEach((el) => el.classList.add("visible"));
     }
 
+    // -------------------------------------------------------------------------
+    // Inaugural Session Live Countdown Clock
+    // -------------------------------------------------------------------------
+    const countdownEl = document.getElementById("sessionCountdown");
+    if (countdownEl) {
+        const targetDate = new Date("2027-03-20T09:00:00+05:30").getTime();
+        const updateCountdown = () => {
+            const diff = targetDate - Date.now();
+            if (diff <= 0) {
+                countdownEl.textContent = "Assembly in Session";
+                return;
+            }
+            const days = Math.floor(diff / (1000 * 60 * 60 * 24));
+            const hours = Math.floor((diff / (1000 * 60 * 60)) % 24);
+            const minutes = Math.floor((diff / 1000 / 60) % 60);
+            const seconds = Math.floor((diff / 1000) % 60);
+            countdownEl.textContent = `${days}d ${hours}h ${minutes}m ${seconds}s`;
+        };
+        updateCountdown();
+        setInterval(updateCountdown, 1000);
+    }
+
     // Initial UI sync
     syncTrackUI("individual");
 });

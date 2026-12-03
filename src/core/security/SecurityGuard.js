@@ -84,10 +84,14 @@ export function sanitizeLocalHref(url, fallback = '#') {
     if (raw.startsWith('//') || /^[a-zA-Z][a-zA-Z0-9+.-]*:/.test(raw)) {
         return fallback;
     }
-    if (/^(\.\.\/|\.\/)?(assets|pages)\/[a-zA-Z0-9_./-]+$/.test(raw)) {
-        return raw;
-    }
-    return fallback;
+    const prefixMatch = raw.match(/^((?:\.\.\/){0,2}(?:\.\/)?)(assets|pages)\/(.+)$/);
+    if (!prefixMatch) return fallback;
+
+    const segments = prefixMatch[3].split('/');
+    const allSegmentsSafe = segments.every(
+        (seg) => /^[a-zA-Z0-9_.-]+$/.test(seg) && seg !== '.' && seg !== '..' && !seg.includes('..')
+    );
+    return allSegmentsSafe ? raw : fallback;
 }
 
 /**
@@ -118,7 +122,7 @@ export function validateExternalHttpsUrl(rawUrl) {
 
 /**
  * Generate a cryptographically random reference ID (40 bits of CSPRNG entropy).
- * Rejects predictable Math.random() sequences.
+ * Uses Web Crypto API instead of non-cryptographic pseudo-random generators.
  * @param {string} prefix
  * @returns {string}
  */
