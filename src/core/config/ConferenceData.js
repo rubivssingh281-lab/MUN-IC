@@ -3,7 +3,9 @@
  * SAARTHI Model United Nations 2026
  */
 
-export const COMMITTEES_DATA = [
+import { deepFreeze } from '../security/SecurityGuard.js';
+
+export const COMMITTEES_DATA = deepFreeze([
     {
         id: 'UNGA',
         name: 'UNGA',
@@ -81,9 +83,9 @@ export const COMMITTEES_DATA = [
         status: 'Available',
         keyPortfolios: ['USA', 'Turkey', 'Poland', 'UK', 'Germany', 'Estonia', 'Finland']
     }
-];
+]);
 
-export const LEADERSHIP_DATA = [
+export const LEADERSHIP_DATA = deepFreeze([
     {
         id: 'founder',
         name: 'IPSHITA CHAUDHARY',
@@ -108,9 +110,9 @@ export const LEADERSHIP_DATA = [
         image: 'assets/profile.jpg',
         bio: 'Providing strategic mentorship, institutional guidance, and diplomatic expertise to steer SAARTHI towards unprecedented heights.'
     }
-];
+]);
 
-export const RESOURCES_DATA = [
+export const RESOURCES_DATA = deepFreeze([
     {
         id: 'brochure',
         title: 'Brochure',
@@ -181,4 +183,4 @@ export const RESOURCES_DATA = [
         track: 'rapporteur',
         actionText: 'Apply as Rapporteur'
     }
-];
+]);
