@@ -577,8 +577,8 @@ Official Portal: SAARTHI Model United Nations 2026
                 return { ok: false, error: "Advisor name must be under 100 characters." };
             }
             if (sizeRaw) {
-                const size = Number.parseInt(sizeRaw, 10);
-                if (!Number.isInteger(size) || size < 3 || size > 100) {
+                const size = Number(sizeRaw);
+                if (!/^\d+$/.test(sizeRaw) || !Number.isInteger(size) || size < 3 || size > 100) {
                     return { ok: false, error: "Contingent size must be between 3 and 100." };
                 }
             }

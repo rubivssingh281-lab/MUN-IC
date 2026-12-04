@@ -185,8 +185,8 @@ export function validateRegistrationPayload(raw) {
             return { ok: false, error: 'Advisor name must be under 100 characters.' };
         }
         if (contingentRaw) {
-            const size = Number.parseInt(contingentRaw, 10);
-            if (!Number.isInteger(size) || size < 3 || size > 100) {
+            const size = Number(contingentRaw);
+            if (!/^\d+$/.test(contingentRaw) || !Number.isInteger(size) || size < 3 || size > 100) {
                 return { ok: false, error: 'Contingent size must be between 3 and 100 delegates.' };
             }
         }

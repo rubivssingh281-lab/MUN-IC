@@ -99,6 +99,28 @@ test('validateRegistrationPayload accepts valid delegates and rejects malformed 
     assert.equal(badUrl.ok, false);
 });
 
+test('validateRegistrationPayload requires an integer contingent size from 3 to 100', () => {
+    const schoolApplication = {
+        fullName: 'Aarav Sharma',
+        email: 'aarav@university.edu',
+        phone: '+91 98111 22334',
+        institution: 'Delhi University',
+        track: 'school',
+        committee: 'UNGA',
+        contingentSize: '12'
+    };
+
+    assert.equal(validateRegistrationPayload(schoolApplication).ok, true);
+
+    for (const contingentSize of ['3.5', '3abc', '3e1', '2', '101']) {
+        assert.equal(
+            validateRegistrationPayload({ ...schoolApplication, contingentSize }).ok,
+            false,
+            `Expected contingent size "${contingentSize}" to be rejected`
+        );
+    }
+});
+
 test('createSubmissionLimiter enforces cooldown and deepFreeze prevents tampering', () => {
     const check = createSubmissionLimiter(5000);
     assert.equal(check().allowed, true);
