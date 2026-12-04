@@ -56,6 +56,13 @@ export class RegistrationPage {
 
     bindTrackChips() {
         const chips = document.querySelectorAll('.track-chip');
+        const trackSelect = this.form?.delTypeSelect;
+
+        trackSelect?.addEventListener('change', () => {
+            const track = pickAllowed(trackSelect.value, ALLOWED_TRACKS);
+            if (track) this.setActiveChip(track);
+        });
+
         chips.forEach(chip => {
             chip.addEventListener('click', () => {
                 const track = pickAllowed(chip.getAttribute('data-track'), ALLOWED_TRACKS);
