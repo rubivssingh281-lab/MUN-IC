@@ -1,24 +1,8 @@
-{
-  "name": "saarthi-mun-2026",
-  "version": "2.0.0",
-  "description": "SAARTHI Model United Nations 2026 - Professional Frontend Architecture",
-  "main": "index.html",
-  "type": "module",
   "scripts": {
-    "start": "npx serve . -l 3000",
-    "serve": "python3 -m http.server 3000",
+    "dev": "vite",
+    "build": "vite build",
+    "preview": "vite preview",
     "security:audit": "node scripts/security-audit.mjs",
-    "test": "node --test scripts/security-guard.test.mjs && npm run security:audit"
-  },
-  "keywords": [
-    "mun",
-    "model-united-nations",
-    "saarthi",
-    "diplomacy",
-    "vanilla-js",
-    "component-architecture",
-    "frontend"
-  ],
-  "author": "SAARTHI Secretariat",
-  "license": "MIT"
-}
+    "security:fix": "npm audit fix --audit-level=high"
+  }
+  
