@@ -6,3 +6,20 @@
  * to avoid cascading network waterfall requests.
  */
 @import '../../styles.css';
+
+/* CSP Nonce Injection Styles */
+[data-csp-nonce] {
+  /* Nonce validation handled by SecurityGuard.js */
+}
+
+/* Rate Limiting Visual Feedback */
+.rate-limited {
+  background-color: #ffcccc;
+  animation: pulse 1s infinite;
+}
+
+@keyframes pulse {
+  0% { opacity: 1; }
+  50% { opacity: 0.5; }
+  100% { opacity: 1; }
+}
