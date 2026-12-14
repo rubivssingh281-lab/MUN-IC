@@ -791,6 +791,7 @@ section {
 .section-committees,
 .section-timeline,
 .section-resources,
+.section-hospitality,
 .section-faq,
 .section-registration {
     content-visibility: auto;
@@ -1655,6 +1656,224 @@ section {
 
 .pathway-card:hover .pathway-arrow {
     transform: translateX(4px);
+}
+
+/* ==========================================================================
+   Vastra Shaili (Attire), Atithi Seva & Sabha Sankalp Wall
+   ========================================================================== */
+.section-hospitality {
+    background: var(--bg-canvas);
+    border-top: 1px solid var(--hairline-subtle);
+}
+
+.vastra-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 1.5rem;
+    margin-bottom: 2rem;
+}
+
+.vastra-card {
+    background: var(--bg-card);
+    border: 1px solid var(--hairline);
+    border-radius: var(--radius-lg);
+    padding: 1.85rem;
+    transition: var(--transition);
+}
+
+.vastra-card:hover {
+    transform: translateY(-3px);
+    border-color: var(--hairline-strong);
+}
+
+.vastra-card-featured {
+    border-color: rgba(212, 175, 55, 0.4);
+    background: linear-gradient(155deg, rgba(14, 28, 54, 0.85), rgba(8, 18, 35, 0.92));
+}
+
+.vastra-top {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.75rem;
+    margin-bottom: 1.15rem;
+}
+
+.vastra-tag {
+    font-family: var(--font-crest);
+    font-size: 0.65rem;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    padding: 0.24rem 0.65rem;
+    border-radius: 999px;
+    border: 1px solid var(--hairline-strong);
+    color: var(--gold-bright);
+}
+
+.swatch-row {
+    display: flex;
+    align-items: center;
+    gap: 0.35rem;
+}
+
+.swatch {
+    width: 16px;
+    height: 16px;
+    border-radius: 50%;
+    border: 1px solid rgba(245, 239, 228, 0.3);
+}
+
+.swatch-obsidian { background: #071124; }
+.swatch-ivory { background: #f3ecde; }
+.swatch-slate { background: #334155; }
+.swatch-gold { background: #d4af37; }
+.swatch-teal { background: #0f5c6e; }
+.swatch-crimson { background: #7c1d30; }
+
+.vastra-card h3 {
+    font-family: var(--font-editorial);
+    font-size: 1.55rem;
+    color: var(--text-primary);
+    margin-bottom: 0.15rem;
+}
+
+.vastra-sub {
+    font-size: 0.82rem;
+    font-style: italic;
+    color: var(--gold-muted);
+    margin-bottom: 0.85rem;
+}
+
+.vastra-card p:last-child {
+    font-size: 0.9rem;
+    color: var(--text-secondary);
+}
+
+.atithi-strip {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 1.25rem;
+    padding: 1.5rem 1.75rem;
+    background: var(--bg-elevated);
+    border: 1px solid var(--hairline);
+    border-radius: var(--radius-md);
+    margin-bottom: 2.5rem;
+}
+
+.atithi-item {
+    display: flex;
+    align-items: flex-start;
+    gap: 0.9rem;
+}
+
+.atithi-item i {
+    font-size: 1.5rem;
+    color: var(--gold-bright);
+    margin-top: 2px;
+    flex-shrink: 0;
+}
+
+.atithi-item h4 {
+    font-family: var(--font-editorial);
+    font-size: 1.2rem;
+    color: var(--text-primary);
+    margin-bottom: 0.2rem;
+}
+
+.atithi-item p {
+    font-size: 0.84rem;
+    color: var(--text-secondary);
+}
+
+.sankalp-panel {
+    background: linear-gradient(160deg, rgba(10, 21, 41, 0.86), rgba(5, 11, 22, 0.94));
+    border: 1px solid var(--hairline-strong);
+    border-radius: var(--radius-lg);
+    padding: 2.25rem;
+}
+
+.sankalp-header {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 0.75rem;
+    margin-bottom: 1.5rem;
+}
+
+.sankalp-header h3 {
+    font-family: var(--font-editorial);
+    font-size: 1.7rem;
+}
+
+.sankalp-header p {
+    font-size: 0.88rem;
+    color: var(--text-muted);
+}
+
+.sankalp-wall {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 1rem;
+    margin-bottom: 1.5rem;
+}
+
+.sankalp-note {
+    background: rgba(4, 9, 20, 0.72);
+    border: 1px solid var(--hairline);
+    border-left: 2px solid var(--gold);
+    border-radius: var(--radius-sm);
+    padding: 1.15rem;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    gap: 0.75rem;
+}
+
+.sankalp-quote {
+    font-family: var(--font-editorial);
+    font-style: italic;
+    font-size: 1.08rem;
+    line-height: 1.5;
+    color: var(--text-primary);
+}
+
+.sankalp-author {
+    font-family: var(--font-crest);
+    font-size: 0.68rem;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--gold-muted);
+}
+
+.sankalp-form {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.85rem;
+    align-items: center;
+}
+
+.sankalp-inputs {
+    flex: 1;
+    display: grid;
+    grid-template-columns: 0.8fr 1.2fr;
+    gap: 0.75rem;
+    min-width: 260px;
+}
+
+.sankalp-inputs input {
+    width: 100%;
+    padding: 0.75rem 1rem;
+    background: rgba(4, 9, 20, 0.82);
+    border: 1px solid var(--hairline);
+    border-radius: var(--radius-sm);
+    color: var(--text-primary);
+    font-size: 0.88rem;
+}
+
+.sankalp-inputs input:focus {
+    outline: none;
+    border-color: var(--gold);
 }
 
 /* ==========================================================================
@@ -2676,8 +2895,14 @@ section {
 
     .committees-grid,
     .docs-grid,
-    .resources-grid {
+    .resources-grid,
+    .vastra-grid,
+    .sankalp-wall {
         grid-template-columns: repeat(2, 1fr);
+    }
+
+    .atithi-strip {
+        grid-template-columns: 1fr;
     }
 
     .committee-flagship-body {
@@ -2764,6 +2989,9 @@ section {
     .committees-grid,
     .docs-grid,
     .resources-grid,
+    .vastra-grid,
+    .sankalp-wall,
+    .sankalp-inputs,
     .pathways-grid,
     .timeline-track,
     .form-row-2,

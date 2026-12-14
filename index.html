@@ -726,11 +726,125 @@
             </div>
         </section>
 
+        <!-- Ceremonial Lotus Crest Divider -->
+        <div class="ornament-divider" aria-hidden="true">
+            <span class="ornament-line"></span>
+            <svg class="ornament-lotus" viewBox="0 0 64 32" fill="none">
+                <path d="M32 3C35 12 39 18 32 28C25 18 29 12 32 3Z" stroke="currentColor" stroke-width="1.2" />
+                <path d="M29 26C21 22 15 16 14 9C21 11 26 17 29 26Z" stroke="currentColor" stroke-width="1.1" />
+                <path d="M35 26C43 22 49 16 50 9C43 11 38 17 35 26Z" stroke="currentColor" stroke-width="1.1" />
+                <circle cx="32" cy="29" r="1.5" fill="currentColor" />
+            </svg>
+            <span class="ornament-line"></span>
+        </div>
+
+        <!-- Vastra Shaili (Attire) & Atithi Devo Bhava (Hospitality) -->
+        <section id="attire" class="section-hospitality">
+            <div class="container">
+                <div class="section-header reveal-on-scroll">
+                    <span class="section-kicker">VI · Vastra Shaili &amp; Atithi Seva</span>
+                    <h2 class="section-title">Diplomatic Attire &amp; Hospitality</h2>
+                    <p class="section-subtitle">
+                        Curated dress codes inspired by ceremonial Indian traditions alongside attentive Atithi Devo Bhava delegate care.
+                    </p>
+                </div>
+
+                <div class="vastra-grid">
+                    <article class="vastra-card">
+                        <div class="vastra-top">
+                            <span class="vastra-tag">UN Councils</span>
+                            <div class="swatch-row" aria-label="Recommended palette: Obsidian Navy, Slate, Ivory">
+                                <span class="swatch swatch-obsidian" title="Midnight Obsidian"></span>
+                                <span class="swatch swatch-ivory" title="Crisp Ivory"></span>
+                                <span class="swatch swatch-slate" title="Charcoal Slate"></span>
+                            </div>
+                        </div>
+                        <h3>Sabha Formal</h3>
+                        <p class="vastra-sub">Western Business Attire</p>
+                        <p>Tailored blazers, structured trousers or formal skirts, collared shirts, and classic neckties for UNGA, WHO, UNCSW, UNHRC, and NATO.</p>
+                    </article>
+
+                    <article class="vastra-card vastra-card-featured">
+                        <div class="vastra-top">
+                            <span class="vastra-tag">Plenary &amp; AIPPM</span>
+                            <div class="swatch-row" aria-label="Recommended palette: Antique Gold, Ivory, Peacock Teal">
+                                <span class="swatch swatch-gold" title="Antique Gold"></span>
+                                <span class="swatch swatch-ivory" title="Handloom Ivory"></span>
+                                <span class="swatch swatch-teal" title="Peacock Teal"></span>
+                            </div>
+                        </div>
+                        <h3>Bharatiya Rajneeti</h3>
+                        <p class="vastra-sub">Traditional Formal Indian</p>
+                        <p>Bandhgalas, Nehru jackets, crisp kurta-churidars, and handloom sarees—celebrated during AIPPM sessions, Opening Plenary, and Mahabharata.</p>
+                    </article>
+
+                    <article class="vastra-card">
+                        <div class="vastra-top">
+                            <span class="vastra-tag">Evening Social</span>
+                            <div class="swatch-row" aria-label="Recommended palette: Crimson, Burnished Gold, Obsidian">
+                                <span class="swatch swatch-crimson" title="Regal Crimson"></span>
+                                <span class="swatch swatch-gold" title="Burnished Gold"></span>
+                                <span class="swatch swatch-obsidian" title="Midnight Navy"></span>
+                            </div>
+                        </div>
+                        <h3>Sandhya Gala</h3>
+                        <p class="vastra-sub">Festive Indo-Western &amp; Evening</p>
+                        <p>Elevated ethnic silhouettes or formal evening wear for the Diplomatic Sandhya Cultural Evening and cross-delegation fellowship dinner.</p>
+                    </article>
+                </div>
+
+                <div class="atithi-strip reveal-on-scroll">
+                    <div class="atithi-item">
+                        <i class="ph ph-bed" aria-hidden="true"></i>
+                        <div>
+                            <h4>Campus Residence</h4>
+                            <p>Optional 2-night outstation delegate stay (+₹1,800) with coordinated check-in.</p>
+                        </div>
+                    </div>
+                    <div class="atithi-item">
+                        <i class="ph ph-bowl-food" aria-hidden="true"></i>
+                        <div>
+                            <h4>Satvik &amp; Gala Dining</h4>
+                            <p>Nourishing vegetarian &amp; multi-cuisine lunches, High Tea briefings, and Gala Dinner.</p>
+                        </div>
+                    </div>
+                    <div class="atithi-item">
+                        <i class="ph ph-handshake" aria-hidden="true"></i>
+                        <div>
+                            <h4>Atithi Concierge</h4>
+                            <p>Dedicated liaison support for Faculty Advisors and travelling school contingents.</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Sabha Sankalp: Delegate & Advisor Blessing / Pledge Wall -->
+                <div class="sankalp-panel reveal-on-scroll">
+                    <div class="sankalp-header">
+                        <div>
+                            <span class="letter-tag">Sabha Sankalp · Delegate &amp; Advisor Wall</span>
+                            <h3>Voices Entering the Assembly</h3>
+                        </div>
+                        <p>Leave a brief diplomatic pledge or note of goodwill ahead of the inaugural session.</p>
+                    </div>
+
+                    <div class="sankalp-wall" id="sankalpWall" aria-live="polite"></div>
+
+                    <form class="sankalp-form" id="sankalpForm">
+                        <div class="sankalp-inputs">
+                            <input type="text" id="sankalpAuthor" name="sankalpAuthor" minlength="2" maxlength="60" placeholder="Your Name &amp; Institution (e.g. Ananya, DPS)" required>
+                            <input type="text" id="sankalpMessage" name="sankalpMessage" minlength="6" maxlength="160" placeholder="Share your diplomatic pledge or goodwill note (max 160 chars)..." required>
+                        </div>
+                        <button type="submit" class="btn btn-outline btn-sm">Add to Sabha Wall</button>
+                    </form>
+                </div>
+            </div>
+        </section>
+
         <!-- Frequently Asked Questions -->
         <section id="faq" class="section-faq">
             <div class="container">
                 <div class="section-header reveal-on-scroll">
-                    <span class="section-kicker">VI · Delegate Desk</span>
+                    <span class="section-kicker">VII · Delegate Desk</span>
                     <h2 class="section-title">Frequently Asked Questions</h2>
                     <p class="section-subtitle">
                         Essential answers for first-time delegates, seasoned debaters, and faculty advisors.
@@ -796,7 +910,7 @@
             <div class="ambient-pattern ambient-pattern-footer" aria-hidden="true"></div>
             <div class="container">
                 <div class="section-header reveal-on-scroll">
-                    <span class="section-kicker">VII · Registration Chancellery</span>
+                    <span class="section-kicker">VIII · Registration Chancellery</span>
                     <h2 class="section-title">Join the Assembly</h2>
                     <p class="section-subtitle">
                         Complete your provisional application below to receive an official dossier reference and fee summary.
@@ -942,10 +1056,13 @@
                         <p class="receipt-intro">Please retain your provisional reference ID for correspondence with the Secretariat.</p>
                         <div class="receipt-grid" id="receiptDetails"></div>
                         <div class="receipt-actions">
-                            <button type="button" class="btn btn-primary btn-sm" id="copyReceiptBtn">
-                                <i class="ph ph-copy" aria-hidden="true"></i> Copy Reference Summary
+                            <button type="button" class="btn btn-primary btn-sm" id="downloadAmantranBtn">
+                                <i class="ph ph-certificate" aria-hidden="true"></i> Download Amantran Pass (.svg)
                             </button>
-                            <button type="button" class="btn btn-outline btn-sm" id="newApplicationBtn">Submit Another Application</button>
+                            <button type="button" class="btn btn-outline btn-sm" id="copyReceiptBtn">
+                                <i class="ph ph-copy" aria-hidden="true"></i> Copy Summary
+                            </button>
+                            <button type="button" class="btn btn-ghost btn-sm" id="newApplicationBtn">New Application</button>
                         </div>
                     </div>
                 </div>

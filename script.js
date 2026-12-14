@@ -536,6 +536,7 @@ Official Portal: SAARTHI Model United Nations 2026
     const receiptDetails = document.getElementById("receiptDetails");
     const trackSelector = document.querySelector(".track-selector");
     let latestSummaryText = "";
+    let latestReceiptRecord = null;
     let lastSubmittedAt = 0;
 
     function validateFormInputs() {
@@ -670,6 +671,8 @@ Official Portal: SAARTHI Model United Nations 2026
                     `Reference: ${refCode}\nName: ${fullName}\nEmail: ${email}\n` +
                     `Track: ${trackLabel}\nCommittee: ${committee}\nInstitution: ${institution}\nEstimated Contribution: ${totalFee}`;
 
+                latestReceiptRecord = { refCode, fullName, trackLabel, committee, institution, totalFee };
+
                 registrationForm.hidden = true;
                 if (trackSelector) trackSelector.hidden = true;
                 registrationReceipt.hidden = false;
@@ -702,7 +705,7 @@ Official Portal: SAARTHI Model United Nations 2026
     // Scroll Reveal & Staggered Choreography + Hero Pointer Parallax
     // -------------------------------------------------------------------------
     const staggerGroups = document.querySelectorAll(
-        ".leadership-grid, .committees-grid, .timeline-track, .docs-grid, .pathways-grid"
+        ".leadership-grid, .committees-grid, .timeline-track, .docs-grid, .pathways-grid, .vastra-grid"
     );
     staggerGroups.forEach((group) => {
         Array.from(group.children).forEach((child, idx) => {
@@ -844,6 +847,154 @@ Official Portal: SAARTHI Model United Nations 2026
         setTimeout(() => URL.revokeObjectURL(url), 1000);
         showToast("Assembly Karyakram saved to your calendar (.ics).");
     });
+
+    // -------------------------------------------------------------------------
+    // Digital Amantran Pass (.svg) Generator (Zero innerHTML / Safe SVG DOM)
+    // -------------------------------------------------------------------------
+    document.getElementById("downloadAmantranBtn")?.addEventListener("click", () => {
+        if (!latestReceiptRecord) return;
+        const svgNS = "http://www.w3.org/2000/svg";
+        const svg = document.createElementNS(svgNS, "svg");
+        svg.setAttribute("xmlns", svgNS);
+        svg.setAttribute("viewBox", "0 0 820 440");
+        svg.setAttribute("width", "820");
+        svg.setAttribute("height", "440");
+
+        const addSvgEl = (tag, attrs, text) => {
+            const el = document.createElementNS(svgNS, tag);
+            Object.entries(attrs).forEach(([k, v]) => el.setAttribute(k, String(v)));
+            if (text !== undefined) el.textContent = String(text);
+            svg.appendChild(el);
+            return el;
+        };
+
+        addSvgEl("rect", { x: 0, y: 0, width: 820, height: 440, rx: 22, fill: "#040914" });
+        addSvgEl("rect", { x: 16, y: 16, width: 788, height: 408, rx: 16, fill: "#081223", stroke: "#d4af37", "stroke-width": 1.5 });
+        addSvgEl("rect", { x: 26, y: 26, width: 768, height: 388, rx: 12, fill: "none", stroke: "rgba(212,175,55,0.35)", "stroke-width": 1 });
+
+        addSvgEl("text", { x: 410, y: 74, "text-anchor": "middle", fill: "#d4af37", "font-family": "Georgia, serif", "font-size": 14, "letter-spacing": 4 }, "SHUBH NIMANTRAN · PROVISIONAL AMANTRAN PASS");
+        addSvgEl("text", { x: 410, y: 118, "text-anchor": "middle", fill: "#f5efe4", "font-family": "Georgia, serif", "font-size": 32, "font-weight": "bold" }, "SAARTHI MODEL UNITED NATIONS");
+        addSvgEl("text", { x: 410, y: 146, "text-anchor": "middle", fill: "#b89742", "font-family": "Georgia, serif", "font-style": "italic", "font-size": 18 }, "“Diplomacy, Dialogue, and Dharma”");
+        addSvgEl("line", { x1: 120, y1: 170, x2: 700, y2: 170, stroke: "rgba(212,175,55,0.4)", "stroke-width": 1 });
+
+        const rows = [
+            ["DELEGATE", latestReceiptRecord.fullName, 222],
+            ["TRACK", latestReceiptRecord.trackLabel, 260],
+            ["COUNCIL", latestReceiptRecord.committee, 298],
+            ["INSTITUTION", latestReceiptRecord.institution, 336],
+            ["REFERENCE ID", `${latestReceiptRecord.refCode} · ${latestReceiptRecord.totalFee}`, 374],
+        ];
+        rows.forEach(([label, val, y]) => {
+            addSvgEl("text", { x: 90, y, fill: "#b89742", "font-family": "sans-serif", "font-size": 12, "letter-spacing": 2 }, label);
+            addSvgEl("text", { x: 250, y, fill: "#f5efe4", "font-family": "Georgia, serif", "font-size": 18 }, val);
+        });
+
+        const xml = new XMLSerializer().serializeToString(svg);
+        const blob = new Blob([xml], { type: "image/svg+xml;charset=utf-8" });
+        const url = URL.createObjectURL(blob);
+        const link = document.createElement("a");
+        link.href = url;
+        link.rel = "noopener noreferrer";
+        link.download = `SAARTHI_Amantran_${latestReceiptRecord.refCode}.svg`;
+        document.body.appendChild(link);
+        link.click();
+        document.body.removeChild(link);
+        setTimeout(() => URL.revokeObjectURL(url), 1000);
+        showToast("Digital Amantran Pass (.svg) downloaded.");
+    });
+
+    // -------------------------------------------------------------------------
+    // Sabha Sankalp Wall (Safe Sanitized Guestbook in localStorage)
+    // -------------------------------------------------------------------------
+    const SANKALP_STORAGE_KEY = "saarthi_2026_sankalp_notes";
+    const SEED_SANKALP_NOTES = [
+        {
+            author: "Ipshita Chaudhary · Founder",
+            message: "May every delegate enter these chambers with courage to question and grace to listen."
+        },
+        {
+            author: "The Secretariat · Dais",
+            message: "Diplomacy begins when dialogue seeks shared dharma rather than mere victory."
+        },
+        {
+            author: "Chief Advisor · Advisory Board",
+            message: "Wishing first-time and seasoned delegates an unforgettable assembly of ideas."
+        }
+    ];
+
+    const sankalpWall = document.getElementById("sankalpWall");
+    const sankalpForm = document.getElementById("sankalpForm");
+    let lastSankalpAt = 0;
+
+    function loadStoredSankalpNotes() {
+        try {
+            const raw = window.localStorage.getItem(SANKALP_STORAGE_KEY);
+            if (!raw) return [];
+            const parsed = JSON.parse(raw);
+            if (!Array.isArray(parsed)) return [];
+            return parsed
+                .filter((item) => item && typeof item.author === "string" && typeof item.message === "string")
+                .slice(0, 3)
+                .map((item) => ({
+                    author: item.author.trim().slice(0, 60),
+                    message: item.message.trim().slice(0, 160),
+                }))
+                .filter((item) => item.author.length >= 2 && item.message.length >= 6);
+        } catch {
+            return [];
+        }
+    }
+
+    function renderSankalpWall() {
+        if (!sankalpWall) return;
+        const customNotes = loadStoredSankalpNotes();
+        const visibleNotes = [...customNotes, ...SEED_SANKALP_NOTES].slice(0, 3);
+
+        const cards = visibleNotes.map((entry) => {
+            const card = document.createElement("article");
+            card.className = "sankalp-note";
+            const quote = document.createElement("p");
+            quote.className = "sankalp-quote";
+            quote.textContent = `“${entry.message}”`;
+            const author = document.createElement("span");
+            author.className = "sankalp-author";
+            author.textContent = `— ${entry.author}`;
+            card.append(quote, author);
+            return card;
+        });
+
+        sankalpWall.replaceChildren(...cards);
+    }
+
+    renderSankalpWall();
+
+    if (sankalpForm) {
+        sankalpForm.addEventListener("submit", (e) => {
+            e.preventDefault();
+            const now = Date.now();
+            if (lastSankalpAt > 0 && now - lastSankalpAt < 4000) {
+                showToast("Please wait a moment before posting another note.");
+                return;
+            }
+            const author = (document.getElementById("sankalpAuthor")?.value || "").trim();
+            const message = (document.getElementById("sankalpMessage")?.value || "").trim();
+            if (author.length < 2 || author.length > 60 || message.length < 6 || message.length > 160) {
+                showToast("Please enter your name (2-60 chars) and note (6-160 chars).");
+                return;
+            }
+
+            lastSankalpAt = now;
+            const updated = [{ author, message }, ...loadStoredSankalpNotes()].slice(0, 3);
+            try {
+                window.localStorage.setItem(SANKALP_STORAGE_KEY, JSON.stringify(updated));
+            } catch {
+                // Ignore quota/storage errors in private contexts
+            }
+            renderSankalpWall();
+            sankalpForm.reset();
+            showToast("Your pledge has been pinned to the Sabha Sankalp wall.");
+        });
+    }
 
     // Initial UI sync
     syncTrackUI("individual");
