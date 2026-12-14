@@ -699,8 +699,18 @@ Official Portal: SAARTHI Model United Nations 2026
     });
 
     // -------------------------------------------------------------------------
-    // Scroll Reveal Observer
+    // Scroll Reveal & Staggered Choreography + Hero Pointer Parallax
     // -------------------------------------------------------------------------
+    const staggerGroups = document.querySelectorAll(
+        ".leadership-grid, .committees-grid, .timeline-track, .docs-grid, .pathways-grid"
+    );
+    staggerGroups.forEach((group) => {
+        Array.from(group.children).forEach((child, idx) => {
+            child.classList.add("reveal-on-scroll");
+            child.style.setProperty("--stagger-delay", `${Math.min(idx, 5) * 65}ms`);
+        });
+    });
+
     const revealEls = document.querySelectorAll(".reveal-on-scroll");
     if (!prefersReducedMotion && "IntersectionObserver" in window) {
         const observer = new IntersectionObserver(
@@ -717,6 +727,36 @@ Official Portal: SAARTHI Model United Nations 2026
         revealEls.forEach((el) => observer.observe(el));
     } else {
         revealEls.forEach((el) => el.classList.add("visible"));
+    }
+
+    const heroFrame = document.getElementById("heroArtworkFrame");
+    const isFinePointer = window.matchMedia("(pointer: fine)").matches;
+    if (heroFrame && isFinePointer && !prefersReducedMotion) {
+        let rafPending = false;
+        let lastX = 0;
+        let lastY = 0;
+
+        heroFrame.addEventListener("pointermove", (e) => {
+            const rect = heroFrame.getBoundingClientRect();
+            lastX = (e.clientX - rect.left) / rect.width - 0.5;
+            lastY = (e.clientY - rect.top) / rect.height - 0.5;
+            if (rafPending) return;
+            rafPending = true;
+            requestAnimationFrame(() => {
+                heroFrame.style.setProperty("--tilt-x", `${(-lastY * 4.5).toFixed(2)}deg`);
+                heroFrame.style.setProperty("--tilt-y", `${(lastX * 4.5).toFixed(2)}deg`);
+                heroFrame.style.setProperty("--img-shift-x", `${(-lastX * 8).toFixed(1)}px`);
+                heroFrame.style.setProperty("--img-shift-y", `${(-lastY * 8).toFixed(1)}px`);
+                rafPending = false;
+            });
+        });
+
+        heroFrame.addEventListener("pointerleave", () => {
+            heroFrame.style.setProperty("--tilt-x", "0deg");
+            heroFrame.style.setProperty("--tilt-y", "0deg");
+            heroFrame.style.setProperty("--img-shift-x", "0px");
+            heroFrame.style.setProperty("--img-shift-y", "0px");
+        });
     }
 
     // -------------------------------------------------------------------------

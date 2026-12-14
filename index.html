@@ -129,13 +129,34 @@
                 </div>
 
                 <div class="hero-artwork">
-                    <div class="artwork-frame">
-                        <picture>
-                            <source type="image/webp" srcset="assets/hero-480.webp 480w, assets/hero-880.webp 880w" sizes="(max-width: 768px) 90vw, 440px">
-                            <img src="assets/hero.jpg"
-                                alt="SAARTHI emblem artwork featuring a golden flute and peacock feather on midnight mandala"
-                                class="artwork-img" width="440" height="440" decoding="async" fetchpriority="high">
-                        </picture>
+                    <div class="mandala-stage" aria-hidden="true">
+                        <svg class="mandala-ring mandala-ring-outer" viewBox="0 0 400 400" fill="none">
+                            <circle cx="200" cy="200" r="190" stroke="currentColor" stroke-width="0.7" stroke-dasharray="6 8" />
+                            <circle cx="200" cy="200" r="172" stroke="currentColor" stroke-width="0.5" opacity="0.6" />
+                            <path d="M200 10 L206 26 L200 42 L194 26 Z M200 358 L206 374 L200 390 L194 374 Z M10 200 L26 194 L42 200 L26 206 Z M358 200 L374 194 L390 200 L374 206 Z" fill="currentColor" opacity="0.7" />
+                        </svg>
+                        <svg class="mandala-ring mandala-ring-inner" viewBox="0 0 320 320" fill="none">
+                            <circle cx="160" cy="160" r="148" stroke="currentColor" stroke-width="0.6" stroke-dasharray="2 6" />
+                            <polygon points="160,18 260,60 302,160 260,260 160,302 60,260 18,160 60,60" stroke="currentColor" stroke-width="0.5" opacity="0.45" />
+                        </svg>
+                        <div class="hero-embers">
+                            <span class="ember"></span>
+                            <span class="ember"></span>
+                            <span class="ember"></span>
+                            <span class="ember"></span>
+                            <span class="ember"></span>
+                            <span class="ember"></span>
+                        </div>
+                    </div>
+                    <div class="artwork-frame" id="heroArtworkFrame">
+                        <div class="artwork-viewport">
+                            <picture>
+                                <source type="image/webp" srcset="assets/hero-480.webp 480w, assets/hero-880.webp 880w" sizes="(max-width: 768px) 90vw, 440px">
+                                <img src="assets/hero.jpg"
+                                    alt="SAARTHI emblem artwork featuring a golden flute and peacock feather on midnight mandala"
+                                    class="artwork-img" width="440" height="440" decoding="async" fetchpriority="high">
+                            </picture>
+                        </div>
                         <div class="artwork-caption">
                             <picture>
                                 <source type="image/webp" srcset="assets/logo-crest.webp">
@@ -169,6 +190,18 @@
                 </div>
             </div>
         </section>
+
+        <!-- Ceremonial Lotus Crest Divider -->
+        <div class="ornament-divider" aria-hidden="true">
+            <span class="ornament-line"></span>
+            <svg class="ornament-lotus" viewBox="0 0 64 32" fill="none">
+                <path d="M32 3C35 12 39 18 32 28C25 18 29 12 32 3Z" stroke="currentColor" stroke-width="1.2" />
+                <path d="M29 26C21 22 15 16 14 9C21 11 26 17 29 26Z" stroke="currentColor" stroke-width="1.1" />
+                <path d="M35 26C43 22 49 16 50 9C43 11 38 17 35 26Z" stroke="currentColor" stroke-width="1.1" />
+                <circle cx="32" cy="29" r="1.5" fill="currentColor" />
+            </svg>
+            <span class="ornament-line"></span>
+        </div>
 
         <!-- Letter from the Secretariat & Pillars -->
         <section id="about" class="section-chancellery">

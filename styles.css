@@ -527,22 +527,86 @@ section {
     gap: 0.85rem;
 }
 
-/* Framed Heritage Artwork */
+/* Framed Heritage Artwork & GPU Imaging Choreography */
 .hero-artwork {
+    position: relative;
     display: flex;
     justify-content: center;
     align-items: center;
+    perspective: 1100px;
 }
 
+.mandala-stage {
+    position: absolute;
+    inset: -34px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    pointer-events: none;
+    z-index: 0;
+}
+
+.mandala-ring {
+    position: absolute;
+    color: var(--gold);
+    will-change: transform;
+}
+
+.mandala-ring-outer {
+    width: 108%;
+    max-width: 500px;
+    opacity: 0.22;
+    animation: mandalaSpin 95s linear infinite;
+}
+
+.mandala-ring-inner {
+    width: 92%;
+    max-width: 420px;
+    opacity: 0.3;
+    animation: mandalaCounterSpin 70s linear infinite;
+}
+
+.hero-embers {
+    position: absolute;
+    inset: 0;
+    overflow: hidden;
+}
+
+.ember {
+    position: absolute;
+    width: 4px;
+    height: 4px;
+    border-radius: 50%;
+    background: var(--gold-bright);
+    box-shadow: 0 0 10px rgba(234, 208, 131, 0.7);
+    opacity: 0;
+    animation: emberDrift 7s ease-in-out infinite;
+}
+
+.ember:nth-child(1) { left: 16%; bottom: 18%; animation-delay: 0s; animation-duration: 6.5s; }
+.ember:nth-child(2) { left: 82%; bottom: 24%; animation-delay: 1.4s; animation-duration: 7.5s; }
+.ember:nth-child(3) { left: 32%; bottom: 12%; animation-delay: 2.8s; animation-duration: 6.2s; }
+.ember:nth-child(4) { left: 68%; bottom: 14%; animation-delay: 3.9s; animation-duration: 8s; }
+.ember:nth-child(5) { left: 48%; bottom: 20%; animation-delay: 5.1s; animation-duration: 7.1s; }
+.ember:nth-child(6) { left: 88%; bottom: 42%; animation-delay: 2.1s; animation-duration: 6.8s; }
+
 .artwork-frame {
+    --tilt-x: 0deg;
+    --tilt-y: 0deg;
+    --img-shift-x: 0px;
+    --img-shift-y: 0px;
     position: relative;
+    z-index: 1;
     width: 100%;
     max-width: 440px;
     padding: 0.85rem;
     border: 1px solid var(--hairline-strong);
     border-radius: var(--radius-lg);
-    background: linear-gradient(145deg, rgba(14, 28, 54, 0.75), rgba(4, 9, 20, 0.9));
+    background: linear-gradient(145deg, rgba(14, 28, 54, 0.78), rgba(4, 9, 20, 0.92));
     box-shadow: var(--shadow-elevated);
+    transform: rotateX(var(--tilt-x)) rotateY(var(--tilt-y));
+    transition: transform 0.35s var(--ease-out), border-color 0.35s ease, box-shadow 0.35s ease;
+    overflow: hidden;
 }
 
 .artwork-frame::before {
@@ -552,6 +616,38 @@ section {
     border: 1px solid rgba(212, 175, 55, 0.16);
     border-radius: 14px;
     pointer-events: none;
+    z-index: 2;
+}
+
+.artwork-frame::after {
+    content: '';
+    position: absolute;
+    inset: -120% -60%;
+    background: linear-gradient(
+        115deg,
+        transparent 42%,
+        rgba(234, 208, 131, 0.14) 50%,
+        transparent 58%
+    );
+    transform: translateX(-100%);
+    pointer-events: none;
+    z-index: 3;
+}
+
+.artwork-frame:hover::after {
+    animation: sheenSweep 1.15s var(--ease-out) forwards;
+}
+
+.artwork-frame:hover {
+    border-color: var(--gold);
+    box-shadow: 0 26px 60px rgba(2, 5, 12, 0.78), 0 0 32px rgba(212, 175, 55, 0.16);
+}
+
+.artwork-viewport {
+    border-radius: 12px;
+    overflow: hidden;
+    clip-path: inset(0 round 12px);
+    animation: silkUnfurl 0.9s var(--ease-out) both;
 }
 
 .artwork-img {
@@ -560,6 +656,12 @@ section {
     aspect-ratio: 1 / 1;
     object-fit: cover;
     border-radius: 12px;
+    transform: translate3d(var(--img-shift-x), var(--img-shift-y), 0) scale(1.03);
+    transition: transform 0.5s var(--ease-out);
+}
+
+.artwork-frame:hover .artwork-img {
+    transform: translate3d(var(--img-shift-x), var(--img-shift-y), 0) scale(1.06);
 }
 
 .artwork-caption {
@@ -579,6 +681,67 @@ section {
     height: 24px;
     width: auto;
     opacity: 0.92;
+}
+
+/* Ceremonial Lotus Section Divider */
+.ornament-divider {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 1.25rem;
+    padding: 0.5rem 2rem;
+    max-width: 780px;
+    margin: -1.5rem auto 0;
+    color: var(--gold);
+    position: relative;
+    z-index: 3;
+}
+
+.ornament-line {
+    flex: 1;
+    height: 1px;
+    background: linear-gradient(90deg, transparent, var(--hairline-strong), transparent);
+}
+
+.ornament-lotus {
+    width: 48px;
+    height: 24px;
+    opacity: 0.78;
+}
+
+@keyframes mandalaSpin {
+    from { transform: rotate(0deg); }
+    to { transform: rotate(360deg); }
+}
+
+@keyframes mandalaCounterSpin {
+    from { transform: rotate(360deg); }
+    to { transform: rotate(0deg); }
+}
+
+@keyframes silkUnfurl {
+    from {
+        opacity: 0;
+        clip-path: inset(12% 0 12% 0 round 12px);
+        transform: scale(0.98);
+    }
+    to {
+        opacity: 1;
+        clip-path: inset(0 0 0 0 round 12px);
+        transform: scale(1);
+    }
+}
+
+@keyframes sheenSweep {
+    0% { transform: translateX(-100%); }
+    100% { transform: translateX(100%); }
+}
+
+@keyframes emberDrift {
+    0% { opacity: 0; transform: translate3d(0, 12px, 0) scale(0.6); }
+    35% { opacity: 0.75; }
+    70% { opacity: 0.35; }
+    100% { opacity: 0; transform: translate3d(8px, -78px, 0) scale(1.1); }
 }
 
 /* Metrics Ribbon */
@@ -848,6 +1011,7 @@ section {
 
 .leader-medallion,
 .profile-img {
+    position: relative;
     width: 118px;
     height: 118px;
     border-radius: 50%;
@@ -855,6 +1019,8 @@ section {
     border: 1px solid var(--gold);
     box-shadow: 0 0 0 4px rgba(212, 175, 55, 0.1);
     margin: 0 auto 1.25rem;
+    overflow: hidden;
+    transition: transform 0.35s var(--ease-out), box-shadow 0.35s ease;
 }
 
 .leader-medallion img,
@@ -864,6 +1030,18 @@ section {
     object-fit: cover;
     border-radius: 50%;
     display: block;
+    transition: transform 0.55s var(--ease-out);
+}
+
+.leader-card:hover .leader-medallion,
+.profile-card:hover .profile-img {
+    transform: translateY(-2px);
+    box-shadow: 0 0 0 6px rgba(212, 175, 55, 0.16), 0 10px 24px rgba(212, 175, 55, 0.2);
+}
+
+.leader-card:hover .leader-medallion img,
+.profile-card:hover .profile-img img {
+    transform: scale(1.07);
 }
 
 .leader-rank {
@@ -2362,12 +2540,14 @@ section {
     font-size: 1.35rem;
 }
 
-/* Scroll Reveal */
+/* Scroll Reveal & Staggered Grid Choreography */
 .reveal-on-scroll,
 .fade-up {
     opacity: 0;
     transform: translateY(20px);
-    transition: opacity 0.65s var(--ease-out), transform 0.65s var(--ease-out);
+    transition:
+        opacity 0.65s var(--ease-out) var(--stagger-delay, 0ms),
+        transform 0.65s var(--ease-out) var(--stagger-delay, 0ms);
 }
 
 .reveal-on-scroll.visible,
@@ -2605,5 +2785,17 @@ section {
     .fade-up {
         opacity: 1;
         transform: none;
+    }
+
+    .mandala-ring,
+    .ember,
+    .artwork-viewport {
+        animation: none;
+    }
+}
+
+@media (max-width: 768px) {
+    .mandala-stage {
+        display: none;
     }
 }
