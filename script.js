@@ -781,6 +781,70 @@ Official Portal: SAARTHI Model United Nations 2026
         setInterval(updateCountdown, 1000);
     }
 
+    // -------------------------------------------------------------------------
+    // Shahi Patrika Wax Seal Toggle & Karyakram Multi-Day Schedule + ICS Export
+    // -------------------------------------------------------------------------
+    const patrikaSealBtn = document.getElementById("patrikaSealBtn");
+    const patrikaBody = document.getElementById("patrikaBody");
+    if (patrikaSealBtn && patrikaBody) {
+        patrikaSealBtn.addEventListener("click", () => {
+            const isExpanded = patrikaSealBtn.getAttribute("aria-expanded") === "true";
+            const nextExpanded = !isExpanded;
+            patrikaSealBtn.setAttribute("aria-expanded", String(nextExpanded));
+            patrikaBody.hidden = !nextExpanded;
+            const label = patrikaSealBtn.querySelector("span");
+            if (label) {
+                label.textContent = nextExpanded ? "Fold Patrika" : "Unseal Patrika";
+            }
+        });
+    }
+
+    const karyakramTabs = document.querySelectorAll(".karyakram-tab");
+    const karyakramPanels = document.querySelectorAll(".karyakram-panel");
+    karyakramTabs.forEach((tab) => {
+        tab.addEventListener("click", () => {
+            const targetKey = tab.getAttribute("data-karyakram");
+            karyakramTabs.forEach((t) => {
+                const active = t === tab;
+                t.classList.toggle("active", active);
+                t.setAttribute("aria-selected", String(active));
+            });
+            karyakramPanels.forEach((panel) => {
+                panel.hidden = panel.id !== `karyakram-${targetKey}`;
+            });
+        });
+    });
+
+    document.getElementById("downloadIcsBtn")?.addEventListener("click", () => {
+        const icsContent = [
+            "BEGIN:VCALENDAR",
+            "VERSION:2.0",
+            "PRODID:-//SAARTHI MUN//Assembly Calendar 2026//EN",
+            "BEGIN:VEVENT",
+            "UID:saarthi-mun-2026-assembly@saarthimun.org",
+            "DTSTAMP:20261214T090000Z",
+            "DTSTART:20270320T033000Z",
+            "DTEND:20270322T123000Z",
+            "SUMMARY:SAARTHI Model United Nations — Inaugural Assembly",
+            "DESCRIPTION:Diplomacy, Dialogue, and Dharma. Opening Plenary, 7 Councils, Diplomatic Sandhya Gala, and Valedictory Gavel Awards.",
+            "LOCATION:To Be Announced",
+            "END:VEVENT",
+            "END:VCALENDAR",
+        ].join("\r\n");
+
+        const blob = new Blob([icsContent], { type: "text/calendar;charset=utf-8" });
+        const url = URL.createObjectURL(blob);
+        const link = document.createElement("a");
+        link.href = url;
+        link.rel = "noopener noreferrer";
+        link.download = "SAARTHI_MUN_Karyakram.ics";
+        document.body.appendChild(link);
+        link.click();
+        document.body.removeChild(link);
+        setTimeout(() => URL.revokeObjectURL(url), 1000);
+        showToast("Assembly Karyakram saved to your calendar (.ics).");
+    });
+
     // Initial UI sync
     syncTrackUI("individual");
 });

@@ -215,36 +215,49 @@
                 </div>
 
                 <div class="dispatch-layout reveal-on-scroll">
-                    <article class="secretariat-letter">
-                        <div class="letter-header">
-                            <picture>
-                                <source type="image/webp" srcset="assets/logo-crest.webp">
-                                <img src="assets/logo.png" alt="SAARTHI Seal" class="letter-crest" width="59" height="44" loading="lazy" decoding="async">
-                            </picture>
-                            <div>
-                                <span class="letter-tag">Official Welcoming Address</span>
-                                <h3 class="letter-heading">Letter from the Secretariat</h3>
+                    <article class="secretariat-letter patrika-card" id="patrikaCard">
+                        <div class="patrika-corner patrika-tl" aria-hidden="true"></div>
+                        <div class="patrika-corner patrika-tr" aria-hidden="true"></div>
+                        <div class="patrika-corner patrika-bl" aria-hidden="true"></div>
+                        <div class="patrika-corner patrika-br" aria-hidden="true"></div>
+
+                        <div class="letter-header patrika-header">
+                            <div class="patrika-brand">
+                                <picture>
+                                    <source type="image/webp" srcset="assets/logo-crest.webp">
+                                    <img src="assets/logo.png" alt="SAARTHI Seal" class="letter-crest" width="59" height="44" loading="lazy" decoding="async">
+                                </picture>
+                                <div>
+                                    <span class="letter-tag">Shubh Nimantran · वसुधैव कुटुम्बकम्</span>
+                                    <h3 class="letter-heading">Letter from the Secretariat</h3>
+                                </div>
                             </div>
+                            <button type="button" class="patrika-seal-btn" id="patrikaSealBtn" aria-expanded="true" aria-controls="patrikaBody">
+                                <i class="ph ph-seal" aria-hidden="true"></i>
+                                <span>Fold Patrika</span>
+                            </button>
                         </div>
 
-                        <blockquote class="letter-quote">
-                            “Through diplomacy, debate, negotiation, and critical thinking, SAARTHI invites
-                            delegates to step beyond the comfort of silence and into the responsibility of
-                            leadership. Every argument becomes an opportunity to question, every disagreement
-                            a chance to understand, and every resolution a step towards meaningful change.”
-                        </blockquote>
+                        <div class="patrika-body" id="patrikaBody">
+                            <blockquote class="letter-quote">
+                                “Through diplomacy, debate, negotiation, and critical thinking, SAARTHI invites
+                                delegates to step beyond the comfort of silence and into the responsibility of
+                                leadership. Every argument becomes an opportunity to question, every disagreement
+                                a chance to understand, and every resolution a step towards meaningful change.”
+                            </blockquote>
 
-                        <p class="letter-body">
-                            Modeled on the enduring rigor of premier international circuits, SAARTHI 2026 is designed
-                            without unnecessary friction—offering first-time delegates an accessible entry into multilateral
-                            consensus while testing seasoned statesmen in high-stakes historical and geopolitical crises.
-                        </p>
+                            <p class="letter-body">
+                                Modeled on the enduring rigor of premier international circuits and framed in the Indian tradition
+                                of welcoming hospitality, SAARTHI 2026 offers first-time delegates a guided entry into multilateral
+                                consensus while testing seasoned statesmen in high-stakes historical and geopolitical crises.
+                            </p>
 
-                        <div class="letter-signoff">
-                            <span class="signoff-line"></span>
-                            <div>
-                                <strong>The Secretariat</strong>
-                                <span>SAARTHI Model United Nations 2026</span>
+                            <div class="letter-signoff">
+                                <span class="signoff-line"></span>
+                                <div>
+                                    <strong>The Secretariat</strong>
+                                    <span>SAARTHI Model United Nations 2026</span>
+                                </div>
                             </div>
                         </div>
                     </article>
@@ -501,18 +514,30 @@
             </div>
         </section>
 
-        <!-- Conference Milestones & Deadlines -->
+        <!-- Conference Karyakram & Milestones -->
         <section id="timeline" class="section-timeline">
             <div class="container">
                 <div class="section-header reveal-on-scroll">
-                    <span class="section-kicker">IV · Conference Calendar</span>
-                    <h2 class="section-title">Key Milestones &amp; Deadlines</h2>
+                    <span class="section-kicker">IV · Karyakram &amp; Assembly Calendar</span>
+                    <h2 class="section-title">Order of Assembly &amp; Deadlines</h2>
                     <p class="section-subtitle">
-                        A clear chronological sequence from initial delegation applications to gavel-down.
+                        From priority delegation allotments to the ceremonial Shubharambh opening, Sandhya Gala, and Samapan gavel awards.
                     </p>
                 </div>
 
-                <div class="timeline-track reveal-on-scroll">
+                <div class="karyakram-controls reveal-on-scroll">
+                    <div class="karyakram-tabs" role="tablist" aria-label="Karyakram schedule phases">
+                        <button type="button" class="filter-pill active karyakram-tab" role="tab" aria-selected="true" data-karyakram="milestones">Pre-Assembly</button>
+                        <button type="button" class="filter-pill karyakram-tab" role="tab" aria-selected="false" data-karyakram="day1">Day I · Shubharambh</button>
+                        <button type="button" class="filter-pill karyakram-tab" role="tab" aria-selected="false" data-karyakram="day2">Day II · Manthan &amp; Sandhya</button>
+                        <button type="button" class="filter-pill karyakram-tab" role="tab" aria-selected="false" data-karyakram="day3">Day III · Samapan</button>
+                    </div>
+                    <button type="button" class="btn btn-outline btn-sm" id="downloadIcsBtn">
+                        <i class="ph ph-calendar-plus" aria-hidden="true"></i> Save Calendar (.ics)
+                    </button>
+                </div>
+
+                <div class="timeline-track karyakram-panel" id="karyakram-milestones">
                     <div class="timeline-step">
                         <span class="step-phase">Phase I · Open Now</span>
                         <h4>Applications Open</h4>
@@ -529,9 +554,78 @@
                         <p>Study guides finalize preparation; position papers are submitted 7 days prior to Opening Ceremony.</p>
                     </div>
                     <div class="timeline-step">
-                        <span class="step-phase">Phase IV · Dates TBA</span>
+                        <span class="step-phase">Phase IV · Spring 2027</span>
                         <h4>Assembly &amp; Gala</h4>
                         <p>Opening Ceremony, multi-session committee deliberations, Diplomatic Gala Dinner, and Closing Awards.</p>
+                    </div>
+                </div>
+
+                <div class="timeline-track karyakram-panel" id="karyakram-day1" hidden>
+                    <div class="timeline-step">
+                        <span class="step-phase">08:30 IST · Swagatam</span>
+                        <h4>Check-In &amp; Tilak Welcome</h4>
+                        <p>Delegate credential verification, kit collection, and traditional ceremonial welcome at the Chancellery foyer.</p>
+                    </div>
+                    <div class="timeline-step">
+                        <span class="step-phase">10:00 IST · Shubharambh</span>
+                        <h4>Opening Plenary &amp; Lamp Lighting</h4>
+                        <p>Invocation, Secretariat address, keynote remarks, and ceremonial gavel call to open SAARTHI Assembly.</p>
+                    </div>
+                    <div class="timeline-step">
+                        <span class="step-phase">12:00 IST · Session I</span>
+                        <h4>Roll Call &amp; Agenda Setting</h4>
+                        <p>Opening Speakers' List across all seven councils alongside beginner orientation inside WHO.</p>
+                    </div>
+                    <div class="timeline-step">
+                        <span class="step-phase">16:00 IST · Session II</span>
+                        <h4>Moderated Caucuses &amp; Chai</h4>
+                        <p>Substantive bloc formation followed by informal High Tea networking for delegations and advisors.</p>
+                    </div>
+                </div>
+
+                <div class="timeline-track karyakram-panel" id="karyakram-day2" hidden>
+                    <div class="timeline-step">
+                        <span class="step-phase">09:30 IST · Session III</span>
+                        <h4>Manthan &amp; Crisis Updates</h4>
+                        <p>Intensified caucus debate, working paper drafting, and live crisis directives in Mahabharata and NATO.</p>
+                    </div>
+                    <div class="timeline-step">
+                        <span class="step-phase">13:30 IST · Mid-Review</span>
+                        <h4>Working Papers &amp; Press Dispatch</h4>
+                        <p>International Press releases mid-conference chronicles while blocs refine draft resolutions.</p>
+                    </div>
+                    <div class="timeline-step">
+                        <span class="step-phase">15:00 IST · Session IV</span>
+                        <h4>Amendments &amp; Alliances</h4>
+                        <p>Cross-party negotiations in AIPPM and clause-by-clause scrutiny across UN chambers.</p>
+                    </div>
+                    <div class="timeline-step">
+                        <span class="step-phase">19:30 IST · Sandhya Gala</span>
+                        <h4>Diplomatic Gala &amp; Cultural Night</h4>
+                        <p>Royal evening dinner, classical acoustic showcase, and cross-delegation fellowship.</p>
+                    </div>
+                </div>
+
+                <div class="timeline-track karyakram-panel" id="karyakram-day3" hidden>
+                    <div class="timeline-step">
+                        <span class="step-phase">09:30 IST · Session V</span>
+                        <h4>Final Lobbying &amp; Resolutions</h4>
+                        <p>Sponsors present final Draft Resolutions and Crisis Communiqués for floor debate.</p>
+                    </div>
+                    <div class="timeline-step">
+                        <span class="step-phase">12:30 IST · Voting</span>
+                        <h4>Substantive Roll-Call Vote</h4>
+                        <p>Formal voting procedures and passage of landmark SAARTHI 2026 committee outcomes.</p>
+                    </div>
+                    <div class="timeline-step">
+                        <span class="step-phase">15:30 IST · Samapan</span>
+                        <h4>Valedictory &amp; Gavel Awards</h4>
+                        <p>Secretariat closing remarks and conferral of Best Delegate, High Commendation, and Delegation trophies.</p>
+                    </div>
+                    <div class="timeline-step">
+                        <span class="step-phase">17:30 IST · Farewell</span>
+                        <h4>Departure High Tea</h4>
+                        <p>Certificate distribution, group portraits, and outstation departure coordination.</p>
                     </div>
                 </div>
             </div>

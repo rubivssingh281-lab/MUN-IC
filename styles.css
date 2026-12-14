@@ -810,6 +810,7 @@ section {
 }
 
 .secretariat-letter {
+    position: relative;
     background: linear-gradient(165deg, rgba(11, 24, 46, 0.9) 0%, rgba(6, 14, 29, 0.95) 100%);
     border: 1px solid var(--hairline);
     border-radius: var(--radius-lg);
@@ -817,6 +818,59 @@ section {
     display: flex;
     flex-direction: column;
     justify-content: space-between;
+    overflow: hidden;
+}
+
+.patrika-corner {
+    position: absolute;
+    width: 18px;
+    height: 18px;
+    border-color: var(--gold);
+    border-style: solid;
+    opacity: 0.45;
+    pointer-events: none;
+}
+
+.patrika-tl { top: 12px; left: 12px; border-width: 1px 0 0 1px; }
+.patrika-tr { top: 12px; right: 12px; border-width: 1px 1px 0 0; }
+.patrika-bl { bottom: 12px; left: 12px; border-width: 0 0 1px 1px; }
+.patrika-br { bottom: 12px; right: 12px; border-width: 0 1px 1px 0; }
+
+.patrika-header {
+    justify-content: space-between;
+    flex-wrap: wrap;
+}
+
+.patrika-brand {
+    display: flex;
+    align-items: center;
+    gap: 1.15rem;
+}
+
+.patrika-seal-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.45rem;
+    padding: 0.45rem 0.9rem;
+    border-radius: 999px;
+    border: 1px solid var(--hairline-strong);
+    background: rgba(212, 175, 55, 0.1);
+    color: var(--gold-bright);
+    font-family: var(--font-crest);
+    font-size: 0.68rem;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    cursor: pointer;
+    transition: var(--transition);
+}
+
+.patrika-seal-btn:hover {
+    background: rgba(212, 175, 55, 0.2);
+    border-color: var(--gold);
+}
+
+.patrika-body[hidden] {
+    display: none;
 }
 
 .letter-header {
@@ -1313,6 +1367,25 @@ section {
     border-bottom: 1px solid var(--hairline);
 }
 
+.karyakram-controls {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem;
+    margin-bottom: 2rem;
+}
+
+.karyakram-tabs {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.55rem;
+}
+
+.timeline-track[hidden] {
+    display: none;
+}
+
 .timeline-track {
     display: grid;
     grid-template-columns: repeat(4, 1fr);
@@ -1325,6 +1398,12 @@ section {
     border: 1px solid var(--hairline);
     border-radius: var(--radius-md);
     padding: 1.75rem 1.5rem;
+    transition: var(--transition);
+}
+
+.timeline-step:hover {
+    transform: translateY(-3px);
+    border-color: var(--hairline-strong);
 }
 
 .timeline-step::before {
@@ -1336,6 +1415,18 @@ section {
     height: 2px;
     background: var(--gold-gradient);
     opacity: 0.65;
+}
+
+.timeline-step::after {
+    content: '';
+    position: absolute;
+    top: -4px;
+    left: 1.5rem;
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    background: var(--gold-bright);
+    box-shadow: 0 0 10px rgba(234, 208, 131, 0.55);
 }
 
 .step-phase {
