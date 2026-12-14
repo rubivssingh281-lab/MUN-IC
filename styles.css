@@ -398,6 +398,10 @@ section {
     position: absolute;
     inset: 0;
     background-image: url('assets/pattern.jpg');
+    background-image: image-set(
+        url('assets/pattern-900.webp') type('image/webp'),
+        url('assets/pattern.jpg') type('image/jpeg')
+    );
     background-size: cover;
     background-position: center;
     opacity: 0.14;
@@ -619,6 +623,17 @@ section {
 /* ==========================================================================
    The Chancellery: Letter from the Secretariat & Pillars
    ========================================================================== */
+.section-chancellery,
+.section-leadership,
+.section-committees,
+.section-timeline,
+.section-resources,
+.section-faq,
+.section-registration {
+    content-visibility: auto;
+    contain-intrinsic-size: auto 620px;
+}
+
 .section-chancellery {
     background: var(--bg-canvas);
     border-top: 1px solid var(--hairline-subtle);
@@ -1854,6 +1869,14 @@ section {
         linear-gradient(to bottom, rgba(4, 9, 20, 0.84), rgba(4, 9, 20, 0.96)),
         url('assets/pattern.jpg'),
         url('../../assets/pattern.jpg');
+    background-image:
+        linear-gradient(to bottom, rgba(4, 9, 20, 0.84), rgba(4, 9, 20, 0.96)),
+        image-set(
+            url('assets/pattern-900.webp') type('image/webp'),
+            url('../../assets/pattern-900.webp') type('image/webp'),
+            url('assets/pattern.jpg') type('image/jpeg'),
+            url('../../assets/pattern.jpg') type('image/jpeg')
+        );
     background-size: cover;
     background-position: center;
 }
@@ -2401,6 +2424,13 @@ section {
 }
 
 @media (max-width: 768px) {
+    .hero-ledger,
+    .registration-card,
+    .registration-container {
+        backdrop-filter: none;
+        -webkit-backdrop-filter: none;
+    }
+
     .container {
         padding: 0 1.25rem;
     }

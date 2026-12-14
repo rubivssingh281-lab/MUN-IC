@@ -91,7 +91,7 @@ export const LEADERSHIP_DATA = deepFreeze([
         name: 'IPSHITA CHAUDHARY',
         title: 'Founder',
         badge: null,
-        image: 'assets/profile.jpg',
+        image: 'assets/profile-320.webp',
         bio: 'Envisioning SAARTHI as a beacon of principled leadership and transformative dialogue where youth step up to solve global dilemmas.'
     },
     {
@@ -99,7 +99,7 @@ export const LEADERSHIP_DATA = deepFreeze([
         name: 'Secretary-General',
         title: 'Secretary-General',
         badge: 'Executive Head',
-        image: 'assets/profile.jpg',
+        image: 'assets/profile-320.webp',
         bio: 'Leading the conference operations and substantive vision, ensuring an equitable, high-standard diplomatic platform for every delegate.'
     },
     {
@@ -107,7 +107,7 @@ export const LEADERSHIP_DATA = deepFreeze([
         name: 'Chief Advisor',
         title: 'Chief Advisor',
         badge: null,
-        image: 'assets/profile.jpg',
+        image: 'assets/profile-320.webp',
         bio: 'Providing strategic mentorship, institutional guidance, and diplomatic expertise to steer SAARTHI towards unprecedented heights.'
     }
 ]);

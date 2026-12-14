@@ -38,6 +38,9 @@
         crossorigin="anonymous" referrerpolicy="no-referrer"></script>
 
     <link rel="stylesheet" href="styles.css">
+    <link rel="preload" as="image" href="assets/hero-880.webp"
+        imagesrcset="assets/hero-480.webp 480w, assets/hero-880.webp 880w"
+        imagesizes="(max-width: 768px) 90vw, 440px" fetchpriority="high">
 </head>
 
 <body>
@@ -47,7 +50,10 @@
     <header class="navbar" id="topNavbar">
         <div class="container nav-container">
             <a href="#home" class="brand-lockup" aria-label="SAARTHI Model United Nations 2026 Home">
-                <img src="assets/logo.png" alt="SAARTHI Crest" class="brand-crest">
+                <picture>
+                    <source type="image/webp" srcset="assets/logo-crest.webp">
+                    <img src="assets/logo.png" alt="SAARTHI Crest" class="brand-crest" width="48" height="36" decoding="async">
+                </picture>
                 <div class="brand-wordmark">
                     <span class="brand-title">SAARTHI MUN</span>
                     <span class="brand-year">EDITION 2026</span>
@@ -124,11 +130,17 @@
 
                 <div class="hero-artwork">
                     <div class="artwork-frame">
-                        <img src="assets/hero.jpg"
-                            alt="SAARTHI emblem artwork featuring a golden flute and peacock feather on midnight mandala"
-                            class="artwork-img">
+                        <picture>
+                            <source type="image/webp" srcset="assets/hero-480.webp 480w, assets/hero-880.webp 880w" sizes="(max-width: 768px) 90vw, 440px">
+                            <img src="assets/hero.jpg"
+                                alt="SAARTHI emblem artwork featuring a golden flute and peacock feather on midnight mandala"
+                                class="artwork-img" width="440" height="440" decoding="async" fetchpriority="high">
+                        </picture>
                         <div class="artwork-caption">
-                            <img src="assets/logo.png" alt="" class="artwork-seal" aria-hidden="true">
+                            <picture>
+                                <source type="image/webp" srcset="assets/logo-crest.webp">
+                                <img src="assets/logo.png" alt="" class="artwork-seal" width="32" height="24" decoding="async" aria-hidden="true">
+                            </picture>
                             <span>Est. 2026 · Chancellery Seal</span>
                         </div>
                     </div>
@@ -172,7 +184,10 @@
                 <div class="dispatch-layout reveal-on-scroll">
                     <article class="secretariat-letter">
                         <div class="letter-header">
-                            <img src="assets/logo.png" alt="SAARTHI Seal" class="letter-crest">
+                            <picture>
+                                <source type="image/webp" srcset="assets/logo-crest.webp">
+                                <img src="assets/logo.png" alt="SAARTHI Seal" class="letter-crest" width="59" height="44" loading="lazy" decoding="async">
+                            </picture>
                             <div>
                                 <span class="letter-tag">Official Welcoming Address</span>
                                 <h3 class="letter-heading">Letter from the Secretariat</h3>
@@ -242,7 +257,10 @@
                 <div class="leadership-grid reveal-on-scroll">
                     <article class="leader-card">
                         <div class="leader-medallion">
-                            <img src="assets/profile.jpg" alt="Ipshita Chaudhary, Founder and Patron" loading="lazy" decoding="async">
+                            <picture>
+                                <source type="image/webp" srcset="assets/profile-320.webp">
+                                <img src="assets/profile.jpg" alt="Ipshita Chaudhary, Founder and Patron" width="118" height="118" loading="lazy" decoding="async">
+                            </picture>
                         </div>
                         <span class="leader-rank">Patronage</span>
                         <h3 class="leader-name">Ipshita Chaudhary</h3>
@@ -253,7 +271,10 @@
                     <article class="leader-card leader-card-featured">
                         <span class="leader-seal">Executive Head</span>
                         <div class="leader-medallion">
-                            <img src="assets/profile.jpg" alt="Secretary-General Portrait" loading="lazy" decoding="async">
+                            <picture>
+                                <source type="image/webp" srcset="assets/profile-320.webp">
+                                <img src="assets/profile.jpg" alt="Secretary-General Portrait" width="118" height="118" loading="lazy" decoding="async">
+                            </picture>
                         </div>
                         <span class="leader-rank">Secretariat</span>
                         <h3 class="leader-name">Secretary-General</h3>
@@ -263,7 +284,10 @@
 
                     <article class="leader-card">
                         <div class="leader-medallion">
-                            <img src="assets/profile.jpg" alt="Chief Advisor Portrait" loading="lazy" decoding="async">
+                            <picture>
+                                <source type="image/webp" srcset="assets/profile-320.webp">
+                                <img src="assets/profile.jpg" alt="Chief Advisor Portrait" width="118" height="118" loading="lazy" decoding="async">
+                            </picture>
                         </div>
                         <span class="leader-rank">Advisory</span>
                         <h3 class="leader-name">Chief Advisor</h3>
@@ -804,7 +828,10 @@
                     <div class="footer-grid">
                         <div class="footer-brand">
                             <div class="brand-lockup">
-                                <img src="assets/logo.png" alt="SAARTHI Logo" class="brand-crest">
+                                <picture>
+                                    <source type="image/webp" srcset="assets/logo-crest.webp">
+                                    <img src="assets/logo.png" alt="SAARTHI Logo" class="brand-crest" width="48" height="36" loading="lazy" decoding="async">
+                                </picture>
                                 <div class="brand-wordmark">
                                     <span class="brand-title">SAARTHI MUN</span>
                                     <span class="brand-year">EDITION 2026</span>
@@ -1020,7 +1047,10 @@
             <div class="modal-body">
                 <div class="prospectus-preview">
                     <div class="prospectus-banner">
-                        <img src="assets/logo.png" alt="SAARTHI Logo" class="prospectus-logo">
+                        <picture>
+                            <source type="image/webp" srcset="assets/logo-crest.webp">
+                            <img src="assets/logo.png" alt="SAARTHI Logo" class="prospectus-logo" width="59" height="44" loading="lazy" decoding="async">
+                        </picture>
                         <p class="prospectus-quote">“Diplomacy, Dialogue, and Dharma”</p>
                     </div>
                     <div class="prospectus-columns">
@@ -1123,7 +1153,7 @@
             </div>
             <div class="modal-body">
                 <div class="film-frame">
-                    <video id="curtainRaiserVideo" controls playsinline preload="metadata" poster="assets/hero.jpg">
+                    <video id="curtainRaiserVideo" controls playsinline preload="metadata" poster="assets/hero-880.webp">
                         <source src="assets/loadingVID.mp4" type="video/mp4">
                         Your browser does not support embedded video playback.
                     </video>
