@@ -8,7 +8,11 @@ An editorial, legacy-inspired conference portal for **SAARTHI Model United Natio
 
 - **Instant First Paint & Curtain Raiser Cinema**: Replaces the blocking preloader with immediate above-the-fold clarity, while showcasing `assets/loadingVID.mp4` inside an on-demand Curtain Raiser modal.
 - **Chancellery Editorial Design System**: Pairs `Cormorant Garamond` editorial headings with `Cinzel` institutional seals and `Inter` UI typography across a restrained obsidian-navy, warm ivory, and antique-gold palette, while retaining full design token compatibility with multi-page views (`pages/*`).
-- **Secretariat Dispatch & Governance**: Features a formal *Letter from the Secretariat*, three institutional pillars, Conference Leadership profiles (including Founder & Patron Ipshita Chaudhary), and a 4-phase conference milestone calendar.
+- **Secretariat Dispatch & Shahi Patrika**: Features an interactive *Shahi Patrika* fold/unseal dispatch with Jharokha corner accents, Sanskrit invocation, three institutional pillars, Conference Leadership profiles (including Founder & Patron Ipshita Chaudhary), and a live countdown clock.
+- **Performance & WebP Media Optimization**: Responsive `<picture>` WebP assets (`hero-880.webp`, `hero-480.webp`, `logo-crest.webp`, `pattern-900.webp`, `profile-320.webp`) reduce initial image payload by ~92%, paired with `fetchpriority="high"` LCP preload, explicit image dimensions (`CLS = 0`), and `content-visibility: auto` on below-fold sections.
+- **GPU-Composited Imaging Animations**: Counter-rotating SVG Mandala halo rings, floating golden ember motes, silk-curtain `clip-path` artwork reveal, pointer-reactive 3D frame parallax, leadership medallion zoom halos, and staggered scroll reveals—all guarded by `prefers-reduced-motion`.
+- **Karyakram Multi-Day Order of Assembly**: Interactive tabs across *Pre-Assembly*, *Day I · Shubharambh*, *Day II · Manthan & Sandhya*, and *Day III · Samapan*, plus 1-click `.ics` calendar export.
+- **Vastra Shaili, Atithi Seva & Sabha Sankalp**: Attire lookbook with color swatches (*Sabha Formal*, *Bharatiya Rajneeti*, *Sandhya Gala*), campus hospitality concierge highlights, a sanitized *Sabha Sankalp* delegate pledge wall, and a downloadable vector **Digital Amantran Pass (.svg)** on registration.
 - **Filterable 7-Council Academic Matrix**:
   - **UNGA**: Addressing Global Sovereign Debt & Economic Stability
   - **WHO** *(Beginner Friendly)*: Post-Pandemic Healthcare Infrastructure in the Global South

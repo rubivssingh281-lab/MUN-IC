@@ -117,6 +117,12 @@ for (const file of htmlFiles) {
     if (/saarthi2026\.com|98765\s*43210/i.test(html)) {
         failures.push(`[HTML-PLACEHOLDER] ${rel} contains legacy placeholder contact info`);
     }
+
+    const idMatches = [...html.matchAll(/\bid="([^"]+)"/g)].map((m) => m[1]);
+    const dupIds = idMatches.filter((id, idx) => idMatches.indexOf(id) !== idx);
+    if (dupIds.length > 0) {
+        failures.push(`[HTML-IDS] ${rel} contains duplicate ID(s): ${[...new Set(dupIds)].join(', ')}`);
+    }
 }
 
 // 3. CSS brace check
@@ -135,10 +141,21 @@ if (depth !== 0) {
     failures.push(`[CSS] Unbalanced braces in styles.css (delta=${depth})`);
 }
 
-// 4. Required security artifacts check
-for (const required of ['_headers', 'SECURITY.md', '.well-known/security.txt', 'src/core/security/SecurityGuard.js']) {
+// 4. Required security artifacts & optimized WebP assets check
+const requiredArtifacts = [
+    '_headers',
+    'SECURITY.md',
+    '.well-known/security.txt',
+    'src/core/security/SecurityGuard.js',
+    'assets/hero-480.webp',
+    'assets/hero-880.webp',
+    'assets/logo-crest.webp',
+    'assets/pattern-900.webp',
+    'assets/profile-320.webp'
+];
+for (const required of requiredArtifacts) {
     if (!fs.existsSync(path.join(ROOT, required))) {
-        failures.push(`[ARTIFACT] Missing required security file: ${required}`);
+        failures.push(`[ARTIFACT] Missing required security/asset file: ${required}`);
     }
 }
 
