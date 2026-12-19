@@ -97,12 +97,30 @@ document.addEventListener("DOMContentLoaded", () => {
     // Navbar Scroll State & Mobile Navigation Drawer
     // -------------------------------------------------------------------------
     const navbar = document.getElementById("topNavbar");
+    const scrollProgressBar = document.getElementById("scrollProgressBar");
+    const mandalaStage = document.querySelector(".mandala-stage");
     const mobileMenuBtn = document.getElementById("mobileMenuBtn");
     const navLinks = document.getElementById("primaryNav");
 
+    let scrollRafPending = false;
     const syncNavbarScroll = () => {
-        if (!navbar) return;
-        navbar.classList.toggle("scrolled", window.scrollY > 36);
+        if (navbar) {
+            navbar.classList.toggle("scrolled", window.scrollY > 36);
+        }
+        if (scrollRafPending) return;
+        scrollRafPending = true;
+        requestAnimationFrame(() => {
+            const docHeight = document.documentElement.scrollHeight - window.innerHeight;
+            const progress = docHeight > 0 ? Math.min(1, Math.max(0, window.scrollY / docHeight)) : 0;
+            if (scrollProgressBar) {
+                scrollProgressBar.style.setProperty("--scroll-progress", progress.toFixed(4));
+            }
+            if (mandalaStage && !prefersReducedMotion) {
+                const rot = Math.min(28, window.scrollY * 0.035);
+                mandalaStage.style.setProperty("--mandala-scroll", `${rot.toFixed(2)}deg`);
+            }
+            scrollRafPending = false;
+        });
     };
     window.addEventListener("scroll", syncNavbarScroll, { passive: true });
     syncNavbarScroll();
@@ -752,6 +770,8 @@ Official Portal: SAARTHI Model United Nations 2026
                 heroFrame.style.setProperty("--tilt-y", `${(lastX * 4.5).toFixed(2)}deg`);
                 heroFrame.style.setProperty("--img-shift-x", `${(-lastX * 8).toFixed(1)}px`);
                 heroFrame.style.setProperty("--img-shift-y", `${(-lastY * 8).toFixed(1)}px`);
+                heroFrame.style.setProperty("--spot-x", `${((lastX + 0.5) * 100).toFixed(1)}%`);
+                heroFrame.style.setProperty("--spot-y", `${((lastY + 0.5) * 100).toFixed(1)}%`);
                 rafPending = false;
             });
         });

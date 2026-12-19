@@ -91,6 +91,20 @@ body.loading-active {
     overflow: hidden;
 }
 
+.scroll-progress-bar {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 2px;
+    z-index: 300;
+    background: var(--gold-gradient);
+    transform-origin: left center;
+    transform: scaleX(var(--scroll-progress, 0));
+    will-change: transform;
+    pointer-events: none;
+}
+
 /* Accessibility Skip Link */
 .skip-link {
     position: absolute;
@@ -548,6 +562,8 @@ section[id] {
     justify-content: center;
     pointer-events: none;
     z-index: 0;
+    transform: rotate(var(--mandala-scroll, 0deg));
+    will-change: transform;
 }
 
 .mandala-ring {
@@ -599,6 +615,8 @@ section[id] {
     --tilt-y: 0deg;
     --img-shift-x: 0px;
     --img-shift-y: 0px;
+    --spot-x: 50%;
+    --spot-y: 50%;
     position: relative;
     z-index: 1;
     width: 100%;
@@ -606,7 +624,9 @@ section[id] {
     padding: 0.85rem;
     border: 1px solid var(--hairline-strong);
     border-radius: var(--radius-lg);
-    background: linear-gradient(145deg, rgba(14, 28, 54, 0.78), rgba(4, 9, 20, 0.92));
+    background:
+        radial-gradient(280px circle at var(--spot-x) var(--spot-y), rgba(234, 208, 131, 0.14), transparent 65%),
+        linear-gradient(145deg, rgba(14, 28, 54, 0.78), rgba(4, 9, 20, 0.92));
     box-shadow: var(--shadow-elevated);
     transform: rotateX(var(--tilt-x)) rotateY(var(--tilt-y));
     transition: transform 0.35s var(--ease-out), border-color 0.35s ease, box-shadow 0.35s ease;
@@ -874,8 +894,23 @@ section[id] {
     border-color: var(--gold);
 }
 
+.patrika-body {
+    animation: patrikaUnseal 0.45s var(--ease-out) both;
+}
+
 .patrika-body[hidden] {
     display: none;
+}
+
+@keyframes patrikaUnseal {
+    from {
+        opacity: 0;
+        transform: translateY(-6px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
 }
 
 .letter-header {
