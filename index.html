@@ -817,26 +817,83 @@
                     </article>
                 </div>
 
-                <div class="atithi-strip reveal-on-scroll">
-                    <div class="atithi-item">
-                        <i class="ph ph-bed" aria-hidden="true"></i>
-                        <div>
-                            <h4>Campus Residence</h4>
-                            <p>Optional 2-night outstation delegate stay (+₹1,800) with coordinated check-in.</p>
+                <!-- Atithi Seva Concierge Tabs -->
+                <div class="atithi-concierge reveal-on-scroll">
+                    <div class="atithi-tabs" role="tablist" aria-label="Atithi Seva Concierge categories">
+                        <button type="button" class="filter-pill active atithi-tab" role="tab" aria-selected="true" data-atithi="residence">Residence &amp; Stay</button>
+                        <button type="button" class="filter-pill atithi-tab" role="tab" aria-selected="false" data-atithi="bhojan">Satvik &amp; Gala Bhojan</button>
+                        <button type="button" class="filter-pill atithi-tab" role="tab" aria-selected="false" data-atithi="yatra">Yatra &amp; Arrival</button>
+                    </div>
+
+                    <div class="atithi-strip atithi-panel" id="atithi-residence">
+                        <div class="atithi-item">
+                            <i class="ph ph-bed" aria-hidden="true"></i>
+                            <div>
+                                <h4>Campus Residence</h4>
+                                <p>Optional 2-night outstation delegate stay (+₹1,800) with coordinated check-in.</p>
+                            </div>
+                        </div>
+                        <div class="atithi-item">
+                            <i class="ph ph-shield-check" aria-hidden="true"></i>
+                            <div>
+                                <h4>Chaperone &amp; Safety</h4>
+                                <p>Separate supervised wings and dedicated Faculty Advisor liaison desks.</p>
+                            </div>
+                        </div>
+                        <div class="atithi-item">
+                            <i class="ph ph-handshake" aria-hidden="true"></i>
+                            <div>
+                                <h4>Atithi Concierge</h4>
+                                <p>Priority group check-in for outstation school and college contingents.</p>
+                            </div>
                         </div>
                     </div>
-                    <div class="atithi-item">
-                        <i class="ph ph-bowl-food" aria-hidden="true"></i>
-                        <div>
-                            <h4>Satvik &amp; Gala Dining</h4>
-                            <p>Nourishing vegetarian &amp; multi-cuisine lunches, High Tea briefings, and Gala Dinner.</p>
+
+                    <div class="atithi-strip atithi-panel" id="atithi-bhojan" hidden>
+                        <div class="atithi-item">
+                            <i class="ph ph-bowl-food" aria-hidden="true"></i>
+                            <div>
+                                <h4>Satvik &amp; Regional Lunches</h4>
+                                <p>Wholesome vegetarian thalis and allergen-aware dining across all three days.</p>
+                            </div>
+                        </div>
+                        <div class="atithi-item">
+                            <i class="ph ph-coffee" aria-hidden="true"></i>
+                            <div>
+                                <h4>Chai &amp; Caucus Briefings</h4>
+                                <p>Morning welcome refreshments and afternoon masala chai during unmoderated caucuses.</p>
+                            </div>
+                        </div>
+                        <div class="atithi-item">
+                            <i class="ph ph-sparkle" aria-hidden="true"></i>
+                            <div>
+                                <h4>Sandhya Diplomatic Gala</h4>
+                                <p>Optional festive evening banquet (+₹500) with classical music and fellowship.</p>
+                            </div>
                         </div>
                     </div>
-                    <div class="atithi-item">
-                        <i class="ph ph-handshake" aria-hidden="true"></i>
-                        <div>
-                            <h4>Atithi Concierge</h4>
-                            <p>Dedicated liaison support for Faculty Advisors and travelling school contingents.</p>
+
+                    <div class="atithi-strip atithi-panel" id="atithi-yatra" hidden>
+                        <div class="atithi-item">
+                            <i class="ph ph-train" aria-hidden="true"></i>
+                            <div>
+                                <h4>Rail &amp; Airport Shuttles</h4>
+                                <p>Scheduled pickup advisories shared with confirmed delegations prior to arrival.</p>
+                            </div>
+                        </div>
+                        <div class="atithi-item">
+                            <i class="ph ph-sun-horizon" aria-hidden="true"></i>
+                            <div>
+                                <h4>Spring Assembly Weather</h4>
+                                <p>Pleasant daytime sessions; carry a light shawl or blazer for evening lawn socials.</p>
+                            </div>
+                        </div>
+                        <div class="atithi-item">
+                            <i class="ph ph-envelope-simple" aria-hidden="true"></i>
+                            <div>
+                                <h4>Delegation Desk</h4>
+                                <p>Coordinate travel itineraries directly via secretariat@saarthimun.org.</p>
+                            </div>
                         </div>
                     </div>
                 </div>
@@ -854,6 +911,13 @@
                     <div class="sankalp-wall" id="sankalpWall" aria-live="polite"></div>
 
                     <form class="sankalp-form" id="sankalpForm">
+                        <div class="sankalp-motifs" id="sankalpMotifGroup" role="radiogroup" aria-label="Choose auspicious emblem">
+                            <button type="button" class="motif-chip active" data-motif="lotus" aria-checked="true" role="radio" title="Lotus"><i class="ph ph-flower-lotus" aria-hidden="true"></i></button>
+                            <button type="button" class="motif-chip" data-motif="diya" aria-checked="false" role="radio" title="Diya Spark"><i class="ph ph-sparkle" aria-hidden="true"></i></button>
+                            <button type="button" class="motif-chip" data-motif="feather" aria-checked="false" role="radio" title="Peacock Feather"><i class="ph ph-feather" aria-hidden="true"></i></button>
+                            <button type="button" class="motif-chip" data-motif="gavel" aria-checked="false" role="radio" title="Assembly Gavel"><i class="ph ph-gavel" aria-hidden="true"></i></button>
+                            <button type="button" class="motif-chip" data-motif="compass" aria-checked="false" role="radio" title="Dharma Compass"><i class="ph ph-compass" aria-hidden="true"></i></button>
+                        </div>
                         <div class="sankalp-inputs">
                             <input type="text" id="sankalpAuthor" name="sankalpAuthor" minlength="2" maxlength="60" placeholder="Your Name &amp; Institution (e.g. Ananya, DPS)" required>
                             <input type="text" id="sankalpMessage" name="sankalpMessage" minlength="6" maxlength="160" placeholder="Share your diplomatic pledge or goodwill note (max 160 chars)..." required>

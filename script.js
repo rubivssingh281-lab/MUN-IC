@@ -932,25 +932,70 @@ Official Portal: SAARTHI Model United Nations 2026
     // -------------------------------------------------------------------------
     // Sabha Sankalp Wall (Safe Sanitized Guestbook in localStorage)
     // -------------------------------------------------------------------------
+    // -------------------------------------------------------------------------
+    // Atithi Seva Concierge Tabs & Sabha Sankalp Wall with Motif Emblems
+    // -------------------------------------------------------------------------
+    const atithiTabs = document.querySelectorAll(".atithi-tab");
+    const atithiPanels = document.querySelectorAll(".atithi-panel");
+    atithiTabs.forEach((tab) => {
+        tab.addEventListener("click", () => {
+            const targetKey = tab.getAttribute("data-atithi");
+            atithiTabs.forEach((t) => {
+                const active = t === tab;
+                t.classList.toggle("active", active);
+                t.setAttribute("aria-selected", String(active));
+            });
+            atithiPanels.forEach((panel) => {
+                panel.hidden = panel.id !== `atithi-${targetKey}`;
+            });
+        });
+    });
+
     const SANKALP_STORAGE_KEY = "saarthi_2026_sankalp_notes";
+    const SANKALP_MOTIF_ICONS = Object.freeze({
+        lotus: "ph-flower-lotus",
+        diya: "ph-sparkle",
+        feather: "ph-feather",
+        gavel: "ph-gavel",
+        compass: "ph-compass",
+    });
+
     const SEED_SANKALP_NOTES = [
         {
             author: "Ipshita Chaudhary · Founder",
-            message: "May every delegate enter these chambers with courage to question and grace to listen."
+            message: "May every delegate enter these chambers with courage to question and grace to listen.",
+            motif: "lotus",
         },
         {
             author: "The Secretariat · Dais",
-            message: "Diplomacy begins when dialogue seeks shared dharma rather than mere victory."
+            message: "Diplomacy begins when dialogue seeks shared dharma rather than mere victory.",
+            motif: "gavel",
         },
         {
             author: "Chief Advisor · Advisory Board",
-            message: "Wishing first-time and seasoned delegates an unforgettable assembly of ideas."
-        }
+            message: "Wishing first-time and seasoned delegates an unforgettable assembly of ideas.",
+            motif: "feather",
+        },
     ];
 
     const sankalpWall = document.getElementById("sankalpWall");
     const sankalpForm = document.getElementById("sankalpForm");
+    const motifChips = document.querySelectorAll(".motif-chip");
+    let selectedMotif = "lotus";
     let lastSankalpAt = 0;
+
+    motifChips.forEach((chip) => {
+        chip.addEventListener("click", () => {
+            const key = chip.getAttribute("data-motif") || "lotus";
+            if (!Object.prototype.hasOwnProperty.call(SANKALP_MOTIF_ICONS, key)) return;
+            selectedMotif = key;
+            motifChips.forEach((c) => {
+                const active = c === chip;
+                c.classList.toggle("active", active);
+                c.setAttribute("aria-checked", String(active));
+            });
+        });
+    });
 
     function loadStoredSankalpNotes() {
         try {
@@ -964,6 +1009,9 @@ Official Portal: SAARTHI Model United Nations 2026
                 .map((item) => ({
                     author: item.author.trim().slice(0, 60),
                     message: item.message.trim().slice(0, 160),
+                    motif: Object.prototype.hasOwnProperty.call(SANKALP_MOTIF_ICONS, item.motif)
+                        ? item.motif
+                        : "lotus",
                 }))
                 .filter((item) => item.author.length >= 2 && item.message.length >= 6);
         } catch {
@@ -982,10 +1030,21 @@ Official Portal: SAARTHI Model United Nations 2026
             const quote = document.createElement("p");
             quote.className = "sankalp-quote";
             quote.textContent = `“${entry.message}”`;
+
+            const meta = document.createElement("div");
+            meta.className = "sankalp-note-meta";
+
             const author = document.createElement("span");
             author.className = "sankalp-author";
             author.textContent = `— ${entry.author}`;
-            card.append(quote, author);
+
+            const emblem = document.createElement("i");
+            const iconClass = SANKALP_MOTIF_ICONS[entry.motif] || SANKALP_MOTIF_ICONS.lotus;
+            emblem.className = `ph ${iconClass} sankalp-emblem`;
+            emblem.setAttribute("aria-hidden", "true");
+
+            meta.append(author, emblem);
+            card.append(quote, meta);
             return card;
         });
 
@@ -1010,7 +1069,7 @@ Official Portal: SAARTHI Model United Nations 2026
             }
 
             lastSankalpAt = now;
-            const updated = [{ author, message }, ...loadStoredSankalpNotes()].slice(0, 3);
+            const updated = [{ author, message, motif: selectedMotif }, ...loadStoredSankalpNotes()].slice(0, 3);
             try {
                 window.localStorage.setItem(SANKALP_STORAGE_KEY, JSON.stringify(updated));
             } catch {
