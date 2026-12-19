@@ -1022,6 +1022,110 @@ Official Portal: SAARTHI Model United Nations 2026
         });
     }
 
+    // -------------------------------------------------------------------------
+    // Deep Prajjwalan Diya Ritual & Web Audio Sabha Raga Ambience
+    // -------------------------------------------------------------------------
+    const diyaRitualBtn = document.getElementById("diyaRitualBtn");
+    const diyaStatusText = document.getElementById("diyaStatusText");
+    const patrikaCard = document.getElementById("patrikaCard");
+    if (diyaRitualBtn) {
+        diyaRitualBtn.addEventListener("click", () => {
+            const isLit = diyaRitualBtn.classList.toggle("is-lit");
+            diyaRitualBtn.setAttribute("aria-pressed", String(isLit));
+            if (patrikaCard) patrikaCard.classList.toggle("is-lit", isLit);
+            if (diyaStatusText) {
+                diyaStatusText.textContent = isLit ? "Deep Prajjwalan Lit" : "Light Assembly Diya";
+            }
+            if (isLit) {
+                showToast("Shubharambh: Assembly Diya illuminated.");
+            }
+        });
+    }
+
+    const ragaToggleBtn = document.getElementById("ragaToggleBtn");
+    const ragaStatusText = document.getElementById("ragaStatusText");
+    let ragaAudioCtx = null;
+    let ragaMasterGain = null;
+    let ragaOscillators = [];
+    let isRagaPlaying = false;
+
+    function stopSabhaRaga() {
+        if (ragaMasterGain && ragaAudioCtx) {
+            ragaMasterGain.gain.setTargetAtTime(0.0001, ragaAudioCtx.currentTime, 0.18);
+        }
+        setTimeout(() => {
+            ragaOscillators.forEach((osc) => {
+                try {
+                    osc.stop();
+                    osc.disconnect();
+                } catch {
+                    // Ignore already stopped oscillators
+                }
+            });
+            ragaOscillators = [];
+        }, 450);
+        isRagaPlaying = false;
+        if (ragaToggleBtn) {
+            ragaToggleBtn.classList.remove("is-playing");
+            ragaToggleBtn.setAttribute("aria-pressed", "false");
+        }
+        if (ragaStatusText) ragaStatusText.textContent = "Sabha Raga · Off";
+    }
+
+    function startSabhaRaga() {
+        const AudioCtx = window.AudioContext || window.webkitAudioContext;
+        if (!AudioCtx) {
+            showToast("Web Audio is unavailable in this browser.");
+            return;
+        }
+        if (!ragaAudioCtx) {
+            ragaAudioCtx = new AudioCtx();
+        }
+        if (ragaAudioCtx.state === "suspended") {
+            ragaAudioCtx.resume();
+        }
+
+        const filter = ragaAudioCtx.createBiquadFilter();
+        filter.type = "lowpass";
+        filter.frequency.value = 540;
+
+        ragaMasterGain = ragaAudioCtx.createGain();
+        ragaMasterGain.gain.setValueAtTime(0.0001, ragaAudioCtx.currentTime);
+        ragaMasterGain.gain.setTargetAtTime(0.032, ragaAudioCtx.currentTime, 0.4);
+
+        filter.connect(ragaMasterGain);
+        ragaMasterGain.connect(ragaAudioCtx.destination);
+
+        // Serene C#3-G#3-C#4 Tanpura / Bansuri harmonic drone
+        const freqs = [138.59, 207.65, 277.18];
+        ragaOscillators = freqs.map((hz, idx) => {
+            const osc = ragaAudioCtx.createOscillator();
+            osc.type = idx === 1 ? "triangle" : "sine";
+            osc.frequency.value = hz;
+            osc.connect(filter);
+            osc.start();
+            return osc;
+        });
+
+        isRagaPlaying = true;
+        if (ragaToggleBtn) {
+            ragaToggleBtn.classList.add("is-playing");
+            ragaToggleBtn.setAttribute("aria-pressed", "true");
+        }
+        if (ragaStatusText) ragaStatusText.textContent = "Sabha Raga · Playing";
+        showToast("Sabha Raga tanpura ambience playing.");
+    }
+
+    if (ragaToggleBtn) {
+        ragaToggleBtn.addEventListener("click", () => {
+            if (isRagaPlaying) {
+                stopSabhaRaga();
+            } else {
+                startSabhaRaga();
+            }
+        });
+    }
+
     // Initial UI sync
     syncTrackUI("individual");
 });
