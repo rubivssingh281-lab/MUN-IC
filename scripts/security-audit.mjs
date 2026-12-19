@@ -150,6 +150,7 @@ const requiredArtifacts = [
     'assets/hero-480.webp',
     'assets/hero-880.webp',
     'assets/logo-crest.webp',
+    'assets/pattern-480.webp',
     'assets/pattern-900.webp',
     'assets/profile-320.webp'
 ];
