@@ -695,6 +695,8 @@ Official Portal: SAARTHI Model United Nations 2026
     document.getElementById("newApplicationBtn")?.addEventListener("click", () => {
         if (!registrationForm || !registrationReceipt) return;
         registrationForm.reset();
+        latestSummaryText = "";
+        latestReceiptRecord = null;
         syncTrackUI("individual");
         registrationReceipt.hidden = true;
         registrationForm.hidden = false;
@@ -763,12 +765,13 @@ Official Portal: SAARTHI Model United Nations 2026
     }
 
     // -------------------------------------------------------------------------
-    // Inaugural Session Live Countdown Clock
+    // Inaugural Session Live Countdown Clock (Pauses when tab is hidden)
     // -------------------------------------------------------------------------
     const countdownEl = document.getElementById("sessionCountdown");
     if (countdownEl) {
         const targetDate = new Date("2027-03-20T09:00:00+05:30").getTime();
         const updateCountdown = () => {
+            if (document.hidden) return;
             const diff = targetDate - Date.now();
             if (diff <= 0) {
                 countdownEl.textContent = "Assembly in Session";
@@ -782,6 +785,9 @@ Official Portal: SAARTHI Model United Nations 2026
         };
         updateCountdown();
         setInterval(updateCountdown, 1000);
+        document.addEventListener("visibilitychange", () => {
+            if (!document.hidden) updateCountdown();
+        });
     }
 
     // -------------------------------------------------------------------------

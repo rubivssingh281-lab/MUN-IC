@@ -146,6 +146,10 @@ section {
     padding: 6.5rem 0;
 }
 
+section[id] {
+    scroll-margin-top: 84px;
+}
+
 .section-header {
     text-align: center;
     max-width: 720px;
@@ -2920,6 +2924,19 @@ section {
 }
 
 @media (max-width: 768px) {
+    .ambient-pattern {
+        background-image: url('assets/pattern-480.webp');
+    }
+
+    .pattern-bg {
+        background-image:
+            linear-gradient(to bottom, rgba(4, 9, 20, 0.84), rgba(4, 9, 20, 0.96)),
+            image-set(
+                url('assets/pattern-480.webp') type('image/webp'),
+                url('../../assets/pattern-480.webp') type('image/webp')
+            );
+    }
+
     .hero-ledger,
     .registration-card,
     .registration-container {
