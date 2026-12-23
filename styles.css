@@ -1904,6 +1904,95 @@ section[id] {
     border-color: var(--hairline-strong);
 }
 
+.vastra-card.is-recommended {
+    border-color: var(--gold-bright);
+    box-shadow: 0 0 0 1px rgba(242, 209, 107, 0.35), 0 16px 36px -14px rgba(212, 175, 55, 0.35);
+    transform: translateY(-4px);
+}
+
+.vastra-recommender {
+    display: grid;
+    grid-template-columns: 1.15fr 1fr;
+    gap: 1.5rem;
+    align-items: center;
+    padding: 1.4rem 1.65rem;
+    margin-bottom: 2.25rem;
+    background: linear-gradient(155deg, rgba(12, 24, 46, 0.86), rgba(7, 15, 30, 0.94));
+    border: 1px solid var(--hairline-strong);
+    border-radius: var(--radius-md);
+}
+
+.vastra-rec-controls .letter-tag {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.4rem;
+    margin-bottom: 0.75rem;
+}
+
+.vastra-rec-selects {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 0.85rem;
+}
+
+.vastra-rec-selects label {
+    display: flex;
+    flex-direction: column;
+    gap: 0.35rem;
+}
+
+.vastra-rec-selects label span {
+    font-family: var(--font-crest);
+    font-size: 0.65rem;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--text-muted);
+}
+
+.vastra-rec-selects select {
+    padding: 0.62rem 0.8rem;
+    background: rgba(5, 11, 22, 0.9);
+    border: 1px solid var(--hairline);
+    border-radius: var(--radius-sm);
+    color: var(--text-primary);
+    font-family: inherit;
+    font-size: 0.85rem;
+}
+
+.vastra-rec-output {
+    padding: 1rem 1.15rem;
+    background: rgba(5, 11, 22, 0.72);
+    border: 1px solid var(--hairline);
+    border-radius: var(--radius-sm);
+}
+
+.vastra-rec-meta {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.5rem;
+    margin-bottom: 0.45rem;
+}
+
+.vastra-rec-badge {
+    font-family: var(--font-crest);
+    font-size: 0.7rem;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--gold-bright);
+}
+
+.vastra-rec-swatch {
+    font-size: 0.76rem;
+    color: var(--text-muted);
+}
+
+.vastra-rec-output p {
+    font-size: 0.88rem;
+    color: var(--text-secondary);
+}
+
 .vastra-card-featured {
     border-color: rgba(212, 175, 55, 0.4);
     background: linear-gradient(155deg, rgba(14, 28, 54, 0.85), rgba(8, 18, 35, 0.92));
@@ -2015,6 +2104,108 @@ section[id] {
 .atithi-item p {
     font-size: 0.84rem;
     color: var(--text-secondary);
+}
+
+.yatra-checklist {
+    margin-top: 1.35rem;
+    padding: 1.4rem 1.65rem;
+    background: rgba(8, 17, 34, 0.86);
+    border: 1px solid var(--hairline);
+    border-radius: var(--radius-md);
+}
+
+.yatra-head {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.75rem;
+    margin-bottom: 0.85rem;
+}
+
+.yatra-head .letter-tag {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.4rem;
+}
+
+.yatra-sub {
+    font-size: 0.82rem;
+    color: var(--text-muted);
+    margin-top: 0.15rem;
+}
+
+.yatra-status {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+}
+
+.yatra-progress-text {
+    font-family: var(--font-crest);
+    font-size: 0.72rem;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--gold-bright);
+}
+
+.yatra-progress-track {
+    width: 100%;
+    height: 6px;
+    background: rgba(245, 239, 228, 0.08);
+    border-radius: 999px;
+    overflow: hidden;
+    margin-bottom: 1rem;
+}
+
+.yatra-progress-fill {
+    display: block;
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(90deg, var(--gold-muted), var(--gold-bright));
+    transform-origin: left center;
+    transform: scaleX(var(--yatra-progress, 0));
+    transition: transform 0.35s var(--ease-out);
+}
+
+.yatra-items {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 0.75rem 1.25rem;
+}
+
+.yatra-item {
+    display: flex;
+    align-items: center;
+    gap: 0.65rem;
+    padding: 0.65rem 0.85rem;
+    background: rgba(5, 11, 22, 0.65);
+    border: 1px solid var(--hairline-subtle);
+    border-radius: var(--radius-sm);
+    font-size: 0.85rem;
+    color: var(--text-secondary);
+    cursor: pointer;
+    transition: border-color 0.25s ease, color 0.25s ease;
+}
+
+.yatra-item input {
+    accent-color: var(--gold);
+    width: 15px;
+    height: 15px;
+    flex-shrink: 0;
+}
+
+.yatra-item.is-checked {
+    border-color: rgba(212, 175, 55, 0.45);
+    color: var(--text-primary);
+}
+
+@media (max-width: 768px) {
+    .vastra-recommender,
+    .vastra-rec-selects,
+    .yatra-items {
+        grid-template-columns: 1fr;
+    }
 }
 
 .sankalp-panel {

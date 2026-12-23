@@ -1341,6 +1341,140 @@ Official Portal: SAARTHI Model United Nations 2026
         });
     }
 
+    // =========================================================================
+    // 14. Vastra Shaili Look Recommender & Yatra Readiness Checklist
+    // =========================================================================
+    const VASTRA_LOOKS = Object.freeze({
+        sabha: {
+            badge: "Recommended: Sabha Formal",
+            swatch: "Palette: Obsidian · Ivory · Slate",
+            advice: "Tailored navy or charcoal suit, crisp ivory shirt, and understated silk tie for formal UN debate.",
+        },
+        rajneeti: {
+            badge: "Recommended: Bharatiya Rajneeti",
+            swatch: "Palette: Antique Gold · Ivory · Peacock Teal",
+            advice: "Crisp bandhgala, Nehru jacket, or handloom saree paired with formal footwear for Plenary and AIPPM floors.",
+        },
+        gala: {
+            badge: "Recommended: Sandhya Gala",
+            swatch: "Palette: Regal Crimson · Burnished Gold · Navy",
+            advice: "Festive Indo-Western silhouettes, silk kurtas, or evening blazers for the Diplomatic Sandhya Cultural Evening.",
+        },
+    });
+
+    const vastraCouncilSelect = document.getElementById("vastraCouncilSelect");
+    const vastraOccasionSelect = document.getElementById("vastraOccasionSelect");
+    const vastraBadgeText = document.getElementById("vastraBadgeText");
+    const vastraSwatchText = document.getElementById("vastraSwatchText");
+    const vastraAdviceText = document.getElementById("vastraAdviceText");
+    const vastraCards = document.querySelectorAll(".vastra-card[data-vastra]");
+
+    function updateVastraRecommendation() {
+        const council = vastraCouncilSelect ? vastraCouncilSelect.value : "un";
+        const occasion = vastraOccasionSelect ? vastraOccasionSelect.value : "day";
+
+        let lookKey = "sabha";
+        if (occasion === "gala") {
+            lookKey = "gala";
+        } else if (occasion === "plenary" || council === "aippm" || council === "crisis") {
+            lookKey = "rajneeti";
+        }
+
+        const spec = VASTRA_LOOKS[lookKey];
+        if (vastraBadgeText) vastraBadgeText.textContent = spec.badge;
+        if (vastraSwatchText) vastraSwatchText.textContent = spec.swatch;
+        if (vastraAdviceText) vastraAdviceText.textContent = spec.advice;
+
+        vastraCards.forEach((card) => {
+            card.classList.toggle("is-recommended", card.getAttribute("data-vastra") === lookKey);
+        });
+    }
+
+    if (vastraCouncilSelect && vastraOccasionSelect) {
+        vastraCouncilSelect.addEventListener("change", updateVastraRecommendation);
+        vastraOccasionSelect.addEventListener("change", updateVastraRecommendation);
+        updateVastraRecommendation();
+    }
+
+    const YATRA_STORAGE_KEY = "saarthi_2026_yatra_checklist";
+    const ALLOWED_YATRA_KEYS = Object.freeze(["paper", "attire", "matrix", "travel"]);
+    const yatraChecks = Array.from(document.querySelectorAll(".yatra-check[data-yatra-step]"));
+    const yatraProgressText = document.getElementById("yatraProgressText");
+    const yatraProgressFill = document.getElementById("yatraProgressFill");
+    const yatraResetBtn = document.getElementById("yatraResetBtn");
+
+    function loadYatraState() {
+        const state = { paper: false, attire: false, matrix: false, travel: false };
+        try {
+            const raw = window.localStorage.getItem(YATRA_STORAGE_KEY);
+            if (!raw) return state;
+            const parsed = JSON.parse(raw);
+            if (parsed && typeof parsed === "object") {
+                ALLOWED_YATRA_KEYS.forEach((key) => {
+                    if (typeof parsed[key] === "boolean") {
+                        state[key] = parsed[key];
+                    }
+                });
+            }
+        } catch {
+            // Storage blocked or malformed; keep default false state
+        }
+        return state;
+    }
+
+    function saveYatraState(state) {
+        try {
+            window.localStorage.setItem(YATRA_STORAGE_KEY, JSON.stringify(state));
+        } catch {
+            // Ignore private-browsing storage quota issues
+        }
+    }
+
+    function renderYatraChecklist(state) {
+        let readyCount = 0;
+        const total = yatraChecks.length || 4;
+        yatraChecks.forEach((input) => {
+            const key = input.getAttribute("data-yatra-step");
+            const checked = Boolean(key && state[key]);
+            input.checked = checked;
+            if (checked) readyCount += 1;
+            const label = input.closest(".yatra-item");
+            if (label) label.classList.toggle("is-checked", checked);
+        });
+        if (yatraProgressText) {
+            yatraProgressText.textContent = `${readyCount} / ${total} Ready`;
+        }
+        if (yatraProgressFill) {
+            const ratio = total > 0 ? (readyCount / total).toFixed(2) : "0";
+            yatraProgressFill.style.setProperty("--yatra-progress", ratio);
+        }
+    }
+
+    if (yatraChecks.length > 0) {
+        let yatraState = loadYatraState();
+        renderYatraChecklist(yatraState);
+
+        yatraChecks.forEach((input) => {
+            input.addEventListener("change", () => {
+                const key = input.getAttribute("data-yatra-step");
+                if (key && ALLOWED_YATRA_KEYS.includes(key)) {
+                    yatraState[key] = input.checked;
+                    saveYatraState(yatraState);
+                    renderYatraChecklist(yatraState);
+                }
+            });
+        });
+
+        if (yatraResetBtn) {
+            yatraResetBtn.addEventListener("click", () => {
+                yatraState = { paper: false, attire: false, matrix: false, travel: false };
+                saveYatraState(yatraState);
+                renderYatraChecklist(yatraState);
+                showToast("Yatra checklist reset");
+            });
+        }
+    }
+
     // Initial UI sync
     syncTrackUI("individual");
 });

@@ -785,7 +785,7 @@
                 </div>
 
                 <div class="vastra-grid">
-                    <article class="vastra-card">
+                    <article class="vastra-card" data-vastra="sabha">
                         <div class="vastra-top">
                             <span class="vastra-tag">UN Councils</span>
                             <div class="swatch-row" aria-label="Recommended palette: Obsidian Navy, Slate, Ivory">
@@ -799,7 +799,7 @@
                         <p>Tailored blazers, structured trousers or formal skirts, collared shirts, and classic neckties for UNGA, WHO, UNCSW, UNHRC, and NATO.</p>
                     </article>
 
-                    <article class="vastra-card vastra-card-featured">
+                    <article class="vastra-card vastra-card-featured" data-vastra="rajneeti">
                         <div class="vastra-top">
                             <span class="vastra-tag">Plenary &amp; AIPPM</span>
                             <div class="swatch-row" aria-label="Recommended palette: Antique Gold, Ivory, Peacock Teal">
@@ -813,7 +813,7 @@
                         <p>Bandhgalas, Nehru jackets, crisp kurta-churidars, and handloom sarees—celebrated during AIPPM sessions, Opening Plenary, and Mahabharata.</p>
                     </article>
 
-                    <article class="vastra-card">
+                    <article class="vastra-card" data-vastra="gala">
                         <div class="vastra-top">
                             <span class="vastra-tag">Evening Social</span>
                             <div class="swatch-row" aria-label="Recommended palette: Crimson, Burnished Gold, Obsidian">
@@ -826,6 +826,38 @@
                         <p class="vastra-sub">Festive Indo-Western &amp; Evening</p>
                         <p>Elevated ethnic silhouettes or formal evening wear for the Diplomatic Sandhya Cultural Evening and cross-delegation fellowship dinner.</p>
                     </article>
+                </div>
+
+                <!-- Find Your Sabha Look Recommender -->
+                <div class="vastra-recommender reveal-on-scroll" id="vastraRecommender">
+                    <div class="vastra-rec-controls">
+                        <span class="letter-tag"><i class="ph ph-sparkle" aria-hidden="true"></i> Find Your Sabha Look</span>
+                        <div class="vastra-rec-selects">
+                            <label for="vastraCouncilSelect">
+                                <span>Council Track</span>
+                                <select id="vastraCouncilSelect">
+                                    <option value="un">UN Councils (UNGA, WHO, UNHRC, NATO)</option>
+                                    <option value="aippm">AIPPM &amp; Opening Plenary</option>
+                                    <option value="crisis">Mahabharata &amp; UNCSW Special</option>
+                                </select>
+                            </label>
+                            <label for="vastraOccasionSelect">
+                                <span>Session / Occasion</span>
+                                <select id="vastraOccasionSelect">
+                                    <option value="day">Committee Day Sessions</option>
+                                    <option value="plenary">Opening Plenary &amp; Valedictory</option>
+                                    <option value="gala">Sandhya Cultural Evening</option>
+                                </select>
+                            </label>
+                        </div>
+                    </div>
+                    <div class="vastra-rec-output" aria-live="polite">
+                        <div class="vastra-rec-meta">
+                            <span class="vastra-rec-badge" id="vastraBadgeText">Recommended: Sabha Formal</span>
+                            <span class="vastra-rec-swatch" id="vastraSwatchText">Palette: Obsidian · Ivory · Slate</span>
+                        </div>
+                        <p id="vastraAdviceText">Tailored navy or charcoal suit, crisp ivory shirt, and understated silk tie for formal UN debate.</p>
+                    </div>
                 </div>
 
                 <!-- Atithi Seva Concierge Tabs -->
@@ -905,6 +937,41 @@
                                 <h4>Delegation Desk</h4>
                                 <p>Coordinate travel itineraries directly via secretariat@saarthimun.org.</p>
                             </div>
+                        </div>
+                    </div>
+
+                    <!-- Yatra & Assembly Readiness Checklist -->
+                    <div class="yatra-checklist" id="yatraChecklist">
+                        <div class="yatra-head">
+                            <div>
+                                <span class="letter-tag"><i class="ph ph-compass" aria-hidden="true"></i> Yatra &amp; Assembly Readiness</span>
+                                <p class="yatra-sub">Save your personal delegation prep progress locally in this browser.</p>
+                            </div>
+                            <div class="yatra-status">
+                                <span class="yatra-progress-text" id="yatraProgressText">0 / 4 Ready</span>
+                                <button type="button" class="btn-outline btn-xs" id="yatraResetBtn">Reset</button>
+                            </div>
+                        </div>
+                        <div class="yatra-progress-track" aria-hidden="true">
+                            <span class="yatra-progress-fill" id="yatraProgressFill"></span>
+                        </div>
+                        <div class="yatra-items">
+                            <label class="yatra-item">
+                                <input type="checkbox" class="yatra-check" data-yatra-step="paper">
+                                <span>Position Paper &amp; Study Guide dossier prepared</span>
+                            </label>
+                            <label class="yatra-item">
+                                <input type="checkbox" class="yatra-check" data-yatra-step="attire">
+                                <span>Sabha Formal &amp; Bharatiya Rajneeti attire packed</span>
+                            </label>
+                            <label class="yatra-item">
+                                <input type="checkbox" class="yatra-check" data-yatra-step="matrix">
+                                <span>Country portfolio &amp; Rules of Procedure reviewed</span>
+                            </label>
+                            <label class="yatra-item">
+                                <input type="checkbox" class="yatra-check" data-yatra-step="travel">
+                                <span>College ID, Amantran Pass &amp; Yatra check-in ready</span>
+                            </label>
                         </div>
                     </div>
                 </div>
