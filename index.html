@@ -19,6 +19,7 @@
     <meta name="twitter:card" content="summary_large_image">
 
     <!-- Google Fonts: Editorial Serif (Cormorant Garamond) + Institutional Crest (Cinzel) + UI Sans (Inter) -->
+    <link rel="dns-prefetch" href="https://unpkg.com">
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link
@@ -38,8 +39,8 @@
         crossorigin="anonymous" referrerpolicy="no-referrer"></script>
 
     <link rel="stylesheet" href="styles.css">
-    <link rel="preload" as="image" href="assets/hero-880.webp"
-        imagesrcset="assets/hero-480.webp 480w, assets/hero-880.webp 880w"
+    <link rel="preload" as="image" href="assets/hero-640.webp"
+        imagesrcset="assets/hero-480.webp 480w, assets/hero-640.webp 640w, assets/hero-880.webp 880w"
         imagesizes="(max-width: 768px) 90vw, 440px" fetchpriority="high">
 </head>
 
@@ -167,7 +168,7 @@
                     <div class="artwork-frame" id="heroArtworkFrame">
                         <div class="artwork-viewport">
                             <picture>
-                                <source type="image/webp" srcset="assets/hero-480.webp 480w, assets/hero-880.webp 880w" sizes="(max-width: 768px) 90vw, 440px">
+                                <source type="image/webp" srcset="assets/hero-480.webp 480w, assets/hero-640.webp 640w, assets/hero-880.webp 880w" sizes="(max-width: 768px) 90vw, 440px">
                                 <img src="assets/hero.jpg"
                                     alt="SAARTHI emblem artwork featuring a golden flute and peacock feather on midnight mandala"
                                     class="artwork-img" width="440" height="440" decoding="async" fetchpriority="high">

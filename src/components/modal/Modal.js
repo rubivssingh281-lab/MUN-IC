@@ -40,7 +40,10 @@ export class Modal {
     open() {
         if (!this.modal) return;
         this.lastFocused = document.activeElement;
-        this.modal.classList.add('active');
+        this.modal.hidden = false;
+        requestAnimationFrame(() => {
+            this.modal.classList.add('active');
+        });
         this.isOpen = true;
         document.body.classList.add('modal-open');
         if (this.closeBtn) this.closeBtn.focus();
@@ -51,6 +54,11 @@ export class Modal {
         this.modal.classList.remove('active');
         this.isOpen = false;
         document.body.classList.remove('modal-open');
+        setTimeout(() => {
+            if (!this.isOpen && this.modal) {
+                this.modal.hidden = true;
+            }
+        }, 250);
         if (this.lastFocused && typeof this.lastFocused.focus === 'function') {
             this.lastFocused.focus();
         }

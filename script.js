@@ -51,10 +51,13 @@ document.addEventListener("DOMContentLoaded", () => {
     }
 
     // -------------------------------------------------------------------------
-    // Smooth Scrolling (Lenis with native fallback if CDN unavailable)
+    // Smooth Scrolling (Bypass virtual RAF loop on touch, narrow, or save-data)
     // -------------------------------------------------------------------------
+    const isCoarseOrMobile =
+        window.matchMedia("(pointer: coarse)").matches || window.innerWidth <= 768;
+    const isSaveData = Boolean(navigator.connection && navigator.connection.saveData);
     let lenis = null;
-    if (typeof Lenis !== "undefined" && !prefersReducedMotion) {
+    if (typeof Lenis !== "undefined" && !prefersReducedMotion && !isCoarseOrMobile && !isSaveData) {
         lenis = new Lenis({
             duration: 1.05,
             easing: (t) => Math.min(1, 1.001 - Math.pow(2, -10 * t)),
@@ -62,7 +65,9 @@ document.addEventListener("DOMContentLoaded", () => {
         });
 
         const raf = (time) => {
-            lenis.raf(time);
+            if (!document.hidden && lenis) {
+                lenis.raf(time);
+            }
             requestAnimationFrame(raf);
         };
         requestAnimationFrame(raf);
