@@ -460,6 +460,25 @@ section[id] {
     color: var(--gold);
 }
 
+.swagatam-banner {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.55rem;
+    padding: 0.42rem 0.95rem;
+    margin-bottom: 1rem;
+    border-radius: 999px;
+    background: rgba(212, 175, 55, 0.12);
+    border: 1px solid var(--hairline-strong);
+    color: var(--gold-bright);
+    font-family: var(--font-editorial);
+    font-size: 1.05rem;
+    font-style: italic;
+}
+
+.swagatam-banner[hidden] {
+    display: none;
+}
+
 .hero-title {
     font-family: var(--font-editorial);
     font-size: clamp(2.85rem, 5.4vw, 4.45rem);

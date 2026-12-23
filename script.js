@@ -1234,6 +1234,113 @@ Official Portal: SAARTHI Model United Nations 2026
         });
     }
 
+    // -------------------------------------------------------------------------
+    // Swagatam Personalization (?guest=...) & Bilingual Bhasha Toggle (EN | HI)
+    // -------------------------------------------------------------------------
+    function sanitizeGuestLabelClient(raw, maxLen = 40) {
+        const cleaned = String(raw || "")
+            .replace(/[^a-zA-Z0-9\s.,'&-]/g, "")
+            .replace(/\s+/g, " ")
+            .trim()
+            .slice(0, maxLen);
+        return cleaned.length >= 2 ? cleaned : "";
+    }
+
+    const swagatamBanner = document.getElementById("swagatamBanner");
+    const swagatamGreeting = document.getElementById("swagatamGreeting");
+    const urlParams = new URLSearchParams(window.location.search);
+    const guestLabel = sanitizeGuestLabelClient(
+        urlParams.get("guest") || urlParams.get("delegation") || ""
+    );
+    if (guestLabel && swagatamBanner && swagatamGreeting) {
+        swagatamGreeting.textContent = `Swagatam, ${guestLabel} · You Are Cordially Invited`;
+        swagatamBanner.hidden = false;
+    }
+
+    const BHASHA_COPY = Object.freeze({
+        en: {
+            heroEyebrow: "Inaugural Diplomatic Assembly · 2026",
+            heroMotto: "“Diplomacy, Dialogue, and Dharma”",
+            toggleLabel: "Bhasha · EN",
+            about_kicker: "I · The Chancellery Dispatch",
+            about_title: "A Forum Rooted in Purpose",
+            leadership_kicker: "II · Governance & Patronage",
+            leadership_title: "Conference Leadership",
+            committees_kicker: "III · Academic Matrix",
+            committees_title: "Seven Dynamic Committees",
+            timeline_kicker: "IV · Karyakram & Assembly Calendar",
+            timeline_title: "Order of Assembly & Deadlines",
+            resources_kicker: "V · Delegate Chancellery",
+            resources_title: "Resources & Pathways",
+            attire_kicker: "VI · Vastra Shaili & Atithi Seva",
+            attire_title: "Diplomatic Attire & Hospitality",
+            faq_kicker: "VII · Delegate Desk",
+            faq_title: "Frequently Asked Questions",
+            reg_kicker: "VIII · Registration Chancellery",
+            reg_title: "Join the Assembly",
+        },
+        hi: {
+            heroEyebrow: "प्रथम कूटनीतिक महासभा · २०२६",
+            heroMotto: "“राजनय, संवाद एवं धर्म”",
+            toggleLabel: "भाषा · हिन्दी",
+            about_kicker: "१ · सचिवालय आमंत्रण पत्रिका",
+            about_title: "उद्देश्य एवं मर्यादा पर आधारित मंच",
+            leadership_kicker: "२ · संरक्षण एवं नेतृत्व",
+            leadership_title: "महासभा नेतृत्व",
+            committees_kicker: "३ · परिषद संरचना",
+            committees_title: "सप्त गतिशील समितियाँ",
+            timeline_kicker: "४ · कार्यक्रम एवं तिथि पंचांग",
+            timeline_title: "कार्यक्रम क्रम एवं समय-सीमा",
+            resources_kicker: "५ · प्रतिनिधि संसाधन केंद्र",
+            resources_title: "दस्तावेज़ एवं आवेदन मार्ग",
+            attire_kicker: "६ · वस्त्र शैली एवं अतिथि सेवा",
+            attire_title: "परिधान एवं आतिथ्य सत्कार",
+            faq_kicker: "७ · प्रतिनिधि सहायता डेस्क",
+            faq_title: "सामान्य प्रश्न",
+            reg_kicker: "८ · पंजीकरण सचिवालय",
+            reg_title: "महासभा में सम्मिलित हों",
+        },
+    });
+
+    const bhashaToggleBtn = document.getElementById("bhashaToggleBtn");
+    const bhashaStatusText = document.getElementById("bhashaStatusText");
+    const heroEyebrowText = document.getElementById("heroEyebrowText");
+    const heroMottoEl = document.getElementById("heroMotto");
+    let currentLang = "en";
+
+    function applyBhasha(lang) {
+        const dict = BHASHA_COPY[lang] || BHASHA_COPY.en;
+        currentLang = lang;
+        if (heroEyebrowText) heroEyebrowText.textContent = dict.heroEyebrow;
+        if (heroMottoEl) heroMottoEl.textContent = dict.heroMotto;
+        if (bhashaStatusText) bhashaStatusText.textContent = dict.toggleLabel;
+        if (bhashaToggleBtn) {
+            const isHi = lang === "hi";
+            bhashaToggleBtn.classList.toggle("is-lit", isHi);
+            bhashaToggleBtn.setAttribute("aria-pressed", String(isHi));
+        }
+        document.querySelectorAll("[data-i18n]").forEach((el) => {
+            const key = el.getAttribute("data-i18n");
+            if (key && Object.prototype.hasOwnProperty.call(dict, key)) {
+                el.textContent = dict[key];
+            }
+        });
+        if (guestLabel && swagatamGreeting) {
+            swagatamGreeting.textContent =
+                lang === "hi"
+                    ? `स्वागतम्, ${guestLabel} · सादर आमंत्रण`
+                    : `Swagatam, ${guestLabel} · You Are Cordially Invited`;
+        }
+    }
+
+    if (bhashaToggleBtn) {
+        bhashaToggleBtn.addEventListener("click", () => {
+            const nextLang = currentLang === "en" ? "hi" : "en";
+            applyBhasha(nextLang);
+            showToast(nextLang === "hi" ? "हिन्दी शीर्षक सक्रिय (Devanagari active)" : "English headings restored");
+        });
+    }
+
     // Initial UI sync
     syncTrackUI("individual");
 });

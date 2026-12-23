@@ -89,7 +89,12 @@
                 <div class="hero-editorial">
                     <div class="eyebrow-rule">
                         <span class="eyebrow-line"></span>
-                        <span class="eyebrow-text">Inaugural Diplomatic Assembly · 2026</span>
+                        <span class="eyebrow-text" id="heroEyebrowText">Inaugural Diplomatic Assembly · 2026</span>
+                    </div>
+
+                    <div class="swagatam-banner" id="swagatamBanner" hidden>
+                        <i class="ph ph-hands-praying" aria-hidden="true"></i>
+                        <span id="swagatamGreeting"></span>
                     </div>
 
                     <h1 class="hero-title">
@@ -97,7 +102,7 @@
                         <span class="hero-title-accent">United Nations</span>
                     </h1>
 
-                    <p class="hero-motto">“Diplomacy, Dialogue, and Dharma”</p>
+                    <p class="hero-motto" id="heroMotto">“Diplomacy, Dialogue, and Dharma”</p>
 
                     <p class="hero-description">
                         A curated parliamentary forum uniting emerging scholars and statesmen to deliberate
@@ -142,6 +147,10 @@
                         <button type="button" class="ritual-pill" id="ragaToggleBtn" aria-pressed="false">
                             <i class="ph ph-music-notes-simple" aria-hidden="true"></i>
                             <span id="ragaStatusText">Sabha Raga · Off</span>
+                        </button>
+                        <button type="button" class="ritual-pill" id="bhashaToggleBtn" aria-pressed="false">
+                            <i class="ph ph-translate" aria-hidden="true"></i>
+                            <span id="bhashaStatusText">Bhasha · EN</span>
                         </button>
                     </div>
                 </div>
@@ -225,8 +234,8 @@
         <section id="about" class="section-chancellery">
             <div class="container">
                 <div class="section-header reveal-on-scroll">
-                    <span class="section-kicker">I · The Chancellery Dispatch</span>
-                    <h2 class="section-title">A Forum Rooted in Purpose</h2>
+                    <span class="section-kicker" data-i18n="about_kicker">I · The Chancellery Dispatch</span>
+                    <h2 class="section-title" data-i18n="about_title">A Forum Rooted in Purpose</h2>
                     <p class="section-subtitle">
                         Where classical parliamentary debate converges with ethical leadership and Indian civilizational thought.
                     </p>
@@ -319,8 +328,8 @@
         <section id="leadership" class="section-leadership">
             <div class="container">
                 <div class="section-header reveal-on-scroll">
-                    <span class="section-kicker">II · Governance &amp; Patronage</span>
-                    <h2 class="section-title">Conference Leadership</h2>
+                    <span class="section-kicker" data-i18n="leadership_kicker">II · Governance &amp; Patronage</span>
+                    <h2 class="section-title" data-i18n="leadership_title">Conference Leadership</h2>
                     <p class="section-subtitle">
                         Guided by visionary patrons and secretariat officers dedicated to academic integrity and delegate mentorship.
                     </p>
@@ -374,8 +383,8 @@
         <section id="committees" class="section-committees">
             <div class="container">
                 <div class="section-header reveal-on-scroll">
-                    <span class="section-kicker">III · Academic Matrix</span>
-                    <h2 class="section-title">Seven Dynamic Committees</h2>
+                    <span class="section-kicker" data-i18n="committees_kicker">III · Academic Matrix</span>
+                    <h2 class="section-title" data-i18n="committees_title">Seven Dynamic Committees</h2>
                     <p class="section-subtitle">
                         Curated across classical United Nations organs, Indian parliamentary discourse, and specialized crisis chambers.
                     </p>
@@ -544,8 +553,8 @@
         <section id="timeline" class="section-timeline">
             <div class="container">
                 <div class="section-header reveal-on-scroll">
-                    <span class="section-kicker">IV · Karyakram &amp; Assembly Calendar</span>
-                    <h2 class="section-title">Order of Assembly &amp; Deadlines</h2>
+                    <span class="section-kicker" data-i18n="timeline_kicker">IV · Karyakram &amp; Assembly Calendar</span>
+                    <h2 class="section-title" data-i18n="timeline_title">Order of Assembly &amp; Deadlines</h2>
                     <p class="section-subtitle">
                         From priority delegation allotments to the ceremonial Shubharambh opening, Sandhya Gala, and Samapan gavel awards.
                     </p>
@@ -661,8 +670,8 @@
         <section id="resources" class="section-resources">
             <div class="container">
                 <div class="section-header reveal-on-scroll">
-                    <span class="section-kicker">V · Delegate Chancellery</span>
-                    <h2 class="section-title">Resources &amp; Pathways</h2>
+                    <span class="section-kicker" data-i18n="resources_kicker">V · Delegate Chancellery</span>
+                    <h2 class="section-title" data-i18n="resources_title">Resources &amp; Pathways</h2>
                     <p class="section-subtitle">
                         Official documentation, live country allocations, rules of procedure, and direct entry points for every role.
                     </p>
@@ -768,8 +777,8 @@
         <section id="attire" class="section-hospitality">
             <div class="container">
                 <div class="section-header reveal-on-scroll">
-                    <span class="section-kicker">VI · Vastra Shaili &amp; Atithi Seva</span>
-                    <h2 class="section-title">Diplomatic Attire &amp; Hospitality</h2>
+                    <span class="section-kicker" data-i18n="attire_kicker">VI · Vastra Shaili &amp; Atithi Seva</span>
+                    <h2 class="section-title" data-i18n="attire_title">Diplomatic Attire &amp; Hospitality</h2>
                     <p class="section-subtitle">
                         Curated dress codes inspired by ceremonial Indian traditions alongside attentive Atithi Devo Bhava delegate care.
                     </p>
@@ -934,8 +943,8 @@
         <section id="faq" class="section-faq">
             <div class="container">
                 <div class="section-header reveal-on-scroll">
-                    <span class="section-kicker">VII · Delegate Desk</span>
-                    <h2 class="section-title">Frequently Asked Questions</h2>
+                    <span class="section-kicker" data-i18n="faq_kicker">VII · Delegate Desk</span>
+                    <h2 class="section-title" data-i18n="faq_title">Frequently Asked Questions</h2>
                     <p class="section-subtitle">
                         Essential answers for first-time delegates, seasoned debaters, and faculty advisors.
                     </p>
@@ -1000,8 +1009,8 @@
             <div class="ambient-pattern ambient-pattern-footer" aria-hidden="true"></div>
             <div class="container">
                 <div class="section-header reveal-on-scroll">
-                    <span class="section-kicker">VIII · Registration Chancellery</span>
-                    <h2 class="section-title">Join the Assembly</h2>
+                    <span class="section-kicker" data-i18n="reg_kicker">VIII · Registration Chancellery</span>
+                    <h2 class="section-title" data-i18n="reg_title">Join the Assembly</h2>
                     <p class="section-subtitle">
                         Complete your provisional application below to receive an official dossier reference and fee summary.
                     </p>
