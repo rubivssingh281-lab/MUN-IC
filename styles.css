@@ -743,10 +743,72 @@ section[id] {
     border-radius: 12px;
     transform: translate3d(var(--img-shift-x), var(--img-shift-y), 0) scale(1.03);
     transition: transform 0.5s var(--ease-out);
+    animation: heroKenBurns 18s ease-in-out infinite alternate;
+    will-change: transform;
 }
 
 .artwork-frame:hover .artwork-img {
+    animation-play-state: paused;
     transform: translate3d(var(--img-shift-x), var(--img-shift-y), 0) scale(1.06);
+}
+
+@keyframes heroKenBurns {
+    from { transform: translate3d(0, 0, 0) scale(1.015); }
+    to { transform: translate3d(0, -4px, 0) scale(1.055); }
+}
+
+/* Marigold & Jasmine Petal Shower (GPU-composited) */
+.petal-stage {
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    overflow: hidden;
+    z-index: 4;
+}
+
+.petal-mote {
+    position: absolute;
+    top: -18px;
+    width: 11px;
+    height: 15px;
+    border-radius: 70% 30% 65% 35% / 60% 40% 60% 40%;
+    opacity: 0;
+    will-change: transform, opacity;
+    animation: petalFall 3.8s cubic-bezier(0.25, 0.46, 0.45, 0.94) forwards;
+}
+
+.petal-mote:nth-child(3n+1) { background: linear-gradient(135deg, #f7d060, #d4af37); }
+.petal-mote:nth-child(3n+2) { background: linear-gradient(135deg, #fff5dc, #e9d9b4); }
+.petal-mote:nth-child(3n)   { background: linear-gradient(135deg, #e07a5f, #b54834); }
+
+.petal-mote:nth-child(1)  { left: 8%;  animation-delay: 0ms;   animation-duration: 3.6s; }
+.petal-mote:nth-child(2)  { left: 16%; animation-delay: 140ms; animation-duration: 4.1s; }
+.petal-mote:nth-child(3)  { left: 25%; animation-delay: 80ms;  animation-duration: 3.4s; }
+.petal-mote:nth-child(4)  { left: 34%; animation-delay: 260ms; animation-duration: 3.9s; }
+.petal-mote:nth-child(5)  { left: 43%; animation-delay: 40ms;  animation-duration: 4.2s; }
+.petal-mote:nth-child(6)  { left: 52%; animation-delay: 200ms; animation-duration: 3.5s; }
+.petal-mote:nth-child(7)  { left: 61%; animation-delay: 110ms; animation-duration: 3.8s; }
+.petal-mote:nth-child(8)  { left: 69%; animation-delay: 320ms; animation-duration: 4.0s; }
+.petal-mote:nth-child(9)  { left: 77%; animation-delay: 90ms;  animation-duration: 3.7s; }
+.petal-mote:nth-child(10) { left: 84%; animation-delay: 240ms; animation-duration: 4.2s; }
+.petal-mote:nth-child(11) { left: 91%; animation-delay: 60ms;  animation-duration: 3.6s; }
+.petal-mote:nth-child(12) { left: 48%; animation-delay: 360ms; animation-duration: 3.9s; }
+
+@keyframes petalFall {
+    0% {
+        opacity: 0;
+        transform: translate3d(0, -10px, 0) rotate(0deg) scale(0.8);
+    }
+    14% {
+        opacity: 0.9;
+    }
+    82% {
+        opacity: 0.72;
+    }
+    100% {
+        opacity: 0;
+        transform: translate3d(34px, 520px, 0) rotate(240deg) scale(1);
+    }
 }
 
 .artwork-caption {
@@ -1191,8 +1253,28 @@ section[id] {
     border: 1px solid var(--gold);
     box-shadow: 0 0 0 4px rgba(212, 175, 55, 0.1);
     margin: 0 auto 1.25rem;
-    overflow: hidden;
+    overflow: visible;
     transition: transform 0.35s var(--ease-out), box-shadow 0.35s ease;
+}
+
+.leader-medallion::after,
+.profile-img::after {
+    content: '';
+    position: absolute;
+    inset: -7px;
+    border-radius: 50%;
+    border: 1px dashed rgba(212, 175, 55, 0.42);
+    pointer-events: none;
+    animation: mandalaSpin 28s linear infinite;
+}
+
+.leader-medallion picture,
+.profile-img picture {
+    display: block;
+    width: 100%;
+    height: 100%;
+    border-radius: 50%;
+    overflow: hidden;
 }
 
 .leader-medallion img,
@@ -3293,7 +3375,11 @@ section[id] {
 
     .mandala-ring,
     .ember,
-    .artwork-viewport {
+    .artwork-viewport,
+    .artwork-img,
+    .leader-medallion::after,
+    .profile-img::after,
+    .petal-mote {
         animation: none;
     }
 }

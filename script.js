@@ -1120,6 +1120,21 @@ Official Portal: SAARTHI Model United Nations 2026
     const diyaRitualBtn = document.getElementById("diyaRitualBtn");
     const diyaStatusText = document.getElementById("diyaStatusText");
     const patrikaCard = document.getElementById("patrikaCard");
+    const petalStage = document.getElementById("petalStage");
+
+    function launchMarigoldPetals() {
+        if (!petalStage || prefersReducedMotion) return;
+        const petals = Array.from({ length: 12 }, () => {
+            const el = document.createElement("span");
+            el.className = "petal-mote";
+            return el;
+        });
+        petalStage.replaceChildren(...petals);
+        setTimeout(() => {
+            petalStage.replaceChildren();
+        }, 4400);
+    }
+
     if (diyaRitualBtn) {
         diyaRitualBtn.addEventListener("click", () => {
             const isLit = diyaRitualBtn.classList.toggle("is-lit");
@@ -1129,6 +1144,7 @@ Official Portal: SAARTHI Model United Nations 2026
                 diyaStatusText.textContent = isLit ? "Deep Prajjwalan Lit" : "Light Assembly Diya";
             }
             if (isLit) {
+                launchMarigoldPetals();
                 showToast("Shubharambh: Assembly Diya illuminated.");
             }
         });
