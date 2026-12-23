@@ -466,19 +466,46 @@ Official Portal: SAARTHI Model United Nations 2026
         rapporteur: { label: "International Press (Rapporteur)", baseFee: 1000 },
     });
 
+    const contingentSizeInput = document.getElementById("contingentSize");
+
     function updateFeeEstimate() {
         const track = delTypeSelect?.value || "individual";
         const cfg = TRACK_CONFIG[track] || TRACK_CONFIG.individual;
-        let total = cfg.baseFee;
-        if (chkAccommodation?.checked) total += 1800;
-        if (chkGalaDinner?.checked) total += 500;
+
+        let delegateCount = 1;
+        let baseTotal = cfg.baseFee;
+        let trackBreakdown = `Base Track: ${cfg.label} (₹${cfg.baseFee.toLocaleString("en-IN")})`;
+
+        if (track === "school") {
+            const rawSize = (contingentSizeInput?.value || "").trim();
+            const parsedSize = Number(rawSize);
+            if (/^\d+$/.test(rawSize) && Number.isInteger(parsedSize) && parsedSize >= 3 && parsedSize <= 100) {
+                delegateCount = parsedSize;
+                baseTotal = delegateCount * 1350;
+                trackBreakdown = `Delegation (${delegateCount} × ₹1,350 group rate)`;
+            } else {
+                trackBreakdown = `Base Track: ${cfg.label} (₹2,800 min · or ₹1,350/delegate)`;
+            }
+        }
+
+        let total = baseTotal;
+        if (chkAccommodation?.checked) total += 1800 * delegateCount;
+        if (chkGalaDinner?.checked) total += 500 * delegateCount;
 
         if (feeAmountDisplay) {
             feeAmountDisplay.textContent = `₹${total.toLocaleString("en-IN")}`;
         }
         if (feeTrackLabel) {
-            feeTrackLabel.textContent = `Base Track: ${cfg.label} (₹${cfg.baseFee.toLocaleString("en-IN")})`;
+            feeTrackLabel.textContent = trackBreakdown;
         }
+    }
+
+    function setSectionControlsDisabled(container, disabled) {
+        if (!container) return;
+        container.hidden = disabled;
+        container.querySelectorAll("input, select, textarea").forEach((el) => {
+            el.disabled = disabled;
+        });
     }
 
     function syncTrackUI(track) {
@@ -491,10 +518,10 @@ Official Portal: SAARTHI Model United Nations 2026
             tab.setAttribute("aria-selected", String(active));
         });
 
-        if (schoolFields) schoolFields.hidden = validTrack !== "school";
-        if (ebFields) ebFields.hidden = validTrack !== "eb";
-        if (rapporteurFields) rapporteurFields.hidden = validTrack !== "rapporteur";
-        if (portfolioFieldGroup) portfolioFieldGroup.hidden = validTrack === "eb" || validTrack === "rapporteur";
+        setSectionControlsDisabled(schoolFields, validTrack !== "school");
+        setSectionControlsDisabled(ebFields, validTrack !== "eb");
+        setSectionControlsDisabled(rapporteurFields, validTrack !== "rapporteur");
+        setSectionControlsDisabled(portfolioFieldGroup, validTrack === "eb" || validTrack === "rapporteur");
 
         updateFeeEstimate();
     }
@@ -509,6 +536,7 @@ Official Portal: SAARTHI Model United Nations 2026
         syncTrackUI(e.target.value);
     });
 
+    contingentSizeInput?.addEventListener("input", updateFeeEstimate);
     chkAccommodation?.addEventListener("change", updateFeeEstimate);
     chkGalaDinner?.addEventListener("change", updateFeeEstimate);
 

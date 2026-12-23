@@ -58,6 +58,22 @@ export function sanitizeToken(token, fallback = '') {
 }
 
 /**
+ * Sanitize an optional guest/delegation greeting label from URL parameters (?guest=...).
+ * Allows only safe display characters and caps length to prevent UI spoofing or control-char injection.
+ * @param {*} raw
+ * @param {number} maxLen
+ * @returns {string}
+ */
+export function sanitizeGuestLabel(raw, maxLen = 40) {
+    const cleaned = String(raw ?? '')
+        .replace(/[^a-zA-Z0-9\s.,'&-]/g, '')
+        .replace(/\s+/g, ' ')
+        .trim()
+        .slice(0, maxLen);
+    return cleaned.length >= 2 ? cleaned : '';
+}
+
+/**
  * Validate a value against an explicit frozen allowlist.
  * @param {string} value
  * @param {readonly string[]} allowlist

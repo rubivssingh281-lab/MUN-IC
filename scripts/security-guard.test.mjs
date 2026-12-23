@@ -11,6 +11,7 @@ import {
     validateRegistrationPayload,
     createSubmissionLimiter,
     deepFreeze,
+    sanitizeGuestLabel,
     ALLOWED_TRACKS,
     ALLOWED_COMMITTEES
 } from '../src/core/security/SecurityGuard.js';
@@ -130,4 +131,12 @@ test('createSubmissionLimiter enforces cooldown and deepFreeze prevents tamperin
     assert.throws(() => {
         cfg.nested.email = 'attacker@evil.com';
     }, TypeError);
+});
+
+test('sanitizeGuestLabel strips unsafe characters and enforces length bounds', () => {
+    assert.equal(sanitizeGuestLabel('  Sharma   Family & Co. '), 'Sharma Family & Co.');
+    assert.equal(sanitizeGuestLabel('<script>alert(1)</script>'), 'scriptalert1script');
+    assert.equal(sanitizeGuestLabel('A'), '');
+    assert.equal(sanitizeGuestLabel(''), '');
+    assert.equal(sanitizeGuestLabel('X'.repeat(80)).length, 40);
 });
