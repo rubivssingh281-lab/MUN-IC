@@ -123,6 +123,16 @@ for (const file of htmlFiles) {
     if (dupIds.length > 0) {
         failures.push(`[HTML-IDS] ${rel} contains duplicate ID(s): ${[...new Set(dupIds)].join(', ')}`);
     }
+
+    // Structural container tag balance check (excluding HTML comments)
+    const htmlNoComments = html.replace(/<!--[\s\S]*?-->/g, '');
+    for (const tag of ['header', 'main', 'footer', 'section', 'article', 'form', 'table']) {
+        const opens = (htmlNoComments.match(new RegExp(`<${tag}(?:\\s|>)`, 'gi')) || []).length;
+        const closes = (htmlNoComments.match(new RegExp(`</${tag}>`, 'gi')) || []).length;
+        if (opens !== closes) {
+            failures.push(`[HTML-BALANCE] ${rel} has unbalanced <${tag}> tags (open=${opens}, close=${closes})`);
+        }
+    }
 }
 
 // 3. CSS brace check
@@ -148,6 +158,7 @@ const requiredArtifacts = [
     '.well-known/security.txt',
     'src/core/security/SecurityGuard.js',
     'assets/hero-480.webp',
+    'assets/hero-640.webp',
     'assets/hero-880.webp',
     'assets/logo-crest.webp',
     'assets/pattern-480.webp',
